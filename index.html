@@ -6,55 +6,78 @@
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
 <title>A Garden That Speaks of You — For Phuong</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
-  :root{--ink:#f6eef6;--muted:#c9bdd6;--pink:#ff7ac8;--gold:#ffd98a;--glass:rgba(10,10,28,.62);--line:rgba(255,255,255,.16)}
+  :root{--ink:#fff7fb;--muted:#d8cbe8;--pink:#ff7ac8;--gold:#ffd98a;--glass:rgba(8,8,26,.72);--line:rgba(255,255,255,.18);--bottom-padding:0px}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;overflow:hidden;background:#03040d;color:var(--ink);font-family:Jost,system-ui,sans-serif}
-  body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  body.entered #dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px);width:min(680px,calc(100vw - 20px));margin:0}
-  #scene{position:fixed;inset:0}
+  html,body{margin:0;height:100%;overflow:hidden;background:#04061a;color:var(--ink);font-family:Jost,system-ui,sans-serif}
+  body{display:flex;flex-direction:column;height:100dvh}
+  #scene{position:fixed;inset:0;z-index:0}
   canvas{display:block}
-  /* vignette + film grain feel for DOF mood */
-  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(2,2,12,.55) 100%);z-index:3}
-  #topbar{position:fixed;top:0;left:0;right:0;z-index:35;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px;pointer-events:none}
-  #topbar h1{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;letter-spacing:.02em;margin:0;color:#ffffff;text-shadow:0 2px 18px rgba(0,0,0,.9),0 0 24px rgba(180,120,255,.45)}
-  #topbar p{margin:2px 0 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e9defc;text-shadow:0 1px 10px rgba(0,0,0,.9)}
-  #seasonBadge{pointer-events:auto;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:999px;padding:8px 14px;font-size:13px;letter-spacing:.06em;white-space:nowrap}
-  /* bottom control dock */
-  #dock{position:relative;order:2;z-index:10;width:auto;margin:10px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:20px;padding:12px 14px 10px;flex:none}
-  #btnRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-  .btn{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-family:Jost,sans-serif;font-size:14px;letter-spacing:.03em;cursor:pointer}
+  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(2,2,12,.62) 100%);z-index:3}
+  /* Top */
+  #topbar{position:fixed;top:0;left:0;right:0;z-index:35;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;pointer-events:none;gap:12px}
+  #topbar h1{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:700;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.95),0 0 28px rgba(190,120,255,.55);line-height:1}
+  #topbar p{margin:4px 0 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#efe6ff;text-shadow:0 1px 10px #000}
+  #seasonBadge{pointer-events:auto;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:999px;padding:9px 14px;font-size:13px;white-space:nowrap;font-weight:500}
+  /* Season flash — big centre label so a season change can never be missed */
+  #seasonFlash{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;text-align:center;padding:20px}
+  #seasonFlash .sf-icon{font-size:54px;line-height:1;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+  #seasonFlash .sf-name{font-family:"Cormorant Garamond",serif;font-size:clamp(52px,11vw,96px);font-weight:700;line-height:.95;text-shadow:0 4px 40px rgba(0,0,0,.8),0 0 60px rgba(255,150,210,.45)}
+  #seasonFlash .sf-sub{margin-top:10px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 2px 14px #000}
+  /* Bloom meter */
+  #bloomMeter{position:fixed;top:78px;left:16px;z-index:15;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:14px;padding:9px 12px;min-width:168px}
+  #bloomMeter label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:16px}
+  #bloomMeter label b{color:#fff;font-size:11px}
+  .track{height:8px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:7px;overflow:hidden}
+  #bloomFill{height:100%;width:8%;background:linear-gradient(90deg,#ff2e88,#ffb52e);border-radius:99px;transition:width .5s ease}
+  /* Dock */
+  #dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);width:min(760px,calc(100vw - 16px));z-index:20;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:20px;padding:12px 12px 10px}
+  body:not(.entered) #dock{display:none}
+  #btnRow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+  .btn{min-height:42px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-family:Jost,sans-serif;font-size:13.5px;cursor:pointer;font-weight:500}
   .btn:active{transform:scale(.97)}
-  .btn.active{background:linear-gradient(135deg,#b832ff33,#ff7ac833);border-color:#ff7ac888;color:#fff}
-  .btn.primary{background:linear-gradient(135deg,#7b2ff7,#f72fa7);border:none;color:#fff;font-weight:500}
-  #seasonRow{display:flex;align-items:center;gap:10px;margin-top:10px}
-  #seasonRow label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-  #seasonSlider{flex:1;accent-color:#ff7ac8;height:36px;cursor:pointer}
-  #seasonName{font-family:"Cormorant Garamond",serif;font-size:17px;min-width:118px;text-align:right}
-  #hint{text-align:center;font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
-  /* intro */
-  #intro{position:relative;order:1;flex:1;min-height:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 24px 24px;overflow-y:auto;background:radial-gradient(ellipse at 50% 40%,rgba(40,16,70,.55),rgba(2,2,10,.94) 78%)}
-  #intro .small{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-  #intro h2{font-family:"Cormorant Garamond",serif;font-size:clamp(38px,8vw,68px);margin:14px 0 6px;font-weight:600;line-height:1.05}
-  #intro h2 em{color:var(--pink);font-style:italic}
-  #intro p{max-width:520px;color:#e6dcf0;font-weight:300;line-height:1.65;font-size:16px}
-  #enterBtn{margin-top:22px;min-height:52px;padding:14px 34px;font-size:16px;border-radius:999px;border:none;background:linear-gradient(135deg,#7b2ff7,#f72fa7);color:#fff;cursor:pointer;font-family:Jost,sans-serif;letter-spacing:.05em;box-shadow:0 8px 32px rgba(247,47,167,.4)}
-  #intro .note{margin-top:16px;font-size:12px;color:var(--muted)}
-  /* petal message toast */
-  #toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%) translateY(20px);z-index:12;background:rgba(14,8,30,.85);border:1px solid #ff7ac866;border-radius:16px;padding:14px 22px;text-align:center;opacity:0;pointer-events:none;transition:all .5s ease;max-width:88vw;backdrop-filter:blur(10px)}
+  .btn.active{background:#ff7ac833;border-color:#ff7ac8;color:#fff}
+  .btn.primary{background:linear-gradient(135deg,#7b2ff7,#f72fa7);border:none;color:#fff;box-shadow:0 6px 24px rgba(247,47,167,.35)}
+  .btn.bloomBtn{background:linear-gradient(135deg,#ff2e88,#ff7a59);border:none;color:#fff}
+  #seasonPills{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .pill{flex:1;min-width:70px;min-height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-family:Jost,sans-serif;font-size:13px;font-weight:600}
+  .pill.active{border-color:#fff;background:#fff;color:#14102a}
+  #seasonRow{display:flex;align-items:center;gap:10px;margin-top:9px}
+  #seasonRow label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  #seasonSlider{flex:1;accent-color:#ff7ac8;height:34px;cursor:pointer}
+  #seasonName{font-family:"Cormorant Garamond",serif;font-size:18px;min-width:78px;text-align:right;font-weight:700}
+  #hint{text-align:center;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+  /* Intro */
+  #intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(52,18,84,.62),rgba(2,2,10,.96) 78%)}
+  #intro .small{letter-spacing:.32em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
+  #intro h2{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,8vw,72px);margin:14px 0 8px;font-weight:700;line-height:.98}
+  #intro h2 em{color:var(--pink)}
+  #intro p{max-width:540px;color:#eee4f5;font-weight:300;line-height:1.65;font-size:16px;margin:0}
+  #intro p strong{color:#fff;font-weight:600}
+  #enterBtn{margin-top:24px;min-height:54px;padding:15px 36px;font-size:16px;border-radius:999px;border:none;background:linear-gradient(135deg,#7b2ff7,#f72fa7);color:#fff;cursor:pointer;font-family:Jost,sans-serif;letter-spacing:.04em;font-weight:600;box-shadow:0 10px 36px rgba(247,47,167,.45)}
+  #intro .steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px;max-width:560px}
+  #intro .steps span{font-size:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);padding:7px 11px;border-radius:999px}
+  #intro .note{margin-top:14px;font-size:12px;color:var(--muted)}
+  /* Toast */
+  #toast{position:fixed;left:50%;bottom:196px;transform:translateX(-50%) translateY(16px);z-index:22;background:rgba(14,8,30,.88);border:1px solid #ff7ac866;border-radius:16px;padding:13px 22px;text-align:center;opacity:0;pointer-events:none;transition:all .45s ease;max-width:88vw;backdrop-filter:blur(10px)}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  #toast .t1{font-family:"Cormorant Garamond",serif;font-size:26px;color:#ffd7ee}
-  #toast .t2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
-  /* final reveal */
-  #reveal{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(3,2,14,.55) 100%)}
-  #reveal .name{font-family:"Cormorant Garamond",serif;font-size:clamp(56px,13vw,120px);font-weight:700;line-height:1;color:#fff;text-shadow:0 0 34px rgba(255,122,200,.85),0 0 90px rgba(180,80,255,.5)}
-  #reveal .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,5vw,40px);color:#ffd7ee;margin-top:10px;text-shadow:0 0 22px rgba(255,122,200,.7)}
-  #reveal .small{margin-top:18px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-  #reveal .hintline{margin-top:26px;font-size:13px;letter-spacing:.08em;color:#e9defc}
-  @media (max-width:560px){#topbar h1{font-size:18px}#topbar p{display:none}#seasonBadge{font-size:11px;padding:6px 10px}#seasonName{min-width:86px;font-size:15px}#toast{bottom:170px}#intro{justify-content:center;padding:76px 16px 16px}#intro h2{font-size:36px}#intro p{font-size:14px}#topbar h1{max-width:52vw}}
+  #toast .t1{font-family:"Cormorant Garamond",serif;font-size:28px;color:#ffd7ee;font-weight:700;line-height:1}
+  #toast .t2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  /* Reveal */
+  #reveal{position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 28%,rgba(3,2,14,.6) 100%);padding:20px}
+  #reveal .name{font-family:"Cormorant Garamond",serif;font-size:clamp(58px,13vw,124px);font-weight:700;line-height:1;color:#fff;text-shadow:0 0 34px rgba(255,122,200,.9),0 0 90px rgba(180,80,255,.55)}
+  #reveal .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,5vw,42px);color:#ffd7ee;margin-top:8px}
+  #reveal .small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  #reveal .hintline{margin-top:22px;font-size:13px;color:#e9defc;max-width:420px;line-height:1.5}
+  @media (max-width:560px){
+    #topbar h1{font-size:18px;max-width:52vw}#topbar p{display:none}#seasonBadge{font-size:11px;padding:7px 10px}
+    #bloomMeter{top:64px;left:10px;min-width:142px;padding:7px 9px}
+    #toast{bottom:218px}#seasonName{min-width:62px;font-size:16px}
+    #dock{padding:10px 8px 8px}.btn{font-size:12.5px;padding:8px 11px}
+  }
 </style>
 </head>
 <body>
@@ -62,12 +85,13 @@
 <div id="vignette"></div>
 
 <div id="topbar">
-  <div>
-    <h1>A Garden That Speaks of You</h1>
-    <p>Under moonlight · for Phuong</p>
-  </div>
-  <div id="seasonBadge">🌸 Spring — in bloom</div>
+  <div><h1>A Garden That Speaks of You</h1><p>Under moonlight · for Phuong</p></div>
+  <div id="seasonBadge">🌸 Spring — watch them bloom</div>
 </div>
+
+<div id="bloomMeter" aria-live="polite"><label><span>Garden in bloom</span><b id="bloomPct">8%</b></label><div class="track"><div id="bloomFill"></div></div></div>
+
+<div id="seasonFlash"><div class="sf-icon" id="sfIcon">🌸</div><div class="sf-name" id="sfName">Spring</div><div class="sf-sub" id="sfSub">Everything begins again</div></div>
 
 <div id="toast"><div class="t1" id="toastMain">Phuong</div><div class="t2" id="toastSub">written in the petals</div></div>
 
@@ -75,685 +99,516 @@
   <div class="small">Through every season</div>
   <div class="name">Phuong</div>
   <div class="sub">I adore you.</div>
-  <div class="hintline">Use “Cinematic mode” below to watch again — or just drag to walk the garden yourself.</div>
+  <div class="hintline">Drag to walk the garden yourself, tap a glowing flower to read it — or press Cinematic mode to watch the film again.</div>
 </div>
 
 <div id="dock">
   <div id="btnRow">
-    <button class="btn" id="btnHome">⌂ Return to start</button>
+    <button class="btn bloomBtn" id="btnBloom">🌸 Bloom the garden</button>
     <button class="btn active" id="btnCine">🎬 Cinematic mode</button>
+    <button class="btn" id="btnSeasons">▶ Play the seasons</button>
+    <button class="btn" id="btnHome">⌂ Start view</button>
     <button class="btn" id="btnSound">🔊 Sound on</button>
-    <button class="btn" id="btnSeasons">🍂 Play the seasons</button>
+  </div>
+  <div id="seasonPills" role="group" aria-label="Choose a season">
+    <button class="pill active" data-season="0">🌸 Spring</button>
+    <button class="pill" data-season="1">☀️ Summer</button>
+    <button class="pill" data-season="2">🍂 Autumn</button>
+    <button class="pill" data-season="3">❄️ Winter</button>
   </div>
   <div id="seasonRow">
     <label for="seasonSlider">Season</label>
-    <input type="range" id="seasonSlider" min="0" max="300" value="30" aria-label="Season of the year"/>
+    <input type="range" id="seasonSlider" min="0" max="399" value="0" aria-label="Season of the year"/>
     <div id="seasonName">Spring</div>
   </div>
-  <div id="hint">Drag to look around · Scroll or pinch to zoom · Tap a flower to make it bloom · Tap a glowing petal to read it</div>
+  <div id="hint">Drag to look · Scroll / pinch to zoom · <b>Tap any flower</b> to bloom it · Tap a glowing petal to read its message</div>
 </div>
 
 <div id="intro">
   <div class="small">A gift, grown under moonlight</div>
   <h2>A Garden That<br/>Speaks of <em>You</em></h2>
-  <p>Somewhere in this garden, the moonlight falls on flowers that carry words meant only for one person. Baby's breath drifts like snow, roses open petal by petal — and through spring, summer, autumn and winter, one thing never changes.</p>
-  <button id="enterBtn">🌙 &nbsp;Enter the garden</button>
-  <div class="note">Sound begins when you enter · Best with volume up</div>
+  <p>The moonlight falls on flowers that carry words meant only for <strong>Phuong</strong>. Watch each bud grow and open petal by petal — then drag the season slider and see spring turn to summer, autumn and snow. <strong>Through every season, the moonlit flowers never close.</strong></p>
+  <div class="steps"><span>1 · Buds grow &amp; bloom</span><span>2 · Petals carry the words</span><span>3 · Seasons change — love doesn't</span></div>
+  <button id="enterBtn">🌙 &nbsp;Enter &amp; watch it bloom</button>
+  <div class="note">Sound starts when you enter · Best with volume up</div>
 </div>
 
 <script>
-/* ============================================================
-   A Garden That Speaks of You — written from scratch.
-   Three.js scene + GSAP camera film + Web Audio score.
-   ============================================================ */
 (function(){
 "use strict";
-var isMobile = Math.min(window.innerWidth, window.innerHeight) < 700 || 'ontouchstart' in window;
-var FLOWER_N = isMobile ? 26 : 44;
-var DPR = Math.min(window.devicePixelRatio||1, isMobile?1.6:2);
+var isMobile = Math.min(window.innerWidth, window.innerHeight) < 700;
+var FLOWER_N = isMobile ? 22 : 38;
+var DPR = Math.min(window.devicePixelRatio||1, isMobile?1.7:2);
 
-/* ---------- renderer / scene ---------- */
-var container = document.getElementById('scene');
-var renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
-renderer.setPixelRatio(DPR);
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputEncoding = THREE.sRGBEncoding;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
+/* ============ RENDERER / SCENE ============ */
+var container=document.getElementById('scene');
+var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(DPR); renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.25;
 container.appendChild(renderer.domElement);
+var scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0b1030);
+scene.fog=new THREE.FogExp2(0x0b1030,0.022);
+var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,220);
+camera.position.set(0,4.2,12.5);
+var camTarget=new THREE.Vector3(0,1.7,0);
+var camState={theta:0,phi:1.02,radius:12.5,tx:0,ty:1.7,tz:0};
 
-var scene = new THREE.Scene();
-scene.background = new THREE.Color(0x04061a);
-scene.fog = new THREE.FogExp2(0x0a0d2a, 0.028);
-
-var camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 200);
-camera.position.set(0, 7.5, 17);
-
-var camTarget = new THREE.Vector3(0, 1.6, 0);
-var camState = { theta: 0.0, phi: 1.08, radius: 17, tx:0, ty:1.6, tz:0 }; // manual orbit state
-
-/* ---------- lights ---------- */
-scene.add(new THREE.AmbientLight(0x33406e, 0.55));
-var moonLight = new THREE.DirectionalLight(0xcfe0ff, 0.95);
-moonLight.position.set(-9, 15, -6);
-moonLight.castShadow = true;
-moonLight.shadow.mapSize.set(isMobile?1024:2048, isMobile?1024:2048);
-moonLight.shadow.camera.left=-16; moonLight.shadow.camera.right=16;
-moonLight.shadow.camera.top=16; moonLight.shadow.camera.bottom=-16;
+/* ============ LIGHTS ============ */
+var ambient=new THREE.AmbientLight(0x445488,0.75); scene.add(ambient);
+var moonLight=new THREE.DirectionalLight(0xcfe0ff,1.05);
+moonLight.position.set(-9,16,-6); moonLight.castShadow=true;
+moonLight.shadow.mapSize.set(isMobile?1024:2048,isMobile?1024:2048);
+moonLight.shadow.camera.left=-18; moonLight.shadow.camera.right=18; moonLight.shadow.camera.top=18; moonLight.shadow.camera.bottom=-18;
 scene.add(moonLight);
-var beam = new THREE.SpotLight(0xfff2d9, 1.5, 30, 0.42, 0.65, 1);
-beam.position.set(2.5, 13, -2); beam.target.position.set(0,0.8,0);
-beam.castShadow = true; scene.add(beam); scene.add(beam.target);
-var pinkGlow = new THREE.PointLight(0xff5fb0, 0.7, 14); pinkGlow.position.set(0,2.2,0); scene.add(pinkGlow);
+var beam=new THREE.SpotLight(0xfff2d9,1.9,34,0.46,0.6,1);
+beam.position.set(2.5,14,-2); beam.target.position.set(0,0.8,0); beam.castShadow=true; scene.add(beam); scene.add(beam.target);
+var pinkGlow=new THREE.PointLight(0xff5fb0,0.9,16); pinkGlow.position.set(0,2.4,0); scene.add(pinkGlow);
+var warmGlow=new THREE.PointLight(0xff9a3c,0,20); warmGlow.position.set(0,3,4); scene.add(warmGlow);
 
-/* moon + stars */
-var moon = new THREE.Mesh(new THREE.SphereGeometry(1.5,24,24), new THREE.MeshBasicMaterial({color:0xf4f7ff}));
-moon.position.set(-13, 11.5, -22); scene.add(moon);
-var moonHalo = new THREE.Mesh(new THREE.SphereGeometry(2.3,24,24), new THREE.MeshBasicMaterial({color:0x8fa8ff, transparent:true, opacity:0.16}));
-moonHalo.position.copy(moon.position); scene.add(moonHalo);
-(function stars(){
-  var g=new THREE.BufferGeometry(), n=isMobile?300:700, pos=new Float32Array(n*3);
-  for(var i=0;i<n;i++){ pos[i*3]=(Math.random()-0.5)*90; pos[i*3+1]=8+Math.random()*26; pos[i*3+2]=-14-Math.random()*36; }
-  g.setAttribute('position', new THREE.BufferAttribute(pos,3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({color:0xdde6ff,size:0.09,transparent:true,opacity:0.85})));
+/* Moon + stars */
+var moon=new THREE.Mesh(new THREE.SphereGeometry(1.6,24,24),new THREE.MeshBasicMaterial({color:0xf6f8ff}));
+moon.position.set(-13,12,-24); scene.add(moon);
+var halo=new THREE.Mesh(new THREE.SphereGeometry(2.6,24,24),new THREE.MeshBasicMaterial({color:0x8fa8ff,transparent:true,opacity:0.16}));
+halo.position.copy(moon.position); scene.add(halo);
+(function(){var g=new THREE.BufferGeometry(),n=isMobile?350:750,pos=new Float32Array(n*3);for(var i=0;i<n;i++){pos[i*3]=(Math.random()-0.5)*95;pos[i*3+1]=8+Math.random()*28;pos[i*3+2]=-14-Math.random()*38;}g.setAttribute('position',new THREE.BufferAttribute(pos,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xdde6ff,size:0.1,transparent:true,opacity:0.9})));})();
+
+/* ============ GROUND / CLEARING / BEAM CONE ============ */
+var groundMat=new THREE.MeshStandardMaterial({color:0x17452a,roughness:1});
+var ground=new THREE.Mesh(new THREE.CircleGeometry(28,52),groundMat);
+ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+var clearing=new THREE.Mesh(new THREE.CircleGeometry(3.6,40),new THREE.MeshStandardMaterial({color:0x33406a,roughness:0.9,emissive:0x16224a,emissiveIntensity:0.7}));
+clearing.rotation.x=-Math.PI/2; clearing.position.y=0.015; clearing.receiveShadow=true; scene.add(clearing);
+var beamCone=new THREE.Mesh(new THREE.ConeGeometry(3.3,13,32,1,true),new THREE.MeshBasicMaterial({color:0xdfe9ff,transparent:true,opacity:0.06,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+beamCone.position.set(1.1,6.6,-0.9); beamCone.rotation.z=0.1; scene.add(beamCone);
+
+/* Trees around the edge — their colour is one of the clearest season signals */
+var treeCrowns=[];
+(function(){
+  var trunkMat=new THREE.MeshStandardMaterial({color:0x3a2417,roughness:1});
+  for(var i=0;i<14;i++){
+    var a=(i/14)*Math.PI*2+Math.random()*0.3, r=13+Math.random()*5;
+    var t=new THREE.Group();
+    var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.26,2.2,7),trunkMat); trunk.position.y=1.1; trunk.castShadow=true; t.add(trunk);
+    var cm=new THREE.MeshStandardMaterial({color:0x1d6b38,roughness:0.9});
+    var c1=new THREE.Mesh(new THREE.SphereGeometry(1.5+Math.random()*0.6,10,10),cm); c1.position.y=3.1; c1.castShadow=true; t.add(c1);
+    var c2=new THREE.Mesh(new THREE.SphereGeometry(1.0,9,9),cm); c2.position.set(0.8,2.5,0.3); t.add(c2);
+    treeCrowns.push(cm);
+    t.position.set(Math.cos(a)*r,0,Math.sin(a)*r); scene.add(t);
+  }
 })();
 
-/* ---------- ground ---------- */
-var groundMat = new THREE.MeshStandardMaterial({color:0x0e2b1c, roughness:1});
-var ground = new THREE.Mesh(new THREE.CircleGeometry(26, 48), groundMat);
-ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
-var clearing = new THREE.Mesh(new THREE.CircleGeometry(3.4, 40),
-  new THREE.MeshStandardMaterial({color:0x2a3550, roughness:0.9, emissive:0x111a33, emissiveIntensity:0.6}));
-clearing.rotation.x=-Math.PI/2; clearing.position.y=0.012; clearing.receiveShadow=true; scene.add(clearing);
-/* visible moonbeam cone */
-var beamCone = new THREE.Mesh(new THREE.ConeGeometry(3.1, 12.5, 32, 1, true),
-  new THREE.MeshBasicMaterial({color:0xdfe9ff, transparent:true, opacity:0.055, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending}));
-beamCone.position.set(1.1, 6.4, -0.9); beamCone.rotation.z = 0.1; scene.add(beamCone);
-
-/* ---------- petal text textures (text drawn INTO the petal) ---------- */
-function petalTexture(hex, text, opts){
-  opts = opts||{};
-  var c=document.createElement('canvas'); c.width=256; c.height=256;
-  var x=c.getContext('2d');
-  var grad=x.createLinearGradient(0,256,0,0);
-  grad.addColorStop(0, shade(hex,-28)); grad.addColorStop(0.55, hex); grad.addColorStop(1, shade(hex,38));
-  x.fillStyle=grad;
-  /* petal silhouette */
-  x.beginPath(); x.moveTo(128,250);
-  x.bezierCurveTo(28,190, 22,80, 128,8);
-  x.bezierCurveTo(234,80, 228,190, 128,250); x.closePath(); x.fill();
-  /* veins */
-  x.strokeStyle='rgba(255,255,255,0.16)'; x.lineWidth=2;
-  for(var v=-2;v<=2;v++){ x.beginPath(); x.moveTo(128,246); x.quadraticCurveTo(128+v*26,140,128+v*40,26+Math.abs(v)*16); x.stroke(); }
+/* ============ PETAL TEXTURES — words drawn INTO the petal ============ */
+function shade(hex,amt){var n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);}
+function petalTexture(hex,text,opts){
+  opts=opts||{}; var c=document.createElement('canvas'); c.width=512; c.height=512; var x=c.getContext('2d');
+  var grad=x.createLinearGradient(0,512,0,0); grad.addColorStop(0,shade(hex,-30)); grad.addColorStop(0.55,hex); grad.addColorStop(1,shade(hex,44));
+  x.fillStyle=grad; x.beginPath(); x.moveTo(256,502); x.bezierCurveTo(52,382,42,160,256,14); x.bezierCurveTo(470,160,460,382,256,502); x.closePath(); x.fill();
+  x.strokeStyle='rgba(255,255,255,0.18)'; x.lineWidth=3;
+  for(var v=-2;v<=2;v++){x.beginPath();x.moveTo(256,494);x.quadraticCurveTo(256+v*52,280,256+v*80,52+Math.abs(v)*30);x.stroke();}
   if(text){
-    x.save(); x.beginPath(); x.moveTo(128,250);
-    x.bezierCurveTo(28,190,22,80,128,8); x.bezierCurveTo(234,80,228,190,128,250); x.closePath(); x.clip();
-    x.fillStyle = opts.color || 'rgba(255,246,252,0.96)';
-    x.shadowColor = opts.glow || 'rgba(255,180,230,0.95)'; x.shadowBlur = 13;
-    x.textAlign='center'; x.textBaseline='middle';
-    /* arc the text along the petal curve */
-    var word=text, cx=128, cy=300, R=185, spread=Math.min(0.34, 0.62/Math.max(4,word.length)*2.2);
+    x.save(); x.beginPath(); x.moveTo(256,502); x.bezierCurveTo(52,382,42,160,256,14); x.bezierCurveTo(470,160,460,382,256,502); x.closePath(); x.clip();
+    x.fillStyle=opts.color||'rgba(255,248,253,0.98)'; x.shadowColor=opts.glow||'rgba(255,180,230,0.95)'; x.shadowBlur=18; x.textAlign='center'; x.textBaseline='middle';
+    var word=text,cx=256,cy=610,R=380,spread=Math.min(0.30,5.2/Math.max(6,word.length));
     var start=-((word.length-1)*spread)/2;
-    x.font='600 '+(word.length>9?27:34)+'px "Cormorant Garamond", Georgia, serif';
-    for(var i=0;i<word.length;i++){
-      var a=start+i*spread;
-      x.save(); x.translate(cx+Math.sin(a)*R, cy-Math.cos(a)*R); x.rotate(a); x.fillText(word[i],0,0); x.restore();
-    }
+    x.font='700 '+(word.length>9?52:66)+'px "Cormorant Garamond", Georgia, serif';
+    for(var i=0;i<word.length;i++){var a=start+i*spread;x.save();x.translate(cx+Math.sin(a)*R,cy-Math.cos(a)*R);x.rotate(a);x.fillText(word[i],0,0);x.restore();}
     x.restore();
   }
   var t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
 }
-function shade(hex, amt){
-  var n=parseInt(hex.slice(1),16), r=Math.max(0,Math.min(255,(n>>16)+amt)), g=Math.max(0,Math.min(255,((n>>8)&255)+amt)), b=Math.max(0,Math.min(255,(n&255)+amt));
-  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
-}
-
-/* petal geometry: bent plane */
 function petalGeo(w,l,bend){
-  var g=new THREE.PlaneGeometry(w,l,6,8), p=g.attributes.position;
-  for(var i=0;i<p.count;i++){
-    var y=p.getY(i), t=(y+l/2)/l;
-    p.setZ(i, Math.sin(t*Math.PI*0.5)*bend - t*t*bend*0.35);
-    p.setX(i, p.getX(i)*(1-t*0.55));
-  }
+  var g=new THREE.PlaneGeometry(w,l,6,9),p=g.attributes.position;
+  for(var i=0;i<p.count;i++){var y=p.getY(i),t=(y+l/2)/l;p.setZ(i,Math.sin(t*Math.PI*0.5)*bend-t*t*bend*0.32);p.setX(i,p.getX(i)*(1-t*0.5));}
   g.computeVertexNormals(); return g;
 }
 
-/* ---------- flower factory ---------- */
-var palette = ['#ff2e88','#ff5fa2','#e83ae0','#ff7a59','#ffb52e','#9b4dff','#ff3d5e','#ff8ac2','#c86bff','#ffd23e'];
-var insideWords  = ['Phuong','My lady','Phuong','My lady'];
-var outsideWords = ['I adore you','I adore you','I adore you'];
-var leafWords    = ['My baby','forever yours','my lady, my baby','always, in every season','cutie pie'];
-var flowers=[]; var pickMeshes=[];
-
+/* ============ FLOWERS ============ */
+var palette=['#ff2e88','#ff5fa2','#e83ae0','#ff7a59','#ffb52e','#9b4dff','#ff3d5e','#ff8ac2','#c86bff','#ffd23e'];
+var insideWords=['Phuong','My lady','Phuong','My lady'];
+var outsideWords=['I adore you','I adore you','I adore you'];
+var leafWords=['My baby','forever yours','my lady, my baby','always, in every season','cutie pie'];
+var flowers=[],pickMeshes=[];
 function makeLeaf(text){
-  var tex = petalTexture('#2e7d46', text, {color:'rgba(240,255,240,0.95)', glow:'rgba(160,255,190,0.8)'});
-  var m = new THREE.Mesh(petalGeo(0.34,0.72,0.16), new THREE.MeshStandardMaterial({map:tex, side:THREE.DoubleSide, roughness:0.7, transparent:true, alphaTest:0.35}));
+  var tex=petalTexture('#2e8b4a',text,{color:'rgba(245,255,245,0.97)',glow:'rgba(160,255,190,0.85)'});
+  var m=new THREE.Mesh(petalGeo(0.46,0.95,0.2),new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:0.7,transparent:true,alphaTest:0.3}));
   m.castShadow=true; return m;
 }
-
 function makeFlower(cfg){
-  var group=new THREE.Group();
-  var h=cfg.h, lean=cfg.lean;
-  /* curved stem */
-  var pts=[]; for(var i=0;i<=5;i++){ var t=i/5; pts.push(new THREE.Vector3(Math.sin(t*lean)*0.55*t, t*h, Math.cos(t*lean*0.7)*0.3*t)); }
+  var group=new THREE.Group(); var h=cfg.h, lean=cfg.lean;
+  var pts=[]; for(var i=0;i<=5;i++){var t=i/5;pts.push(new THREE.Vector3(Math.sin(t*lean)*0.6*t,t*h,Math.cos(t*lean*0.7)*0.32*t));}
   var curve=new THREE.CatmullRomCurve3(pts);
-  var stem=new THREE.Mesh(new THREE.TubeGeometry(curve,10,0.035,6), new THREE.MeshStandardMaterial({color:0x2f7a44, roughness:0.85}));
+  var stem=new THREE.Mesh(new THREE.TubeGeometry(curve,12,0.045,7),new THREE.MeshStandardMaterial({color:0x2f8a46,roughness:0.85}));
   stem.castShadow=true; group.add(stem);
   var top=curve.getPoint(1);
-  /* leaves */
-  var leafText = cfg.moonlit ? leafWords[Math.floor(Math.random()*leafWords.length)] : null;
-  for(var li=0; li<2; li++){
-    var leaf=makeLeaf(li===0?leafText:null);
-    var lp=curve.getPoint(0.35+li*0.22);
-    leaf.position.copy(lp); leaf.rotation.set(-0.7, li*2.4+cfg.rot, 0.9*(li? -1:1));
-    leaf.userData.baseRotX=-0.7; group.add(leaf);
-    if(cfg.moonlit && li===0){ leaf.userData.msg=leafText; leaf.userData.kind='leaf'; pickMeshes.push(leaf); }
+  var leafText=cfg.moonlit?leafWords[Math.floor(Math.random()*leafWords.length)]:null;
+  for(var li=0;li<2;li++){
+    var leaf=makeLeaf(li===0?leafText:null); var lp=curve.getPoint(0.35+li*0.22);
+    leaf.position.copy(lp); leaf.rotation.set(-0.75,li*2.4+cfg.rot,0.95*(li?-1:1)); group.add(leaf);
+    if(cfg.moonlit&&li===0){leaf.userData.msg=leafText;leaf.userData.kind='leaf';pickMeshes.push(leaf);}
   }
-  /* head */
-  var head=new THREE.Group(); head.position.copy(top); head.rotation.z=lean*0.35; group.add(head);
-  var layers = cfg.type==='rose'?3:(cfg.type==='tulip'?2:1);
-  var perLayer = cfg.type==='rose'?[7,5,3]:(cfg.type==='lily'?[6]:[8]);
-  var petalGroups=[];
-  for(var L=0; L<layers; L++){
-    var pg=new THREE.Group(); var count=perLayer[Math.min(L,perLayer.length-1)];
-    for(var pi=0; pi<count; pi++){
-      var inTxt  = cfg.moonlit ? insideWords[(cfg.idx+pi)%insideWords.length] : null;
-      var outTxt = cfg.moonlit ? outsideWords[(cfg.idx+pi)%outsideWords.length] : null;
-      var col = cfg.colors[(pi+L)%cfg.colors.length];
+  var head=new THREE.Group(); head.position.copy(top); head.rotation.z=lean*0.3; group.add(head);
+  /* green bud that shrinks away as the flower opens — makes "closed → open" unmistakable */
+  var bud=new THREE.Mesh(new THREE.SphereGeometry(0.20,12,12),new THREE.MeshStandardMaterial({color:0x2e7d46,roughness:0.7}));
+  bud.scale.set(0.8,1.35,0.8); bud.position.y=0.16; head.add(bud);
+  var layers=cfg.type==='rose'?3:(cfg.type==='tulip'?2:2);
+  var perLayer=cfg.type==='rose'?[8,6,4]:(cfg.type==='lily'?[6,5]:[9,6]);
+  var pivots=[];
+  for(var L=0;L<layers;L++){
+    var count=perLayer[Math.min(L,perLayer.length-1)];
+    for(var pi=0;pi<count;pi++){
+      var inTxt=cfg.moonlit?insideWords[(cfg.idx+pi)%insideWords.length]:null;
+      var outTxt=cfg.moonlit?outsideWords[(cfg.idx+pi)%outsideWords.length]:null;
+      var col=cfg.colors[(pi+L)%cfg.colors.length];
+      var size=(cfg.type==='lily'?1.05:cfg.type==='tulip'?0.78:0.72)*(1-L*0.22);
       var holder=new THREE.Group();
-      var size = (cfg.type==='lily'?0.85:cfg.type==='tulip'?0.62:0.58) * (1-L*0.24);
-      var front=new THREE.Mesh(petalGeo(size,size*1.5,size*0.42),
-        new THREE.MeshStandardMaterial({map:petalTexture(col,inTxt), side:THREE.FrontSide, roughness:0.5, transparent:true, alphaTest:0.35, emissive:new THREE.Color(col), emissiveIntensity: cfg.moonlit?0.14:0.05}));
-      var back=new THREE.Mesh(petalGeo(size,size*1.5,size*0.42),
-        new THREE.MeshStandardMaterial({map:petalTexture(shade(col,-14),outTxt,{color:'rgba(255,240,250,0.95)'}), side:THREE.BackSide, roughness:0.5, transparent:true, alphaTest:0.35, emissive:new THREE.Color(col), emissiveIntensity: cfg.moonlit?0.12:0.04}));
+      var front=new THREE.Mesh(petalGeo(size,size*1.55,size*0.45),new THREE.MeshStandardMaterial({map:petalTexture(col,inTxt),side:THREE.FrontSide,roughness:0.48,transparent:true,alphaTest:0.3,emissive:new THREE.Color(col),emissiveIntensity:cfg.moonlit?0.22:0.07}));
+      var back=new THREE.Mesh(petalGeo(size,size*1.55,size*0.45),new THREE.MeshStandardMaterial({map:petalTexture(shade(col,-14),outTxt,{color:'rgba(255,242,250,0.97)'}),side:THREE.BackSide,roughness:0.48,transparent:true,alphaTest:0.3,emissive:new THREE.Color(col),emissiveIntensity:cfg.moonlit?0.18:0.05}));
       front.castShadow=true;
-      front.userData={msg:inTxt, kind:'inside', flower:null};
-      back.userData={msg:outTxt, kind:'outside', flower:null};
-      if(cfg.moonlit){ pickMeshes.push(front); pickMeshes.push(back); }
-      holder.add(front); holder.add(back);
-      holder.position.y = size*0.4;
-      var pivot=new THREE.Group(); pivot.add(holder);
-      pivot.rotation.y = (pi/count)*Math.PI*2 + L*0.5;
-      pivot.userData.layer=L;
-      pg.add(pivot); petalGroups.push(pivot);
+      front.userData={msg:inTxt,kind:'inside',flower:null}; back.userData={msg:outTxt,kind:'outside',flower:null};
+      if(cfg.moonlit){pickMeshes.push(front);pickMeshes.push(back);}
+      holder.add(front); holder.add(back); holder.position.y=size*0.42;
+      var pivot=new THREE.Group(); pivot.add(holder); pivot.rotation.y=(pi/count)*Math.PI*2+L*0.55; pivot.userData.layer=L;
+      head.add(pivot); pivots.push(pivot);
     }
-    head.add(pg);
   }
-  /* centre */
-  var centre=new THREE.Mesh(new THREE.SphereGeometry(cfg.type==='rose'?0.11:0.14,10,10),
-    new THREE.MeshStandardMaterial({color:0xffd23e, emissive:0xcc8f00, emissiveIntensity:0.5, roughness:0.6}));
-  centre.position.y=0.1; head.add(centre);
-  group.position.set(cfg.x,0,cfg.z); group.rotation.y=cfg.rot;
-  scene.add(group);
-  var F={group:group, head:head, pivots:petalGroups, bloom:cfg.bloom, targetBloom:cfg.bloom, moonlit:cfg.moonlit, phase:Math.random()*Math.PI*2, type:cfg.type, topWorld:new THREE.Vector3(cfg.x+top.x, h, cfg.z+top.z)};
-  petalGroups.forEach(function(p){ p.children[0].children.forEach(function(m){ m.userData.flower=F; }); });
+  var centre=new THREE.Mesh(new THREE.SphereGeometry(cfg.type==='rose'?0.13:0.17,12,12),new THREE.MeshStandardMaterial({color:0xffd23e,emissive:0xdd9900,emissiveIntensity:0.7,roughness:0.5}));
+  centre.position.y=0.14; head.add(centre);
+  group.position.set(cfg.x,0,cfg.z); group.rotation.y=cfg.rot; scene.add(group);
+  var F={group:group,head:head,bud:bud,pivots:pivots,bloom:cfg.bloom,targetBloom:cfg.bloom,grow:0.25,moonlit:cfg.moonlit,phase:Math.random()*Math.PI*2,type:cfg.type,topWorld:new THREE.Vector3(cfg.x+top.x,h,cfg.z+top.z)};
+  group.scale.set(1,0.25,1);
+  pivots.forEach(function(p){p.children[0].children.forEach(function(m){m.userData.flower=F;});});
   flowers.push(F); applyBloom(F); return F;
 }
+function easeOut(t){return 1-Math.pow(1-t,3);}
 function applyBloom(F){
+  var b=F.bloom;
   F.pivots.forEach(function(p){
-    var layerDelay = p.userData.layer*0.22;
-    var b = Math.max(0, Math.min(1, (F.bloom-layerDelay)/(1-layerDelay||1)));
-    var closed = 0.12, open = F.type==='tulip'?0.75:(F.type==='lily'?1.35:1.05);
-    p.rotation.x = -(closed + (open-closed)*easeOut(b)) + (F.type==='tulip'?-0.15:0);
-    var s = 0.55+0.45*b; p.scale.set(s,s,s);
+    var delay=p.userData.layer*0.20; /* outer petals first, inner petals after */
+    var lb=Math.max(0,Math.min(1,(b-delay)/Math.max(0.01,1-delay)));
+    var e=easeOut(lb);
+    var open=F.type==='tulip'?0.82:(F.type==='lily'?1.42:1.12);
+    p.rotation.x=-(0.06+(open-0.06)*e); /* 0.06 = tight upright bud · open = petals laid wide */
+    var s=0.35+0.75*e; p.scale.set(s,s,s);
   });
+  F.head.scale.setScalar(0.55+0.60*b);
+  F.bud.scale.set(Math.max(0.01,0.8*(1-b)),Math.max(0.01,1.35*(1-b*0.92)),Math.max(0.01,0.8*(1-b)));
+  F.bud.visible=b<0.92;
+  F.group.scale.y=F.grow;
 }
-function easeOut(t){ return 1-Math.pow(1-t,3); }
-
-/* moonlit message flowers — ring in the clearing */
-var moonlitFlowers=[];
-var mTypes=['rose','lily','rose','cosmos','lily','rose'];
-for(var mi=0; mi<6; mi++){
-  var ang=(mi/6)*Math.PI*2 + 0.4, rr=1.55+ (mi%2)*0.5;
-  moonlitFlowers.push(makeFlower({idx:mi, type:mTypes[mi], x:Math.cos(ang)*rr, z:Math.sin(ang)*rr,
-    h:1.7+Math.random()*0.9, lean:0.5+Math.random()*0.4, rot:Math.random()*6.28, bloom:0.25, moonlit:true,
-    colors:[palette[mi%palette.length], palette[(mi+3)%palette.length]]}));
-}
-/* surrounding garden */
+var moonlitFlowers=[]; var mTypes=['rose','lily','rose','cosmos','lily','rose'];
+for(var mi=0;mi<6;mi++){var ang=(mi/6)*Math.PI*2+0.4,rr=1.7+(mi%2)*0.55;
+  moonlitFlowers.push(makeFlower({idx:mi,type:mTypes[mi],x:Math.cos(ang)*rr,z:Math.sin(ang)*rr,h:2.1+Math.random()*0.9,lean:0.45+Math.random()*0.35,rot:Math.random()*6.28,bloom:0,moonlit:true,colors:[palette[mi%palette.length],palette[(mi+3)%palette.length]]}));}
 var gTypes=['rose','lily','tulip','cosmos'];
-for(var gi=0; gi<FLOWER_N; gi++){
-  var a=Math.random()*Math.PI*2, r=3.6+Math.random()*9.5;
-  makeFlower({idx:gi+7, type:gTypes[gi%4], x:Math.cos(a)*r, z:Math.sin(a)*r,
-    h:1.1+Math.random()*1.5, lean:0.3+Math.random()*0.7, rot:Math.random()*6.28,
-    bloom:[0.05,0.45,1][gi%3], moonlit:false,
-    colors:[palette[gi%palette.length], palette[(gi+4)%palette.length], palette[(gi+7)%palette.length]]});
-}
+for(var gi=0;gi<FLOWER_N;gi++){var a2=Math.random()*Math.PI*2,r2=3.9+Math.random()*9.5;
+  makeFlower({idx:gi+7,type:gTypes[gi%4],x:Math.cos(a2)*r2,z:Math.sin(a2)*r2,h:1.5+Math.random()*1.6,lean:0.3+Math.random()*0.6,rot:Math.random()*6.28,bloom:0,moonlit:false,colors:[palette[gi%palette.length],palette[(gi+4)%palette.length],palette[(gi+7)%palette.length]]});}
 
-/* ---------- baby's breath (her favourite) ---------- */
+/* Baby's breath */
 var breathGroups=[];
 function makeBreath(x,z,s){
-  var g=new THREE.Group();
-  var stemMat=new THREE.LineBasicMaterial({color:0x7fae7a, transparent:true, opacity:0.7});
-  var budMat=new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xbbbbcc, emissiveIntensity:0.25, roughness:0.4});
-  var budGeo=new THREE.SphereGeometry(0.045,6,6);
-  for(var b=0;b<7;b++){
-    var bx=(Math.random()-0.5)*0.7*s, bz=(Math.random()-0.5)*0.7*s, by=(0.7+Math.random()*0.6)*s;
-    var lg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), new THREE.Vector3(bx,by,bz)]);
-    g.add(new THREE.Line(lg, stemMat));
-    for(var k=0;k<5;k++){
-      var bud=new THREE.Mesh(budGeo,budMat);
-      bud.position.set(bx+(Math.random()-0.5)*0.16, by+(Math.random()-0.5)*0.14, bz+(Math.random()-0.5)*0.16);
-      g.add(bud);
-    }
-  }
+  var g=new THREE.Group(); var stemMat=new THREE.LineBasicMaterial({color:0x8fbf8a,transparent:true,opacity:0.75});
+  var budMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xccccdd,emissiveIntensity:0.35,roughness:0.4});
+  var budGeo=new THREE.SphereGeometry(0.055,7,7);
+  for(var b=0;b<8;b++){var bx=(Math.random()-0.5)*0.8*s,bz=(Math.random()-0.5)*0.8*s,by=(0.85+Math.random()*0.7)*s;
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(bx,by,bz)]),stemMat));
+    for(var k=0;k<6;k++){var bud=new THREE.Mesh(budGeo,budMat);bud.position.set(bx+(Math.random()-0.5)*0.2,by+(Math.random()-0.5)*0.16,bz+(Math.random()-0.5)*0.2);g.add(bud);}}
   g.position.set(x,0,z); scene.add(g); breathGroups.push(g); return g;
 }
-for(var bi=0; bi<(isMobile?10:16); bi++){
-  var ba=Math.random()*Math.PI*2, br= bi<5 ? 2.2+Math.random()*1.2 : 4+Math.random()*8;
-  makeBreath(Math.cos(ba)*br, Math.sin(ba)*br, 0.9+Math.random()*0.7);
-}
-/* tiny wildflowers on the ground */
-(function wild(){
-  var geo=new THREE.SphereGeometry(0.05,6,6);
-  var mats=palette.map(function(c){ return new THREE.MeshStandardMaterial({color:new THREE.Color(c), emissive:new THREE.Color(c), emissiveIntensity:0.35}); });
-  var inst=new THREE.InstancedMesh(geo, mats[0], 1); /* placeholder replaced below */
-  scene.remove(inst);
-  var n=isMobile?90:180, dummy=new THREE.Object3D();
-  var merged=new THREE.Group();
-  mats.forEach(function(m,mi2){
-    var im=new THREE.InstancedMesh(geo,m,Math.ceil(n/mats.length));
-    for(var i=0;i<im.count;i++){
-      var a=Math.random()*Math.PI*2, r=2+Math.random()*12;
-      dummy.position.set(Math.cos(a)*r, 0.06+Math.random()*0.1, Math.sin(a)*r);
-      dummy.updateMatrix(); im.setMatrixAt(i,dummy.matrix);
-    }
-    merged.add(im);
-  });
-  scene.add(merged);
-})();
+for(var bi=0;bi<(isMobile?11:17);bi++){var ba=Math.random()*Math.PI*2,br=bi<5?2.4+Math.random()*1.2:4.2+Math.random()*8;makeBreath(Math.cos(ba)*br,Math.sin(ba)*br,1+Math.random()*0.7);}
+/* Wildflowers */
+(function(){var geo=new THREE.SphereGeometry(0.06,6,6);var n=isMobile?100:200,dummy=new THREE.Object3D();
+  palette.forEach(function(c){var m=new THREE.MeshStandardMaterial({color:new THREE.Color(c),emissive:new THREE.Color(c),emissiveIntensity:0.4});var im=new THREE.InstancedMesh(geo,m,Math.ceil(n/palette.length));
+    for(var i=0;i<im.count;i++){var a=Math.random()*Math.PI*2,r=2+Math.random()*12.5;dummy.position.set(Math.cos(a)*r,0.07+Math.random()*0.12,Math.sin(a)*r);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);}scene.add(im);});})();
 
-/* ---------- the two of us ---------- */
+/* ============ THE TWO OF US ============ */
 function makePerson(o){
-  var g=new THREE.Group();
-  var skin=new THREE.MeshStandardMaterial({color:o.skin, roughness:0.65});
-  var cloth=new THREE.MeshStandardMaterial({color:o.cloth, roughness:0.85});
-  var hairM=new THREE.MeshStandardMaterial({color:0x14100e, roughness:0.95});
-  var body=new THREE.Mesh(new THREE.CylinderGeometry(0.13*o.s,0.19*o.s,o.h*0.52,10), cloth);
-  body.position.y=o.h*0.45; body.castShadow=true; g.add(body);
-  var head=new THREE.Mesh(new THREE.SphereGeometry(0.115*o.s,14,14), skin);
-  head.position.y=o.h*0.86; head.castShadow=true; g.add(head);
-  if(o.curly){ /* his curls: cluster of small dark spheres */
-    for(var i=0;i<14;i++){
-      var cs=new THREE.Mesh(new THREE.SphereGeometry(0.045,6,6), hairM);
-      var aa=Math.random()*Math.PI*2, rr2=Math.random()*0.08;
-      cs.position.set(Math.cos(aa)*rr2, o.h*0.86+0.085+Math.random()*0.04, Math.sin(aa)*rr2);
-      g.add(cs);
-    }
-  } else { /* her long black hair */
-    var hair=new THREE.Mesh(new THREE.BoxGeometry(0.24*o.s, o.h*0.42, 0.07), hairM);
-    hair.position.set(0, o.h*0.68, -0.085*o.s); g.add(hair);
-    var cap=new THREE.Mesh(new THREE.SphereGeometry(0.12*o.s,12,10,0,Math.PI*2,0,Math.PI*0.55), hairM);
-    cap.position.y=o.h*0.875; g.add(cap);
-  }
-  /* arms angled toward each other (holding hands) */
-  var armGeo=new THREE.CylinderGeometry(0.035*o.s,0.032*o.s,o.h*0.34,8);
-  var armL=new THREE.Mesh(armGeo, cloth); armL.position.set(-0.17*o.s,o.h*0.6,0); armL.rotation.z=0.5; g.add(armL);
-  var armR=new THREE.Mesh(armGeo, cloth); armR.position.set(0.17*o.s,o.h*0.6,0); armR.rotation.z=-0.5; g.add(armR);
+  var g=new THREE.Group(); var skin=new THREE.MeshStandardMaterial({color:o.skin,roughness:0.65}); var cloth=new THREE.MeshStandardMaterial({color:o.cloth,roughness:0.85}); var hairM=new THREE.MeshStandardMaterial({color:0x161110,roughness:0.95});
+  var body=new THREE.Mesh(new THREE.CylinderGeometry(0.14*o.s,0.20*o.s,o.h*0.52,10),cloth); body.position.y=o.h*0.45; body.castShadow=true; g.add(body);
+  var head=new THREE.Mesh(new THREE.SphereGeometry(0.12*o.s,14,14),skin); head.position.y=o.h*0.86; head.castShadow=true; g.add(head);
+  if(o.curly){for(var i=0;i<16;i++){var cs=new THREE.Mesh(new THREE.SphereGeometry(0.048,6,6),hairM);var aa=Math.random()*Math.PI*2,rr2=Math.random()*0.085;cs.position.set(Math.cos(aa)*rr2,o.h*0.86+0.09+Math.random()*0.045,Math.sin(aa)*rr2);g.add(cs);}}
+  else{var hair=new THREE.Mesh(new THREE.BoxGeometry(0.25*o.s,o.h*0.44,0.075),hairM);hair.position.set(0,o.h*0.67,-0.09*o.s);g.add(hair);var cap=new THREE.Mesh(new THREE.SphereGeometry(0.125*o.s,12,10,0,Math.PI*2,0,Math.PI*0.55),hairM);cap.position.y=o.h*0.875;g.add(cap);}
+  var armGeo=new THREE.CylinderGeometry(0.036*o.s,0.033*o.s,o.h*0.34,8);
+  var armL=new THREE.Mesh(armGeo,cloth);armL.position.set(-0.18*o.s,o.h*0.6,0);armL.rotation.z=0.52;g.add(armL);
+  var armR=new THREE.Mesh(armGeo,cloth);armR.position.set(0.18*o.s,o.h*0.6,0);armR.rotation.z=-0.52;g.add(armR);
   g.position.set(o.x,0,o.z); g.rotation.y=o.ry; scene.add(g); return g;
 }
-/* Faz — light-skinned, curly hair, a little taller. Phuong — long black hair, a little shorter. Side by side in the clearing, holding hands. */
-var him = makePerson({h:1.78, s:1, skin:0xc68863, cloth:0x2c3e6b, curly:true,  x:-0.34, z:2.55, ry:Math.PI});
-var her = makePerson({h:1.58, s:0.96, skin:0xf2c9a4, cloth:0x8e2a5c, curly:false, x:0.34, z:2.55, ry:Math.PI});
+var him=makePerson({h:1.82,s:1,skin:0xc68863,cloth:0x2c3e6b,curly:true,x:-0.36,z:2.7,ry:Math.PI});
+var her=makePerson({h:1.60,s:0.96,skin:0xf2c9a4,cloth:0x9b2a5e,curly:false,x:0.36,z:2.7,ry:Math.PI});
 
-/* ---------- particles: fireflies, snow, autumn leaves ---------- */
-function makePoints(n, color, size, opacity){
-  var g=new THREE.BufferGeometry(), pos=new Float32Array(n*3);
-  for(var i=0;i<n;i++){ pos[i*3]=(Math.random()-0.5)*26; pos[i*3+1]=Math.random()*7; pos[i*3+2]=(Math.random()-0.5)*26; }
-  g.setAttribute('position', new THREE.BufferAttribute(pos,3));
-  var p=new THREE.Points(g, new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:opacity,depthWrite:false,blending:THREE.AdditiveBlending}));
+/* ============ PARTICLES — one system per season ============ */
+function makePoints(n,color,size){
+  var g=new THREE.BufferGeometry(),pos=new Float32Array(n*3);
+  for(var i=0;i<n;i++){pos[i*3]=(Math.random()-0.5)*28;pos[i*3+1]=Math.random()*8;pos[i*3+2]=(Math.random()-0.5)*28;}
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var p=new THREE.Points(g,new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
   scene.add(p); return p;
 }
-var fireflies = makePoints(isMobile?70:140, 0xffe9a8, 0.07, 0.85);
-var snow = makePoints(isMobile?250:600, 0xffffff, 0.09, 0.0);
-var leavesP = makePoints(isMobile?80:160, 0xff8c3a, 0.13, 0.0);
+var blossomP=makePoints(isMobile?120:260,0xffb7dd,0.13); blossomP.material.blending=THREE.NormalBlending;
+var fireflies=makePoints(isMobile?70:150,0xffe9a8,0.08);
+var leavesP=makePoints(isMobile?110:240,0xff8c2e,0.17); leavesP.material.blending=THREE.NormalBlending;
+var snowP=makePoints(isMobile?350:800,0xffffff,0.11); snowP.material.blending=THREE.NormalBlending;
 
-/* ---------- seasons ---------- */
-var seasonVal = 0.3; /* 0 spring · 1 summer · 2 autumn · 3 winter (wraps) */
-var seasonNames=['Spring','Summer','Autumn','Winter'];
-var seasonBadge=document.getElementById('seasonBadge'), seasonNameEl=document.getElementById('seasonName');
-var groundSpring=new THREE.Color(0x0e2b1c), groundAutumn=new THREE.Color(0x3a2410), groundWinter=new THREE.Color(0xb9c8e8);
-function applySeason(v){
-  seasonVal=v;
-  var idx=Math.floor(v)%4, frac=v-Math.floor(v);
-  var name=seasonNames[idx];
-  seasonNameEl.textContent=name;
-  var note = idx===0?'🌸 Spring — in bloom': idx===1?'🌿 Summer — in full bloom': idx===2?'🍂 Autumn — golden, still blooming': '❄️ Winter — snow falls, love stays';
-  seasonBadge.textContent=note;
-  /* winter weight peaks mid-winter segment */
-  var winterW = idx===3 ? Math.sin(Math.min(1,frac+0.25)*Math.PI) : 0;
-  var autumnW = idx===2 ? Math.sin(Math.min(1,frac+0.25)*Math.PI) : 0;
-  snow.material.opacity = winterW*0.9;
-  leavesP.material.opacity = autumnW*0.85;
-  if(idx===3) groundMat.color.copy(groundSpring).lerp(groundWinter, winterW);
-  else if(idx===2) groundMat.color.copy(groundSpring).lerp(groundAutumn, autumnW);
-  else groundMat.color.copy(groundSpring);
-  scene.fog.density = 0.028 + winterW*0.012;
-  /* the moonlit flowers never close — affection is constant; others rest in deep winter */
+/* ============ SEASONS — the whole world changes ============ */
+var SEASONS=[
+  {name:'Spring',icon:'🌸',sub:'Everything begins again',badge:'🌸 Spring — buds opening',sky:new THREE.Color(0x0b1030),fog:0.020,ground:new THREE.Color(0x17452a),crown:new THREE.Color(0x2a9d5c),moon:new THREE.Color(0xcfe0ff),moonI:1.05,amb:0.75,warm:0},
+  {name:'Summer',icon:'☀️',sub:'In full, glorious bloom',badge:'☀️ Summer — in full bloom',sky:new THREE.Color(0x071c2e),fog:0.016,ground:new THREE.Color(0x1a5c2e),crown:new THREE.Color(0x177245),moon:new THREE.Color(0xffe9b0),moonI:1.2,amb:0.9,warm:0.25},
+  {name:'Autumn',icon:'🍂',sub:'Golden — and still blooming',badge:'🍂 Autumn — golden, still blooming',sky:new THREE.Color(0x1a0f24),fog:0.024,ground:new THREE.Color(0x5a3410),crown:new THREE.Color(0xd2691e),moon:new THREE.Color(0xffc98a),moonI:1.0,amb:0.7,warm:0.85},
+  {name:'Winter',icon:'❄️',sub:'Snow falls — love stays',badge:'❄️ Winter — snow falls, love stays',sky:new THREE.Color(0x16233f),fog:0.034,ground:new THREE.Color(0xd7e2f5),crown:new THREE.Color(0xe8eef7),moon:new THREE.Color(0xdbeafe),moonI:1.1,amb:0.95,warm:0}
+];
+var seasonVal=0, seasonDrive=true, lastSeasonIdx=0;
+var seasonBadge=document.getElementById('seasonBadge'),seasonNameEl=document.getElementById('seasonName'),slider=document.getElementById('seasonSlider');
+function circDist(a,b){var d=Math.abs(a-b)%4;return d>2?4-d:d;}
+function seasonWeight(v,idx){return Math.max(0,1-circDist(v,idx));} /* 1 at the season's centre, 0 two seasons away */
+var _c1=new THREE.Color();
+function applySeason(v,flash){
+  seasonVal=((v%4)+4)%4;
+  var idx=Math.floor(seasonVal)%4, S=SEASONS[idx];
+  seasonNameEl.textContent=S.name; seasonBadge.textContent=S.badge;
+  document.querySelectorAll('.pill').forEach(function(p){p.classList.toggle('active',parseInt(p.dataset.season,10)===idx);});
+  /* blend sky / ground / crowns / light from the two neighbouring seasons */
+  var nxt=SEASONS[(idx+1)%4], f=seasonVal-Math.floor(seasonVal), blend=f*f*(3-2*f);
+  scene.background.copy(S.sky).lerp(nxt.sky,blend); scene.fog.color.copy(scene.background);
+  scene.fog.density=S.fog+(nxt.fog-S.fog)*blend;
+  groundMat.color.copy(S.ground).lerp(nxt.ground,blend);
+  _c1.copy(S.crown).lerp(nxt.crown,blend); treeCrowns.forEach(function(m){m.color.copy(_c1);});
+  moonLight.color.copy(S.moon).lerp(nxt.moon,blend); moonLight.intensity=S.moonI+(nxt.moonI-S.moonI)*blend;
+  ambient.intensity=S.amb+(nxt.amb-S.amb)*blend;
+  warmGlow.intensity=S.warm+(nxt.warm-S.warm)*blend;
+  /* particles: each season owns one system */
+  blossomP.material.opacity=seasonWeight(seasonVal,0)*0.95;
+  fireflies.material.opacity=0.25+seasonWeight(seasonVal,1)*0.75;
+  leavesP.material.opacity=seasonWeight(seasonVal,2)*0.95;
+  snowP.material.opacity=seasonWeight(seasonVal,3)*0.95;
+  /* flowers: spring opens them, summer holds them wide, autumn eases them, winter rests all but the moonlit six */
   flowers.forEach(function(F){
-    if(!F.moonlit && idx===3) F.targetBloom=Math.min(F.targetBloom, 0.35+winterW*0);
+    var t=seasonWeight(seasonVal,0)*0.9+seasonWeight(seasonVal,1)*1.0+seasonWeight(seasonVal,2)*0.72+seasonWeight(seasonVal,3)*(F.moonlit?1.0:0.12);
+    F.targetBloom=Math.max(0,Math.min(1,t));
+    if(F.moonlit) F.targetBloom=1; /* the promise: these never close, in any season */
   });
-  pinkGlow.intensity = 0.7; /* the clearing always glows */
+  if(flash&&idx!==lastSeasonIdx){flashSeason(S);}
+  lastSeasonIdx=idx;
 }
-var slider=document.getElementById('seasonSlider');
-slider.addEventListener('input', function(){ stopSeasonPlay(); applySeason(parseFloat(slider.value)/100); });
-applySeason(0.3);
-var seasonTween=null;
-function stopSeasonPlay(){ if(seasonTween){ seasonTween.kill(); seasonTween=null; document.getElementById('btnSeasons').classList.remove('active'); document.getElementById('btnSeasons').textContent='🍂 Play the seasons'; } }
-document.getElementById('btnSeasons').addEventListener('click', function(){
-  initAudio();
-  if(seasonTween){ stopSeasonPlay(); return; }
-  this.classList.add('active'); this.textContent='⏸ Pause seasons';
-  var obj={v:parseFloat(slider.value)/100};
-  seasonTween=gsap.to(obj,{v:obj.v+4, duration:48, ease:'none', repeat:-1, onUpdate:function(){
-    var vv=obj.v%4; slider.value=vv*100; applySeason(vv);
-  }});
-  showToast('Through every season','one thing never changes');
+var flashTl=null;
+function flashSeason(S){
+  document.getElementById('sfIcon').textContent=S.icon;
+  document.getElementById('sfName').textContent=S.name;
+  document.getElementById('sfSub').textContent=S.sub;
+  if(flashTl)flashTl.kill();
+  flashTl=gsap.timeline();
+  flashTl.fromTo('#seasonFlash',{opacity:0,scale:0.94},{opacity:1,scale:1,duration:0.7,ease:'sine.out'})
+         .to('#seasonFlash',{opacity:0,duration:0.9,ease:'sine.inOut',delay:1.1});
+}
+slider.addEventListener('input',function(){stopSeasonPlay();seasonDrive=true;applySeason(parseFloat(slider.value)/100,true);});
+document.querySelectorAll('.pill').forEach(function(p){
+  p.addEventListener('click',function(){
+    initAudio(); stopSeasonPlay(); seasonDrive=true;
+    var target=parseInt(p.dataset.season,10);
+    var obj={v:seasonVal};
+    /* go forward to the chosen season */
+    var dest=target; while(dest<obj.v-0.01)dest+=4; if(dest-obj.v>3.9)dest-=4;
+    gsap.to(obj,{v:dest,duration:2.2,ease:'sine.inOut',onUpdate:function(){var vv=((obj.v%4)+4)%4;slider.value=vv*100;applySeason(vv,true);}});
+    showToast(SEASONS[target].name,SEASONS[target].sub);
+  });
 });
+var seasonTween=null;
+function stopSeasonPlay(){if(seasonTween){seasonTween.kill();seasonTween=null;var b=document.getElementById('btnSeasons');b.classList.remove('active');b.textContent='▶ Play the seasons';}}
+document.getElementById('btnSeasons').addEventListener('click',function(){
+  initAudio();
+  if(seasonTween){stopSeasonPlay();return;}
+  this.classList.add('active'); this.textContent='⏸ Pause seasons'; seasonDrive=true;
+  var obj={v:seasonVal};
+  seasonTween=gsap.to(obj,{v:seasonVal+4,duration:40,ease:'none',repeat:-1,onUpdate:function(){var vv=((obj.v%4)+4)%4;slider.value=vv*100;applySeason(vv,true);}});
+  showToast('Through every season','spring · summer · autumn · winter — and back');
+});
+applySeason(0,false);
 
-/* ---------- audio: original Web Audio score ---------- */
-var AC=null, master=null, padGain=null, arpGain=null, windGain=null, soundOn=true, bloomLevel=0.3, arpTimer=null, step=0;
+/* ============ BLOOMING ============ */
+var bloomPctEl=document.getElementById('bloomPct'),bloomFillEl=document.getElementById('bloomFill');
+function refreshBloomMeter(){
+  var s=0; flowers.forEach(function(F){s+=F.bloom;}); var pct=Math.round(100*s/flowers.length);
+  bloomPctEl.textContent=pct+'%'; bloomFillEl.style.width=Math.max(4,pct)+'%';
+  return s/flowers.length;
+}
+function growAndBloom(F,bloomTo,dur,delay){
+  gsap.to(F,{grow:1,duration:Math.max(1.2,dur*0.7),delay:delay||0,ease:'sine.out',onUpdate:function(){applyBloom(F);}});
+  gsap.to(F,{bloom:bloomTo,duration:dur,delay:(delay||0)+0.35,ease:'sine.inOut',onUpdate:function(){applyBloom(F);refreshBloomMeter();},onComplete:function(){refreshBloomMeter();}});
+  if(bloomTo>=0.99)setTimeout(function(){chime();},((delay||0)+dur*0.6)*1000);
+}
+function bloomWholeGarden(){
+  seasonDrive=false;
+  flowers.forEach(function(F,i){F.targetBloom=1;growAndBloom(F,1,3.2+Math.random()*1.4,i*0.09);});
+  showToast('Watch them open','outer petals first — then the words appear');
+}
+document.getElementById('btnBloom').addEventListener('click',function(){initAudio();setManual();bloomWholeGarden();});
+
+/* ============ AUDIO — original Web Audio score ============ */
+var AC=null,master=null,padGain=null,arpGain=null,windGain=null,soundOn=true,bloomLevel=0,step=0;
 function initAudio(){
-  if(AC) { if(AC.state==='suspended') AC.resume(); return; }
+  if(AC){if(AC.state==='suspended')AC.resume();return;}
   try{
     AC=new (window.AudioContext||window.webkitAudioContext)();
     master=AC.createGain(); master.gain.value=soundOn?0.85:0;
-    /* generated impulse reverb */
-    var conv=AC.createConvolver(), len=AC.sampleRate*2.8, ir=AC.createBuffer(2,len,AC.sampleRate);
-    for(var ch=0;ch<2;ch++){ var d=ir.getChannelData(ch); for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); }
-    conv.buffer=ir;
-    var wet=AC.createGain(); wet.gain.value=0.5;
+    var conv=AC.createConvolver(),len=Math.floor(AC.sampleRate*2.8),ir=AC.createBuffer(2,len,AC.sampleRate);
+    for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    conv.buffer=ir; var wet=AC.createGain(); wet.gain.value=0.5;
     master.connect(AC.destination); master.connect(conv); conv.connect(wet); wet.connect(AC.destination);
     padGain=AC.createGain(); padGain.gain.value=0.05; padGain.connect(master);
     arpGain=AC.createGain(); arpGain.gain.value=0.16; arpGain.connect(master);
-    /* string-like pad: detuned triangles on Am – F – C – G roots (original progression) */
-    var roots=[110,87.31,130.81,98];
-    roots.forEach(function(f,ri){
-      [1,1.5,2].forEach(function(m){
-        var o=AC.createOscillator(), g=AC.createGain();
-        o.type='triangle'; o.frequency.value=f*m; o.detune.value=(Math.random()*10-5);
-        g.gain.value=0.05; o.connect(g); g.connect(padGain); o.start();
-        var lfo=AC.createOscillator(), lg=AC.createGain();
-        lfo.frequency.value=0.05+ri*0.017; lg.gain.value=0.025; lfo.connect(lg); lg.connect(g.gain); lfo.start();
-      });
-    });
-    /* deep bass */
-    var bass=AC.createOscillator(), bg=AC.createGain();
-    bass.type='sine'; bass.frequency.value=55; bg.gain.value=0.06; bass.connect(bg); bg.connect(master); bass.start();
-    /* wind: filtered noise with slow gusts */
-    var nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate), nd=nb.getChannelData(0);
-    for(var j=0;j<nd.length;j++) nd[j]=Math.random()*2-1;
+    [110,87.31,130.81,98].forEach(function(f,ri){[1,1.5,2].forEach(function(m){var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f*m;o.detune.value=Math.random()*10-5;g.gain.value=0.05;o.connect(g);g.connect(padGain);o.start();var lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=0.05+ri*0.017;lg.gain.value=0.025;lfo.connect(lg);lg.connect(g.gain);lfo.start();});});
+    var bass=AC.createOscillator(),bg=AC.createGain(); bass.type='sine'; bass.frequency.value=55; bg.gain.value=0.06; bass.connect(bg); bg.connect(master); bass.start();
+    var nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),nd=nb.getChannelData(0); for(var j=0;j<nd.length;j++)nd[j]=Math.random()*2-1;
     var noise=AC.createBufferSource(); noise.buffer=nb; noise.loop=true;
     var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=480; bp.Q.value=0.6;
-    windGain=AC.createGain(); windGain.gain.value=0.015;
-    noise.connect(bp); bp.connect(windGain); windGain.connect(master); noise.start();
-    var wlfo=AC.createOscillator(), wlg=AC.createGain();
-    wlfo.frequency.value=0.07; wlg.gain.value=0.012; wlfo.connect(wlg); wlg.connect(windGain.gain); wlfo.start();
-    /* harp-like arpeggio scheduler — A minor pentatonic-ish, original pattern */
-    var scale=[220,261.63,329.63,392,440,523.25,659.25];
-    var pattern=[0,2,4,3,5,4,2,1,0,2,4,6,5,4,2,3];
-    arpTimer=setInterval(function(){
-      if(!soundOn) return;
-      if(Math.random() > 0.35+bloomLevel*0.6) return; /* sparser when closed, fuller as garden blooms */
-      var f=scale[pattern[step%pattern.length]%scale.length]; step++;
-      pluck(f, 0.10+bloomLevel*0.08);
-      if(step%8===0) bell(scale[Math.floor(Math.random()*3)]*2, 0.05);
-    }, 460);
-  }catch(e){ /* audio unavailable — garden still works silently */ }
+    windGain=AC.createGain(); windGain.gain.value=0.015; noise.connect(bp); bp.connect(windGain); windGain.connect(master); noise.start();
+    var wlfo=AC.createOscillator(),wlg=AC.createGain(); wlfo.frequency.value=0.07; wlg.gain.value=0.012; wlfo.connect(wlg); wlg.connect(windGain.gain); wlfo.start();
+    var scale=[220,261.63,329.63,392,440,523.25,659.25],pattern=[0,2,4,3,5,4,2,1,0,2,4,6,5,4,2,3];
+    setInterval(function(){if(!soundOn)return;if(Math.random()>0.35+bloomLevel*0.6)return;var f=scale[pattern[step%pattern.length]%scale.length];step++;pluck(f,0.10+bloomLevel*0.08);if(step%8===0)bell(scale[Math.floor(Math.random()*3)]*2,0.05);},460);
+  }catch(e){}
 }
-function pluck(freq, vol){
-  if(!AC) return;
-  var o=AC.createOscillator(), g=AC.createGain();
-  o.type='triangle'; o.frequency.value=freq;
-  g.gain.setValueAtTime(vol, AC.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+1.4);
-  o.connect(g); g.connect(arpGain||master); o.start(); o.stop(AC.currentTime+1.5);
-}
-function bell(freq, vol){
-  if(!AC) return;
-  var o=AC.createOscillator(), g=AC.createGain();
-  o.type='sine'; o.frequency.value=freq;
-  g.gain.setValueAtTime(vol, AC.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+2.4);
-  o.connect(g); g.connect(master); o.start(); o.stop(AC.currentTime+2.5);
-}
-function chime(){ if(!AC||!soundOn) return; [523.25,659.25,783.99,1046.5].forEach(function(f,i){ setTimeout(function(){ bell(f,0.09); }, i*110); }); }
-function swell(){ if(!AC||!soundOn) return; padGain.gain.cancelScheduledValues(AC.currentTime); padGain.gain.setValueAtTime(padGain.gain.value, AC.currentTime); padGain.gain.linearRampToValueAtTime(0.16, AC.currentTime+3); padGain.gain.linearRampToValueAtTime(0.05, AC.currentTime+8); [220,261.63,329.63,440].forEach(function(f,i){ setTimeout(function(){ bell(f,0.07); }, i*220); }); }
+function pluck(freq,vol){if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+1.4);o.connect(g);g.connect(arpGain||master);o.start();o.stop(AC.currentTime+1.5);}
+function bell(freq,vol){if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+2.4);o.connect(g);g.connect(master);o.start();o.stop(AC.currentTime+2.5);}
+function chime(){if(!AC||!soundOn)return;[523.25,659.25,783.99,1046.5].forEach(function(f,i){setTimeout(function(){bell(f,0.09);},i*110);});}
+function swell(){if(!AC||!soundOn)return;padGain.gain.cancelScheduledValues(AC.currentTime);padGain.gain.setValueAtTime(padGain.gain.value,AC.currentTime);padGain.gain.linearRampToValueAtTime(0.16,AC.currentTime+3);padGain.gain.linearRampToValueAtTime(0.05,AC.currentTime+8);[220,261.63,329.63,440].forEach(function(f,i){setTimeout(function(){bell(f,0.07);},i*220);});}
 
-/* ---------- toast ---------- */
-var toast=document.getElementById('toast'), toastTimer=null;
-function showToast(main, sub){
-  document.getElementById('toastMain').textContent=main;
-  document.getElementById('toastSub').textContent=sub||'written in the petals';
-  toast.classList.add('show');
-  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toast.classList.remove('show'); }, 3400);
-}
+/* ============ TOAST ============ */
+var toast=document.getElementById('toast'),toastTimer=null;
+function showToast(main,sub){document.getElementById('toastMain').textContent=main;document.getElementById('toastSub').textContent=sub||'written in the petals';toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},3600);}
 
-/* ---------- camera: cinematic film + manual orbit ---------- */
-var mode='cine';
-var cineTl=null;
-function setCam(px,py,pz, tx,ty,tz){
-  camState.tx=tx; camState.ty=ty; camState.tz=tz;
-  camera.position.set(px,py,pz);
-  camTarget.set(tx,ty,tz); camera.lookAt(camTarget);
-  /* sync manual spherical from current position */
-  var dx=px-tx, dy=py-ty, dz=pz-tz;
-  camState.radius=Math.sqrt(dx*dx+dy*dy+dz*dz);
-  camState.theta=Math.atan2(dx,dz); camState.phi=Math.acos(Math.max(-1,Math.min(1,dy/camState.radius)));
-}
-function flyTo(px,py,pz, tx,ty,tz, dur, ease){
-  var o={px:camera.position.x,py:camera.position.y,pz:camera.position.z, tx:camTarget.x,ty:camTarget.y,tz:camTarget.z};
-  return gsap.to(o,{px:px,py:py,pz:pz,tx:tx,ty:ty,tz:tz,duration:dur,ease:ease||'sine.inOut',onUpdate:function(){ setCam(o.px,o.py,o.pz,o.tx,o.ty,o.tz); }});
-}
-function bloomFlower(F, to, dur){
-  gsap.to(F,{bloom:to, duration:dur||2.4, ease:'sine.inOut', onUpdate:function(){ applyBloom(F); }, onComplete:function(){ updateBloomLevel(); }});
-  if(to>=0.99) setTimeout(chime, 500);
-}
-function updateBloomLevel(){
-  var s=0; flowers.forEach(function(F){ s+=F.bloom; }); bloomLevel=s/flowers.length;
-}
+/* ============ CAMERA ============ */
+var mode='cine',cineTl=null;
+function setCam(px,py,pz,tx,ty,tz){camState.tx=tx;camState.ty=ty;camState.tz=tz;camera.position.set(px,py,pz);camTarget.set(tx,ty,tz);camera.lookAt(camTarget);var dx=px-tx,dy=py-ty,dz=pz-tz;camState.radius=Math.sqrt(dx*dx+dy*dy+dz*dz);camState.theta=Math.atan2(dx,dz);camState.phi=Math.acos(Math.max(-1,Math.min(1,dy/Math.max(0.01,camState.radius))));}
+function flyTo(px,py,pz,tx,ty,tz,dur,ease){var o={px:camera.position.x,py:camera.position.y,pz:camera.position.z,tx:camTarget.x,ty:camTarget.y,tz:camTarget.z};return gsap.to(o,{px:px,py:py,pz:pz,tx:tx,ty:ty,tz:tz,duration:dur,ease:ease||'sine.inOut',onUpdate:function(){setCam(o.px,o.py,o.pz,o.tx,o.ty,o.tz);}});}
 function startCinematic(){
-  mode='cine';
-  document.getElementById('btnCine').classList.add('active');
-  document.getElementById('reveal').style.opacity=0;
-  if(cineTl) cineTl.kill();
+  mode='cine'; document.getElementById('btnCine').classList.add('active'); gsap.to('#reveal',{opacity:0,duration:0.8});
+  if(cineTl)cineTl.kill();
+  seasonDrive=false;
+  /* start from buds so the film's blooming is impossible to miss */
+  flowers.forEach(function(F){gsap.killTweensOf(F);F.bloom=F.moonlit?0.05:0;F.grow=0.3;F.targetBloom=F.bloom;applyBloom(F);});
+  refreshBloomMeter();
   cineTl=gsap.timeline({defaults:{ease:'sine.inOut'}});
-  var M=moonlitFlowers;
-  /* 1 · slow wide opening, then dolly in */
-  cineTl.add(flyTo(0,7.5,17.5, 0,1.6,0, 0.1));
-  cineTl.add(flyTo(0,3.4,10.5, 0,1.5,0, 6));
-  /* 2 · follow a stem upward into a slow-motion bloom */
-  var f0=M[0];
-  cineTl.add(flyTo(f0.topWorld.x+1.3,0.35,f0.topWorld.z+1.6, f0.topWorld.x,0.4,f0.topWorld.z, 3.5));
-  cineTl.add(flyTo(f0.topWorld.x+0.75,2.15,f0.topWorld.z+0.85, f0.topWorld.x,1.95,f0.topWorld.z, 4.5), '>');
-  cineTl.add(function(){ bloomFlower(f0,1,4.5); }, '<');
-  /* 3 · orbit a second flower as it opens — read the inside: her name */
-  var f1=M[2];
-  cineTl.add(flyTo(f1.topWorld.x+1.15,2.3,f1.topWorld.z+0.4, f1.topWorld.x,1.9,f1.topWorld.z, 3));
-  cineTl.add(function(){ bloomFlower(f1,1,5); showToast('Phuong','inside the petals'); }, '>');
-  cineTl.add(flyTo(f1.topWorld.x-0.4,2.05,f1.topWorld.z-1.15, f1.topWorld.x,1.9,f1.topWorld.z, 5));
-  /* 4 · swing behind the petal — the outside reads "I adore you" */
-  var f2=M[3];
-  cineTl.add(flyTo(f2.topWorld.x-1.0,2.2,f2.topWorld.z-1.0, f2.topWorld.x,1.95,f2.topWorld.z, 4));
-  cineTl.add(function(){ bloomFlower(f2,1,3.5); showToast('I adore you','on the outside of the petals'); }, '<');
-  /* 5 · macro drift through baby's breath */
+  var M=moonlitFlowers,f0=M[0],f1=M[2],f2=M[3];
+  cineTl.add(flyTo(0,5.5,14.5,0,1.7,0,0.1));
+  cineTl.add(function(){showToast('First, they grow','stems rising under the moon');});
+  cineTl.add(flyTo(0,3.0,9.5,0,1.6,0,5));
+  /* follow a stem upward, then SLOW-MOTION bloom in macro */
+  cineTl.add(flyTo(f0.topWorld.x+1.5,0.4,f0.topWorld.z+1.8,f0.topWorld.x,0.5,f0.topWorld.z,3.2));
+  cineTl.add(flyTo(f0.topWorld.x+0.85,f0.topWorld.y+0.35,f0.topWorld.z+0.95,f0.topWorld.x,f0.topWorld.y,f0.topWorld.z,4));
+  cineTl.add(function(){growAndBloom(f0,1,5.5,0);showToast('Phuong','inside the petals — watch them open');},'<');
+  cineTl.add(flyTo(f0.topWorld.x+0.45,f0.topWorld.y+0.15,f0.topWorld.z+0.55,f0.topWorld.x,f0.topWorld.y,f0.topWorld.z,5.5),'<');
+  /* second flower, orbit while it opens */
+  cineTl.add(flyTo(f1.topWorld.x+1.3,f1.topWorld.y+0.4,f1.topWorld.z+0.5,f1.topWorld.x,f1.topWorld.y,f1.topWorld.z,3));
+  cineTl.add(function(){growAndBloom(f1,1,5,0);},'>');
+  cineTl.add(flyTo(f1.topWorld.x-0.5,f1.topWorld.y+0.2,f1.topWorld.z-1.25,f1.topWorld.x,f1.topWorld.y,f1.topWorld.z,5),'<');
+  /* behind the petal: the outside */
+  cineTl.add(flyTo(f2.topWorld.x-1.1,f2.topWorld.y+0.3,f2.topWorld.z-1.1,f2.topWorld.x,f2.topWorld.y,f2.topWorld.z,3.6));
+  cineTl.add(function(){growAndBloom(f2,1,3.6,0);showToast('I adore you','on the outside of the petals');},'<');
+  /* baby's breath drift */
   var b0=breathGroups[1]||breathGroups[0];
-  cineTl.add(flyTo(b0.position.x+1.6,1.0,b0.position.z+1.8, b0.position.x,0.85,b0.position.z, 3.5));
-  cineTl.add(flyTo(b0.position.x-1.2,0.8,b0.position.z-0.6, 0,1.1,0, 4.5));
-  cineTl.add(function(){ showToast("Baby's breath — her favourite",'drifting through the gypsophila'); }, '<');
-  /* 6 · the two figures in the clearing */
-  cineTl.add(flyTo(0,1.35,5.4, 0,1.05,2.4, 4.5));
-  cineTl.add(function(){ showToast('My lady, my baby','in every season, it is you'); }, '<1');
-  cineTl.add(flyTo(1.7,1.15,4.4, 0,1.0,2.5, 4));
-  /* 7 · everything blooms; pull back to the full garden */
-  cineTl.add(function(){ flowers.forEach(function(F,i){ setTimeout(function(){ bloomFlower(F,1,3.5); }, i*90); }); }, '>');
-  cineTl.add(flyTo(0,8.5,18.5, 0,1.4,0, 7));
-  /* 8 · final reveal */
-  cineTl.add(function(){ showReveal(); }, '-=1.5');
+  cineTl.add(flyTo(b0.position.x+1.7,1.1,b0.position.z+1.9,b0.position.x,0.95,b0.position.z,3.4));
+  cineTl.add(function(){showToast("Baby's breath — her favourite",'');moonlitFlowers.forEach(function(F,i){if(F.bloom<0.9)growAndBloom(F,1,3,i*0.3);});},'<');
+  cineTl.add(flyTo(b0.position.x-1.3,0.9,b0.position.z-0.7,0,1.2,0,4.2));
+  /* the two of them */
+  cineTl.add(flyTo(0,1.45,5.8,0,1.1,2.55,4.2));
+  cineTl.add(function(){showToast('My lady, my baby','in every season, it is you');},'<1');
+  cineTl.add(flyTo(1.8,1.2,4.7,0,1.05,2.6,3.8));
+  /* whole garden blooms + one full turn of the seasons, so both are SEEN in the film */
+  cineTl.add(function(){bloomWholeGarden();},'>');
+  cineTl.add(flyTo(0,7.5,16.5,0,1.5,0,6.5));
+  cineTl.add(function(){
+    showToast('And the seasons turn…','watch the garden — the moonlit flowers stay open');
+    var obj={v:seasonVal}; seasonDrive=true;
+    gsap.to(obj,{v:seasonVal+4,duration:26,ease:'none',onUpdate:function(){var vv=((obj.v%4)+4)%4;slider.value=vv*100;applySeason(vv,true);},onComplete:function(){seasonDrive=false;bloomWholeGarden();}});
+  },'-=2');
+  cineTl.add(flyTo(0,6.8,15,0,1.5,0,26),'<');
+  cineTl.add(function(){showReveal();},'-=3');
 }
-function showReveal(){
-  swell();
-  var r=document.getElementById('reveal');
-  gsap.to(r,{opacity:1,duration:2.2,ease:'sine.inOut'});
-  gsap.fromTo('#reveal .name',{scale:0.92},{scale:1,duration:2.6,ease:'sine.out'});
-}
-/* reveal fades away on any garden tap (handled in pointerdown) or via the dock buttons */
+function showReveal(){swell();gsap.to('#reveal',{opacity:1,duration:2.2,ease:'sine.inOut'});gsap.fromTo('#reveal .name',{scale:0.92},{scale:1,duration:2.6,ease:'sine.out'});}
 
-/* manual orbit controls (drag / wheel / pinch) */
-var dragging=false, lastX=0, lastY=0, pinchD=0, moved=0;
-var el=renderer.domElement;
-function setManual(){
-  gsap.to('#reveal',{opacity:0,duration:0.9});
-  if(mode==='manual') return;
-  mode='manual';
-  if(cineTl) cineTl.pause();
-  document.getElementById('btnCine').classList.remove('active');
-  showToast('The garden is yours','drag to wander · tap a flower to bloom it');
-}
-el.addEventListener('pointerdown', function(e){ initAudio(); dragging=true; moved=0; lastX=e.clientX; lastY=e.clientY; el.setPointerCapture(e.pointerId); });
-el.addEventListener('pointermove', function(e){
-  if(!dragging) return;
-  var dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
-  moved+=Math.abs(dx)+Math.abs(dy);
-  if(moved>6) setManual();
-  if(mode!=='manual') return;
-  camState.theta -= dx*0.005;
-  camState.phi = Math.max(0.25, Math.min(1.5, camState.phi - dy*0.004));
-  applyOrbit();
-});
-el.addEventListener('pointerup', function(e){
-  dragging=false;
-  if(moved<=6) handleTap(e);
-});
-el.addEventListener('wheel', function(e){
-  e.preventDefault(); initAudio(); setManual();
-  camState.radius=Math.max(1.2, Math.min(24, camState.radius + e.deltaY*0.015)); applyOrbit();
-},{passive:false});
-el.addEventListener('touchmove', function(e){
-  if(e.touches.length===2){
-    var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-    if(pinchD) { setManual(); camState.radius=Math.max(1.2,Math.min(24, camState.radius+(pinchD-d)*0.02)); applyOrbit(); }
-    pinchD=d;
-  }
-},{passive:true});
-el.addEventListener('touchend', function(){ pinchD=0; });
-function applyOrbit(){
-  var sp=Math.sin(camState.phi), x=camState.tx + camState.radius*sp*Math.sin(camState.theta),
-      y=camState.ty + camState.radius*Math.cos(camState.phi),
-      z=camState.tz + camState.radius*sp*Math.cos(camState.theta);
-  camera.position.set(x,Math.max(0.3,y),z); camera.lookAt(camState.tx,camState.ty,camState.tz);
-  camTarget.set(camState.tx,camState.ty,camState.tz);
-}
+/* Manual orbit */
+var dragging=false,lastX=0,lastY=0,pinchD=0,moved=0,el=renderer.domElement;
+function setManual(){gsap.to('#reveal',{opacity:0,duration:0.9});if(mode==='manual')return;mode='manual';if(cineTl)cineTl.pause();document.getElementById('btnCine').classList.remove('active');}
+el.addEventListener('pointerdown',function(e){initAudio();dragging=true;moved=0;lastX=e.clientX;lastY=e.clientY;try{el.setPointerCapture(e.pointerId);}catch(err){}});
+el.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)setManual();if(mode!=='manual')return;camState.theta-=dx*0.005;camState.phi=Math.max(0.22,Math.min(1.52,camState.phi-dy*0.004));applyOrbit();});
+el.addEventListener('pointerup',function(e){dragging=false;if(moved<=6)handleTap(e);});
+el.addEventListener('wheel',function(e){e.preventDefault();initAudio();setManual();camState.radius=Math.max(1.1,Math.min(26,camState.radius+e.deltaY*0.015));applyOrbit();},{passive:false});
+el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinchD){setManual();camState.radius=Math.max(1.1,Math.min(26,camState.radius+(pinchD-d)*0.02));applyOrbit();}pinchD=d;}},{passive:true});
+el.addEventListener('touchend',function(){pinchD=0;});
+function applyOrbit(){var sp=Math.sin(camState.phi),x=camState.tx+camState.radius*sp*Math.sin(camState.theta),y=camState.ty+camState.radius*Math.cos(camState.phi),z=camState.tz+camState.radius*sp*Math.cos(camState.theta);camera.position.set(x,Math.max(0.3,y),z);camera.lookAt(camState.tx,camState.ty,camState.tz);camTarget.set(camState.tx,camState.ty,camState.tz);}
+function applyOrbitSync(){var dx=camera.position.x-camState.tx,dy=camera.position.y-camState.ty,dz=camera.position.z-camState.tz;camState.radius=Math.sqrt(dx*dx+dy*dy+dz*dz);camState.theta=Math.atan2(dx,dz);camState.phi=Math.acos(Math.max(-1,Math.min(1,dy/Math.max(0.01,camState.radius))));}
 
-/* tap: focus + bloom a flower, or read a petal */
-var ray=new THREE.Raycaster(), mouseV=new THREE.Vector2();
+/* Tap handling */
+var ray=new THREE.Raycaster(),mouseV=new THREE.Vector2();
 function handleTap(e){
-  initAudio();
-  mouseV.x=(e.clientX/innerWidth)*2-1; mouseV.y=-(e.clientY/innerHeight)*2+1;
-  ray.setFromCamera(mouseV, camera);
-  var hits=ray.intersectObjects(pickMeshes, false);
-  if(hits.length){
-    var u=hits[0].object.userData;
-    if(u.msg){
-      var where = u.kind==='inside' ? 'inside the petal' : u.kind==='outside' ? 'outside the petal' : 'written on a leaf';
-      showToast(u.msg, where);
-      bell(880,0.06);
-    }
-    if(u.flower){ focusFlower(u.flower); }
-    return;
-  }
-  /* otherwise: nearest flower head */
-  var best=null, bd=1e9;
-  flowers.forEach(function(F){
-    var d=F.topWorld.distanceTo(ray.ray.at(4, new THREE.Vector3()));
-    if(d<bd){ bd=d; best=F; }
-  });
-  if(best && bd<2.6) focusFlower(best);
+  initAudio(); mouseV.x=(e.clientX/innerWidth)*2-1; mouseV.y=-(e.clientY/innerHeight)*2+1; ray.setFromCamera(mouseV,camera);
+  var hits=ray.intersectObjects(pickMeshes,false);
+  if(hits.length){var u=hits[0].object.userData;
+    if(u.msg){showToast(u.msg,u.kind==='inside'?'inside the petal':u.kind==='outside'?'outside the petal':'written on a leaf');bell(880,0.06);}
+    if(u.flower)focusFlower(u.flower); return;}
+  var best=null,bd=1e9,tmp=new THREE.Vector3();
+  flowers.forEach(function(F){var p=ray.ray.at(5,tmp);var d=F.topWorld.distanceTo(p);if(d<bd){bd=d;best=F;}});
+  if(best&&bd<3.2)focusFlower(best);
 }
 function focusFlower(F){
-  setManual();
-  if(F.bloom<0.95){ bloomFlower(F,1,2.6); showToast(F.moonlit?'Watch it open…':'It blooms for you', F.moonlit?'the moonlit ones carry the words':''); }
-  var dir=camera.position.clone().sub(F.topWorld).normalize().multiplyScalar(1.35);
-  var dest=F.topWorld.clone().add(dir); dest.y=F.topWorld.y+0.25;
-  flyTo(dest.x,dest.y,dest.z, F.topWorld.x,F.topWorld.y,F.topWorld.z, 2.2).eventCallback('onComplete', function(){
-    camState.tx=F.topWorld.x; camState.ty=F.topWorld.y; camState.tz=F.topWorld.z; applyOrbitSync();
-  });
-}
-function applyOrbitSync(){
-  var dx=camera.position.x-camState.tx, dy=camera.position.y-camState.ty, dz=camera.position.z-camState.tz;
-  camState.radius=Math.sqrt(dx*dx+dy*dy+dz*dz); camState.theta=Math.atan2(dx,dz);
-  camState.phi=Math.acos(Math.max(-1,Math.min(1,dy/camState.radius)));
+  setManual(); seasonDrive=false; F.targetBloom=1;
+  if(F.bloom<0.95){growAndBloom(F,1,2.8,0);showToast('Watch it open…',F.moonlit?'the moonlit ones carry the words':'petal by petal');}
+  else showToast(F.moonlit?'Already in full bloom':'In full bloom','tap a petal to read it');
+  var dir=camera.position.clone().sub(F.topWorld).normalize().multiplyScalar(1.45); var dest=F.topWorld.clone().add(dir); dest.y=F.topWorld.y+0.3;
+  flyTo(dest.x,dest.y,dest.z,F.topWorld.x,F.topWorld.y,F.topWorld.z,2.1).eventCallback('onComplete',function(){camState.tx=F.topWorld.x;camState.ty=F.topWorld.y;camState.tz=F.topWorld.z;applyOrbitSync();});
 }
 
-/* ---------- buttons ---------- */
-document.getElementById('btnHome').addEventListener('click', function(){
-  initAudio(); setManual();
-  gsap.to('#reveal',{opacity:0,duration:0.8});
-  camState.tx=0; camState.ty=1.6; camState.tz=0;
-  flyTo(0,7.5,17.5, 0,1.6,0, 2.4).eventCallback('onComplete', applyOrbitSync);
-});
-document.getElementById('btnCine').addEventListener('click', function(){ initAudio(); startCinematic(); });
+/* Buttons */
+document.getElementById('btnHome').addEventListener('click',function(){initAudio();setManual();camState.tx=0;camState.ty=1.7;camState.tz=0;flyTo(0,4.2,12.5,0,1.7,0,2.2).eventCallback('onComplete',applyOrbitSync);});
+document.getElementById('btnCine').addEventListener('click',function(){initAudio();startCinematic();});
 var soundBtn=document.getElementById('btnSound');
-soundBtn.addEventListener('click', function(){
-  initAudio(); soundOn=!soundOn;
-  if(master) gsap.to(master.gain,{value:soundOn?0.85:0,duration:0.6});
-  soundBtn.textContent = soundOn?'🔊 Sound on':'🔇 Sound off';
-  soundBtn.classList.toggle('active', !soundOn);
-});
-document.getElementById('enterBtn').addEventListener('click', function(){
-  initAudio();
-  document.body.classList.add('entered');
+soundBtn.addEventListener('click',function(){initAudio();soundOn=!soundOn;if(master)gsap.to(master.gain,{value:soundOn?0.85:0,duration:0.6});soundBtn.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';soundBtn.classList.toggle('active',!soundOn);});
+document.getElementById('enterBtn').addEventListener('click',function(){
+  initAudio(); document.body.classList.add('entered');
   var intro=document.getElementById('intro');
-  gsap.to(intro,{opacity:0,duration:1.4,onComplete:function(){ intro.style.display='none'; }});
+  gsap.to(intro,{opacity:0,duration:1.2,onComplete:function(){intro.style.display='none';}});
+  flashSeason(SEASONS[0]);
   startCinematic();
 });
 
-/* ---------- animation loop: breeze, glow, particles ---------- */
+/* ============ LOOP ============ */
 var clock=new THREE.Clock();
-function animate(){
-  requestAnimationFrame(animate);
-  var t=clock.getElapsedTime();
-  var wind = 0.5+0.5*Math.sin(t*0.4)+0.3*Math.sin(t*1.13);
-  flowers.forEach(function(F,i){
-    F.group.rotation.z = Math.sin(t*0.8+F.phase)*0.02*(0.5+wind*0.5);
-    F.group.rotation.x = Math.cos(t*0.63+F.phase)*0.015;
-    F.head.rotation.y = Math.sin(t*0.3+F.phase)*0.08;
-    /* petal glow breathes when moonlit */
-    if(F.moonlit) F.head.children.forEach(function(pg){ pg.children.forEach(function(p){ p.children.forEach(function(m){ if(m.material.emissiveIntensity!==undefined) m.material.emissiveIntensity = 0.11+0.07*Math.sin(t*1.4+F.phase); }); }); });
-  });
-  breathGroups.forEach(function(g,i){ g.rotation.z=Math.sin(t*0.9+i)*0.03; g.position.y=Math.sin(t*0.7+i*1.7)*0.02; });
-  him.rotation.y = Math.PI + Math.sin(t*0.4)*0.03;
-  her.rotation.y = Math.PI + Math.sin(t*0.4+0.2)*0.03;
-  her.position.y = Math.sin(t*0.9)*0.008;
-  /* particles drift */
-  drift(fireflies, t, 0.12, 0.05);
-  if(snow.material.opacity>0.02) drift(snow, t, -0.35, 0.2);
-  if(leavesP.material.opacity>0.02) drift(leavesP, t, -0.18, 0.45);
-  beamCone.material.opacity = 0.045+0.015*Math.sin(t*0.5);
-  pinkGlow.intensity = 0.65+0.2*Math.sin(t*1.1);
-  if(windGain && AC) windGain.gain.value = 0.012+wind*0.008;
-  renderer.render(scene,camera);
-}
-var driftBase={};
-function drift(points, t, fall, sway){
+function drift(points,fall,sway,t,dt){
+  if(points.material.opacity<0.02)return;
   var p=points.geometry.attributes.position;
-  for(var i=0;i<p.count;i++){
-    var y=p.getY(i)+fall*0.008;
-    if(y<0) y=6.5; if(y>7) y=0.2;
-    p.setY(i,y);
-    p.setX(i, p.getX(i)+Math.sin(t*0.6+i)*sway*0.004);
-  }
+  for(var i=0;i<p.count;i++){var y=p.getY(i)+fall*dt;if(y<0)y=7.5;if(y>8)y=0.2;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(t*0.6+i)*sway*dt*0.4);}
   p.needsUpdate=true;
 }
+function animate(){
+  requestAnimationFrame(animate);
+  var dt=Math.min(0.05,clock.getDelta()),t=clock.elapsedTime;
+  var wind=0.5+0.5*Math.sin(t*0.4)+0.3*Math.sin(t*1.13);
+  /* season-driven bloom: flowers ease toward the season's target — closing in winter is VISIBLE */
+  if(seasonDrive){
+    var changed=false;
+    flowers.forEach(function(F){var d=F.targetBloom-F.bloom;if(Math.abs(d)>0.002){F.bloom+=d*Math.min(1,dt*0.9);if(F.grow<1)F.grow=Math.min(1,F.grow+dt*0.5);applyBloom(F);changed=true;}});
+    if(changed)bloomLevel=refreshBloomMeter();
+  } else {
+    bloomLevel=refreshBloomMeter()*0+bloomLevel; /* meter refreshed by tweens */
+    var s=0;flowers.forEach(function(F){s+=F.bloom;});bloomLevel=s/Math.max(1,flowers.length);
+  }
+  flowers.forEach(function(F){
+    F.group.rotation.z=Math.sin(t*0.8+F.phase)*0.02*(0.5+wind*0.5);
+    F.group.rotation.x=Math.cos(t*0.63+F.phase)*0.014;
+    F.head.rotation.y=Math.sin(t*0.3+F.phase)*0.07;
+    if(F.moonlit)F.head.children.forEach(function(ch){if(ch.children&&ch.children[0]&&ch.children[0].children){ch.children[0].children.forEach(function(m){if(m.material&&m.material.emissiveIntensity!==undefined)m.material.emissiveIntensity=0.18+0.09*Math.sin(t*1.4+F.phase);});}});
+  });
+  breathGroups.forEach(function(g,i){g.rotation.z=Math.sin(t*0.9+i)*0.03;g.position.y=Math.sin(t*0.7+i*1.7)*0.025;});
+  him.rotation.y=Math.PI+Math.sin(t*0.4)*0.03; her.rotation.y=Math.PI+Math.sin(t*0.4+0.2)*0.03; her.position.y=Math.sin(t*0.9)*0.008;
+  drift(blossomP,-0.55,0.5,t,dt); drift(fireflies,0.06,0.6,t,dt); drift(leavesP,-0.85,1.1,t,dt); drift(snowP,-1.15,0.5,t,dt);
+  /* fireflies hover low */
+  beamCone.material.opacity=0.05+0.016*Math.sin(t*0.5);
+  pinkGlow.intensity=0.8+0.25*Math.sin(t*1.1);
+  if(windGain&&AC)windGain.gain.value=0.012+wind*0.008;
+  renderer.render(scene,camera);
+}
+refreshBloomMeter();
 animate();
-updateBloomLevel();
-
-addEventListener('resize', function(){
-  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
+addEventListener('resize',function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 })();
 </script>
 </body>
