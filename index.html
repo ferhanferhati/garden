@@ -153,14 +153,14 @@
   <div class="small">Through every season</div>
   <div class="name">Phuong</div>
   <div class="sub">I adore you.</div>
-  <div class="hintline">Drag to walk the garden yourself, tap a glowing flower to read it — or press Cinematic mode to watch the film again.</div>
+  <div class="hintline">Tap the petals to find the 6 moonlit messages — her name, fireworks and a letter wait at the end. Garden settings → Watch the movie, anytime.</div>
 </div>
 
 <button id="dockHandle" aria-expanded="false" aria-controls="dock">✿&nbsp; Garden settings</button>
 <div id="dock">
   <div id="btnRow">
     <button class="btn bloomBtn" id="btnBloom">Bloom the garden</button>
-    <button class="btn active" id="btnCine" aria-pressed="true">Watch the film</button>
+    <button class="btn active" id="btnCine" aria-pressed="true">▶ Watch the movie</button>
     <button class="btn" id="btnSeasons" aria-pressed="false">Play seasons</button>
     <button class="btn" id="btnLetter">A letter for you</button>
     <button class="btn" id="btnHome">Start view</button>
@@ -186,7 +186,7 @@
     <span id="hushVal">soft</span>
     <button class="btn" id="btnFireworks" style="min-height:34px;padding:6px 14px">Fireworks</button>
   </div>
-  <div id="hint">Drag to look · <b>Tap any petal</b> — each one says something different · Double-tap the sky for fireworks</div>
+  <div id="hint">Drag to look · <b>Tap any petal</b> — each one says something different · ▶ Watch the movie tours everything</div>
 </div>
 
 <div id="intro">
@@ -195,7 +195,7 @@
   <p>The moonlight falls on flowers that carry words meant only for <strong>Phuong</strong>. Watch each bud grow and open petal by petal — then let the seasons turn: spring, summer, autumn and snow. <strong>Through every season, the moonlit flowers never close.</strong></p>
   <div class="steps"><span>1 · Buds grow &amp; bloom</span><span>2 · Every petal, a different message</span><span>3 · Seasons change — I still adore you</span><span>Find the 6 moonlit messages</span></div>
   <button id="enterBtn">Enter &amp; watch it bloom</button>
-  <div class="note">It plays on its own — touch anytime to take control · Sound on first tap</div>
+  <div class="note">It plays on its own — a movie tour of everything · touch anytime to take control · Sound on first tap</div>
 </div>
 
 <div id="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle" aria-hidden="true">
@@ -203,15 +203,18 @@
     <div class="kicker">For Phuong · my lady, my baby</div>
     <h2 id="letterTitle">Through every season,<br/>it is you.</h2>
     <p>My lady,</p>
-    <p>I made this garden because some feelings are too big for an ordinary message. Every flower here opens for you — but the ones touched by moonlight carry the truest words: <em>Phuong. My lady. My baby. I adore you.</em></p>
-    <p>Seasons will keep changing around us — blossom, summer gold, falling leaves, snow — and still, in every one of them, I will choose you. The moonlit flowers never close. Neither does this.</p>
+    <p>There are a thousand ways to praise someone<br/>
+and none, I find, will quite suffice.<br/>
+For how does one describe a soul that makes an ordinary world seem twice as worthy of its days and seasons, its bitter ends, its brief reprieves?<br/>
+You are the sort of rare occurrence that makes a cynic disbelieve.</p>
     <p class="sig">— Faz</p>
     <button id="letterClose">Back to the garden</button>
   </div>
 </div>
 
 <script>
-requestAnimationFrame(function(){
+/* let the intro paint first, then grow the garden behind it */
+setTimeout(function(){
 "use strict";
 var isMobile=Math.min(window.innerWidth,window.innerHeight)<700;
 var FLOWER_N=isMobile?11:16;
@@ -1086,6 +1089,128 @@ var breathSpots=[];
     im.setMatrixAt(i,d.matrix);c.set(palette[i%palette.length]);im.setColorAt(i,c);}
   scene.add(im);})();
 
+/* ============ BUTTERFLIES — she likes them ============
+   A few small, colourful butterflies fluttering low around the
+   flowers on graceful looping paths, wings glowing softly in the
+   moonlight. Few enough to stay uncluttered, always away from their
+   faces and below her name; they fade away in winter and return
+   with the spring. */
+var butterflies=[];
+(function(){
+  var palettes=[
+    ['#ff2e88','#ff7ac8','#ffd98a'],['#00c2a8','#2ee6c8','#b8fff2'],
+    ['#7b2ff7','#b388ff','#7dd3fc'],['#ff7a1a','#ffb52e','#fff0c0'],
+    ['#e83e6b','#ff8fa3','#ffe3ec'],['#38b000','#8be04e','#eaffb0'],
+    ['#1d7fe0','#4dc3ff','#d6f2ff'],['#d400aa','#ff5fd2','#ffd6f5'],
+    ['#f59e0b','#ffd166','#fff7d6']
+  ];
+  var anchors=[[-3.4,1.7,-0.6],[3.5,1.9,-0.4],[-2.6,2.2,-3.4],[2.8,2.0,-3.8],
+               [-5.2,1.6,1.2],[5.4,1.8,1.0],[0.8,2.5,-6.2],[-1.2,2.3,-6.8],
+               [4.6,2.4,-6.0]];
+  function wingTex(cols){
+    return canvasTex(160,128,function(x){
+      var g=x.createLinearGradient(8,64,152,18);
+      g.addColorStop(0,cols[0]); g.addColorStop(0.55,cols[1]); g.addColorStop(1,cols[2]);
+      x.fillStyle=g;
+      x.beginPath();                       /* upper wing */
+      x.moveTo(10,64);
+      x.bezierCurveTo(34,14,92,0,128,10);
+      x.bezierCurveTo(156,18,154,48,122,60);
+      x.bezierCurveTo(84,72,34,72,10,64);
+      x.fill();
+      x.beginPath();                       /* lower wing */
+      x.moveTo(12,66);
+      x.bezierCurveTo(52,60,110,66,124,88);
+      x.bezierCurveTo(134,108,104,126,70,122);
+      x.bezierCurveTo(38,118,14,94,12,66);
+      x.fill();
+      x.strokeStyle='rgba(24,10,44,0.55)'; x.lineWidth=5;
+      x.beginPath();
+      x.moveTo(10,64);
+      x.bezierCurveTo(34,14,92,0,128,10);
+      x.bezierCurveTo(156,18,154,48,122,60);
+      x.bezierCurveTo(84,72,34,72,10,64);
+      x.stroke();
+      x.fillStyle='rgba(255,255,255,0.88)';
+      [[112,34,10],[86,48,6],[92,92,8],[62,102,5],[130,52,5]].forEach(function(sp){
+        x.beginPath(); x.arc(sp[0],sp[1],sp[2],0,7); x.fill();
+      });
+      x.fillStyle='rgba(255,217,138,0.9)';
+      x.beginPath(); x.arc(70,34,6,0,7); x.fill();
+    });
+  }
+  var wingGeo=new THREE.PlaneGeometry(0.38,0.30);
+  wingGeo.translate(0.19,0,0);            /* pivot at the body */
+  var bodyGeo=new THREE.SphereGeometry(1,10,8);
+  var count=isMobile?7:9;
+  for(var i=0;i<count;i++){
+    var cols=palettes[i%palettes.length],tex=wingTex(cols);
+    var wingMat=new THREE.MeshStandardMaterial({map:tex,emissiveMap:tex,
+      emissive:0xffffff,emissiveIntensity:0.38,transparent:true,opacity:0.96,
+      alphaTest:0.08,side:THREE.DoubleSide,roughness:0.45});
+    var g=new THREE.Group(); g.rotation.order='YXZ';
+    var pivots=[];
+    [1,-1].forEach(function(sd){
+      var pivot=new THREE.Group();
+      var wing=new THREE.Mesh(wingGeo,wingMat);
+      wing.rotation.x=Math.PI/2;          /* lie flat, texture forward */
+      wing.scale.x=sd;
+      pivot.add(wing); g.add(pivot); pivots.push(pivot);
+    });
+    var bodyMat=new THREE.MeshStandardMaterial({color:0x2a1a2e,roughness:0.55,
+      transparent:true,opacity:0.96});
+    var body=new THREE.Mesh(bodyGeo,bodyMat);
+    body.scale.set(0.035,0.035,0.145); g.add(body);
+    var head=new THREE.Mesh(bodyGeo,bodyMat);
+    head.scale.setScalar(0.042); head.position.z=0.155; g.add(head);
+    [-1,1].forEach(function(sd){
+      var ant=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,0.16,5),bodyMat);
+      ant.position.set(sd*0.035,0.045,0.20);
+      ant.rotation.set(0.9,0,sd*0.55); g.add(ant);
+    });
+    var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,
+      color:new THREE.Color(cols[1]),transparent:true,opacity:0.16,
+      depthWrite:false,blending:THREE.AdditiveBlending}));
+    glow.scale.set(0.62,0.62,1); g.add(glow);
+    var baseScale=0.85+((i*37)%10)*0.03;
+    g.scale.setScalar(baseScale);
+    scene.add(g);
+    butterflies.push({g:g,pivots:pivots,wingMat:wingMat,bodyMat:bodyMat,
+      glowMat:glow.material,anchor:anchors[i%anchors.length],
+      phase:i*1.73+0.6,speed:0.32+((i*29)%10)*0.016,
+      rx:1.15+((i*41)%10)*0.08,rz:0.85+((i*53)%10)*0.06,
+      flap:9.5+((i*31)%10)*0.35,baseScale:baseScale});
+  }
+})();
+function updateButterflies(t){
+  var wf=(typeof winterFactor==='number')?winterFactor:0;
+  var fade=1-wf;
+  for(var i=0;i<butterflies.length;i++){
+    var B=butterflies[i];
+    B.g.visible=fade>0.06;
+    if(!B.g.visible)continue;
+    var u=t*B.speed+B.phase,v=t*B.speed*0.83+B.phase*1.7;
+    var x=B.anchor[0]+Math.sin(u)*B.rx;
+    var z=B.anchor[2]+Math.cos(v)*B.rz;
+    var y=B.anchor[1]+Math.sin(t*1.9+B.phase*2.3)*0.24+Math.sin(u*2.2)*0.10;
+    var dx=Math.cos(u)*B.rx*B.speed;
+    var dz=-Math.sin(v)*B.rz*B.speed*0.83;
+    B.g.position.set(x,y,z);
+    B.g.rotation.y=Math.atan2(dx,dz);
+    B.g.rotation.x=Math.sin(t*1.7+B.phase)*0.08;
+    B.g.rotation.z=Math.cos(u)*0.20;      /* gentle banking */
+    /* flutter, then glide, then flutter again */
+    var glide=0.35+0.65*Math.pow(0.5+0.5*Math.sin(t*0.37+B.phase*2),2);
+    var flap=0.16+Math.sin(t*B.flap+B.phase*3)*0.74*glide;
+    B.pivots[0].rotation.z=flap;
+    B.pivots[1].rotation.z=-flap;
+    B.g.scale.setScalar(B.baseScale*(1-wf*0.25));
+    B.wingMat.opacity=0.96*fade;
+    B.bodyMat.opacity=0.96*fade;
+    B.glowMat.opacity=0.16*fade;
+  }
+}
+
 /* ============ THE TWO OF US ============ */
 function limb(g,a,b,r,mat){
   var A=new THREE.Vector3(a[0],a[1],a[2]),B=new THREE.Vector3(b[0],b[1],b[2]),dir=B.clone().sub(A),len=dir.length();
@@ -1445,6 +1570,7 @@ var seasonMode='idle';      /* idle | play | goto | scrub */
 var seasonRate=1/10;        /* one season every 10s = three bars of the 72bpm score */
 var seasonDrive=true;       /* flowers follow the season */
 var shownSeasonIdx=0,lastAppliedSeason=-10;
+var scrubStartSeason=null,lastSeasonFireworkAt=-10,seasonFireworkSide=1;
 var seasonBadge=document.getElementById('seasonBadge'),
     seasonNameEl=document.getElementById('seasonName'),
     slider=document.getElementById('seasonSlider'),
@@ -1521,6 +1647,9 @@ function flashSeason(S){
   flashTl.fromTo('#seasonFlash',{opacity:0,scale:0.97},{opacity:0.92,scale:1,duration:0.8,ease:'sine.out'})
          .to('#seasonFlash',{opacity:0,duration:1.0,ease:'sine.inOut',delay:0.9});
   seasonChime(); seasonCascade(S);
+  /* one tasteful firework over the ocean as the new season arrives —
+     its light shimmers on the water through explodeFirework */
+  launchSeasonFirework(S);
 }
 function nearestSeasonValue(targetIdx){
   var wrapped=((seasonVal%4)+4)%4;
@@ -1533,11 +1662,23 @@ function stopSeasonPlay(){
   if(seasonMode==='play'){seasonMode='idle';seasonsBtn.classList.remove('active');seasonsBtn.textContent='Play seasons';seasonsBtn.setAttribute('aria-pressed','false');}
 }
 slider.addEventListener('input',function(){
-  initAudio(); stopSeasonPlay();
+  initAudio();
+  if(seasonMode!=='scrub')scrubStartSeason=shownSeasonIdx;
+  stopSeasonPlay();
   seasonDrive=true; seasonMode='scrub';
   seasonTarget=nearestSeasonValue(parseFloat(slider.value)/100);
 });
-slider.addEventListener('change',function(){if(seasonMode==='scrub')seasonMode='goto';});
+slider.addEventListener('change',function(){
+  if(seasonMode!=='scrub')return;
+  seasonMode='goto';
+  /* scrubbing across a boundary updates the label silently; celebrate
+     once, on release, if she actually landed in a different season.
+     (If the boundary is crossed during the goto glide instead,
+     flashSeason fires the firework then.) */
+  if(scrubStartSeason!==null&&shownSeasonIdx!==scrubStartSeason)
+    launchSeasonFirework(SEASONS[shownSeasonIdx]);
+  scrubStartSeason=null;
+});
 pills.forEach(function(p){
   p.addEventListener('click',function(){
     initAudio(); stopSeasonPlay();
@@ -1852,7 +1993,7 @@ function showToast(main,sub){
 
 
 /* ============ CHAPTERS / LETTER / MESSAGE COLLECTION ============ */
-var chapterWords=['Chapter one','Chapter two','Chapter three','Chapter four','Chapter five','Chapter six','Finale'];
+var chapterWords=['Chapter one','Chapter two','Chapter three','Chapter four','Chapter five','Chapter six','Chapter seven','Finale'];
 function setChapter(n,title){
   document.getElementById('chNum').textContent=chapterWords[n-1]||'';
   document.getElementById('chTitle').textContent=title;
@@ -1886,10 +2027,12 @@ function markMessageFound(F){
       swell();
       spawnBurst(new THREE.Vector3(0,2.5,0),80,1.2); spawnRipple(0,0);
       showToast('You found every word','all six moonlit messages — for you, Phuong');
-      if(mode==='manual')flyTo(0,4.4,14.2,0,2.7,-2.2,3.4);
+      if(mode==='manual')flyTo(0,4.4,14.2,0,2.7,-2.2,2.7);
       formBreathName();
-      setTimeout(function(){launchFireworkShow(6);},900);
-      setTimeout(openLetter,5200);
+      /* let her name finish blooming and be read first, then fireworks,
+         then the letter — never covered before it is seen */
+      setTimeout(function(){launchFireworkShow(6);},2700);
+      setTimeout(openLetter,8200);
     },650);
   }
   return true;
@@ -2139,7 +2282,7 @@ var rockets=[];
 for(var rki=0;rki<8;rki++){
   var rsp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffe9b8,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
   rsp.scale.set(0.42,0.42,1); scene.add(rsp);
-  rockets.push({sprite:rsp,active:false,t:0,dur:1,big:false,
+  rockets.push({sprite:rsp,active:false,t:0,dur:1,big:false,tint:null,
     from:new THREE.Vector3(),to:new THREE.Vector3()});
 }
 function fireworkSound(big){
@@ -2181,38 +2324,48 @@ function launchWhoosh(){
   src.connect(bp); bp.connect(g); g.connect(master);
   src.start(t0,Math.random()*2); src.stop(t0+1);
 }
-function explodeFirework(center,big){
-  var scale=big?1.35:1;
-  fwFlash.position.copy(center); fwFlash.material.opacity=0.95;
+function explodeFirework(center,big,tint){
+  /* a tinted shell is the season-change burst: one smaller, season-coloured
+     chrysanthemum, high over the ocean so faces stay clear and the light
+     still shimmers across the water */
+  var scale=big?1.35:(tint?0.78:1),density=tint?0.58:1;
+  var mainCol=tint?new THREE.Color(tint).lerp(FW_GOLD,0.32):FW_GOLD;
+  var paleCol=tint?new THREE.Color(tint).lerp(new THREE.Color(0xffffff),0.55):FW_PALE;
+  fwFlash.position.copy(center); fwFlash.material.opacity=tint?0.72:0.95;
+  fwFlash.material.color.copy(mainCol).lerp(new THREE.Color(0xffffff),0.35);
   fwFlash.scale.set(9*scale,9*scale,1);
-  fwLight.position.copy(center); fwLight.intensity=big?2.6:1.7;
-  oceanUniforms.uFwColor.value.copy(FW_GOLD).lerp(FW_SATS[Math.floor(Math.random()*FW_SATS.length)],big?0.18:0.4);
-  oceanUniforms.uFwX.value=center.x*0.5; oceanUniforms.uFwI.value=1;
+  fwLight.position.copy(center); fwLight.intensity=big?2.6:(tint?1.25:1.7);
+  if(tint)oceanUniforms.uFwColor.value.copy(mainCol);
+  else oceanUniforms.uFwColor.value.copy(FW_GOLD).lerp(FW_SATS[Math.floor(Math.random()*FW_SATS.length)],big?0.18:0.4);
+  oceanUniforms.uFwX.value=center.x*0.5; oceanUniforms.uFwI.value=tint?0.92:1;
   var slot=shimmers[0];
   for(var i=0;i<shimmers.length;i++)if(shimmers[i].age>2.6){slot=shimmers[i];break;}
   slot.age=0;
   slot.mesh.position.x=clamp(center.x*0.62,-11,11);
   slot.mesh.position.z=clamp(center.z*0.62,-11,11);
   slot.mesh.scale.set(scale,scale,scale);
-  /* huge golden chrysanthemum */
-  fwShell(center,Math.round((isMobile?330:520)*scale),5.6*scale,FW_GOLD,2.7,0.30,-1.55,0.52,0);
-  fwShell(center,Math.round(120*scale),3.1*scale,FW_PALE,2.1,0.24,-1.35,0.6,0.05);
-  /* coloured satellite shells blooming inside it */
+  /* golden chrysanthemum (season-tinted for a season change) */
+  fwShell(center,Math.round((isMobile?330:520)*scale*density),5.6*scale,mainCol,2.7,0.30,-1.55,0.52,0);
+  fwShell(center,Math.round(120*scale*density),3.1*scale,paleCol,2.1,0.24,-1.35,0.6,0.05);
+  /* coloured satellite shells blooming inside it — fewer, and in the
+     season's own colours, for a season change */
   FW_SATS.forEach(function(col,si){
+    if(tint&&si%2)return;
     var a=si/FW_SATS.length*Math.PI*2+Math.random()*0.7;
     _fwO.set(center.x+Math.cos(a)*2.3*scale,center.y+(Math.random()-0.5)*2.4,center.z+Math.sin(a)*2.3*scale);
-    fwShell(_fwO,Math.round((isMobile?55:85)*scale),1.75*scale,col,1.9,0.26,-1.15,0.72,0.28+si*0.09);
+    var satCol=tint?(si===0?mainCol:FW_GOLD):col;
+    fwShell(_fwO,Math.round((isMobile?55:85)*scale*density),1.75*scale,satCol,1.9,0.26,-1.15,0.72,0.28+si*0.09);
   });
   /* willow cascade: slow, heavy drag, long sparkling rain */
-  fwShell(center,Math.round((isMobile?170:270)*scale),4.1*scale,FW_GOLD,4.4,0.22,-0.82,1.12,0.12,0.82);
+  fwShell(center,Math.round((isMobile?170:270)*scale*density),4.1*scale,mainCol,4.4,0.22,-0.82,1.12,0.12,0.82);
   fwFlush();
   fireworkSound(big);
 }
-function launchRocket(target,big){
+function launchRocket(target,big,tint){
   var slot=null;
   for(var i=0;i<rockets.length;i++)if(!rockets[i].active){slot=rockets[i];break;}
   if(!slot)return;
-  slot.active=true; slot.t=0; slot.big=!!big;
+  slot.active=true; slot.t=0; slot.big=!!big; slot.tint=tint||null;
   slot.from.set(target.x*0.3,0.25,6.5);
   slot.to.copy(target);
   slot.dur=1.0+Math.random()*0.25;
@@ -2244,6 +2397,16 @@ function seasonCascade(S){
   }
   fwFlush();
 }
+/* every season change — in the movie, on Play seasons, or from the
+   settings pills/slider — sends up one season-coloured firework over
+   the ocean, alternating sides so it never crowds the couple */
+function launchSeasonFirework(S){
+  if(!S||timeNow<1.2||timeNow-lastSeasonFireworkAt<0.9)return;
+  lastSeasonFireworkAt=timeNow;
+  seasonFireworkSide*=-1;
+  launchRocket(new THREE.Vector3(seasonFireworkSide*(isMobile?4.8:7.2),14.8,-22),
+    false,SEASON_CASCADE[S.name]||0xffffff);
+}
 function updateFireworks(dt){
   fwUniforms.uTime.value=timeNow;
   rockets.forEach(function(rk){
@@ -2251,7 +2414,7 @@ function updateFireworks(dt){
     rk.t+=dt/rk.dur;
     if(rk.t>=1){
       rk.active=false; rk.sprite.material.opacity=0;
-      explodeFirework(rk.to,rk.big);
+      explodeFirework(rk.to,rk.big,rk.tint);
       return;
     }
     var e=1-Math.pow(1-rk.t,2.2);
@@ -2280,7 +2443,7 @@ function updateFireworks(dt){
 }
 document.getElementById('btnBreathName').addEventListener('click',function(){
   initAudio(); setManual(); closeDock();
-  flyTo(0,4.4,14.2,0,2.7,-2.2,3.2);
+  flyTo(0,4.4,14.2,0,2.7,-2.2,2.6);
   formBreathName(); chime();
   showToast('Phuong','in baby\'s breath — her favourite');
 });
@@ -2574,39 +2737,123 @@ function updateName(dt){
 }
 
 /* ============ HER NAME IN BABY'S BREATH — her favourite flower ============
-   The clusters bloom, and their buds lift and gather to spell Phuong. */
-var BREATH_N=isMobile?650:1000;
+   The clusters bloom, and their buds lift and gather to spell Phuong.
+   Built to be read, not guessed at: clear letterforms sampled evenly
+   (one bud per small cell, then tiny cluster buds around each stroke),
+   sized to the screen so the whole name fits on a phone and still
+   fills the frame on desktop, held high above their faces against a
+   soft night shadow so white buds never wash out over moon, ocean,
+   snow or fireworks. */
+var BREATH_N=isMobile?2100:3000;
 var breathNameStarts=[],breathNameTargets=[],breathNameDelays=[];
+var breathNameCenter=new THREE.Vector3(0,4.85,-4.4);
+var breathNameWidth=8;
 (function(){
+  var c=document.createElement('canvas'); c.width=1800; c.height=460;
+  var x=c.getContext('2d'),fontPx=252;
+  function setFont(){x.font='italic 700 '+fontPx+'px Georgia,"Times New Roman",serif';}
+  setFont();
+  var tw=x.measureText('Phuong').width;
+  if(tw>1500){fontPx=Math.floor(fontPx*1500/tw); setFont();}
+  x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff';
+  x.fillText('Phuong',900,238);
+  var img=x.getImageData(0,0,1800,460).data;
+  var minX=1800,maxX=0,minY=460,maxY=0,px,py;
+  for(py=0;py<460;py+=2)for(px=0;px<1800;px+=2){
+    if(img[(py*1800+px)*4+3]>90){
+      if(px<minX)minX=px; if(px>maxX)maxX=px;
+      if(py<minY)minY=py; if(py>maxY)maxY=py;
+    }
+  }
+  if(maxX<=minX){minX=450;maxX=1350;minY=130;maxY=330;}
+  var bw=maxX-minX,cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+  /* one bud per small cell of the letterforms — even coverage, no holes */
+  var cells={},cell=7;
+  for(py=minY;py<=maxY;py+=3)for(px=minX;px<=maxX;px+=3){
+    if(img[(py*1800+px)*4+3]<=90)continue;
+    var key=Math.floor(px/cell)+':'+Math.floor(py/cell);
+    var rec=cells[key]||(cells[key]={sx:0,sy:0,n:0});
+    rec.sx+=px; rec.sy+=py; rec.n++;
+  }
+  var base=[];
+  Object.keys(cells).forEach(function(k){
+    var r=cells[k];
+    base.push([(r.sx/r.n-cx)/bw,(cy-r.sy/r.n)/bw]);
+  });
+  for(var i=base.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1)),tmp=base[i]; base[i]=base[j]; base[j]=tmp;
+  }
   for(var n=0;n<BREATH_N;n++){
+    var b=base[n%base.length],cluster=n>=base.length;
+    /* extra buds huddle around each stroke, the way baby's breath grows */
+    var ox=cluster?(Math.random()+Math.random()-1)*0.0075:0;
+    var oy=cluster?(Math.random()+Math.random()-1)*0.0075:0;
+    breathNameTargets.push(new THREE.Vector3(b[0]+ox,b[1]+oy,(Math.random()-0.5)*0.16));
     var spot=breathSpots[n%breathSpots.length];
     breathNameStarts.push(new THREE.Vector3(
       spot.x+(Math.random()-0.5)*1.1,0.55+Math.random()*1.05,spot.z+(Math.random()-0.5)*1.1));
-    var tg=nameTargets[n%nameTargets.length];
-    breathNameTargets.push(new THREE.Vector3(tg.x,tg.y+0.25,tg.z+0.4));
-    breathNameDelays.push(Math.random()*1.8);
+    /* the name writes itself left to right as the buds arrive */
+    breathNameDelays.push((b[0]+0.5)*0.8+Math.random()*0.35);
   }
 })();
 var breathNamePos=new Float32Array(BREATH_N*3),breathNameCol=new Float32Array(BREATH_N*3);
 (function(){
-  var cW=new THREE.Color(0xffffff),cP=new THREE.Color(0xffd9ec),cG=new THREE.Color(0xfff0d0);
+  var cW=new THREE.Color(0xffffff),cP=new THREE.Color(0xffd9ec),
+      cG=new THREE.Color(0xfff0d0),cS=new THREE.Color(0xd7e6ff);
   for(var i=0;i<BREATH_N;i++){
     breathNamePos[i*3+1]=-30;
-    var c=i%5===0?cP:(i%11===0?cG:cW);
+    var c=i%7===0?cP:(i%11===0?cG:(i%13===0?cS:cW));
     breathNameCol[i*3]=c.r;breathNameCol[i*3+1]=c.g;breathNameCol[i*3+2]=c.b;
   }
 })();
 var breathNameGeo=new THREE.BufferGeometry();
 breathNameGeo.setAttribute('position',new THREE.BufferAttribute(breathNamePos,3));
 breathNameGeo.setAttribute('color',new THREE.BufferAttribute(breathNameCol,3));
-var breathNameMat=new THREE.PointsMaterial({size:0.145,map:softTex,vertexColors:true,
+/* three layers over one set of buds: a soft night shadow that outlines
+   every letter, a faint blush halo, and the bright buds themselves */
+var breathNameShadowMat=new THREE.PointsMaterial({size:0.34,map:softTex,color:0x04061a,
+  transparent:true,opacity:0,depthWrite:false});
+var breathNameHaloMat=new THREE.PointsMaterial({size:0.44,map:softTex,color:0xffc7e3,
   transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+var breathNameMat=new THREE.PointsMaterial({size:0.19,map:softTex,vertexColors:true,
+  transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+var breathNameShadow=new THREE.Points(breathNameGeo,breathNameShadowMat);
+var breathNameHalo=new THREE.Points(breathNameGeo,breathNameHaloMat);
 var breathNamePoints=new THREE.Points(breathNameGeo,breathNameMat);
-breathNamePoints.frustumCulled=false; scene.add(breathNamePoints);
-var breathNameState={active:false,t:0,holdUntil:0};
+breathNameShadow.frustumCulled=false; breathNameShadow.renderOrder=8;
+breathNameHalo.frustumCulled=false; breathNameHalo.renderOrder=9;
+breathNamePoints.frustumCulled=false; breathNamePoints.renderOrder=10;
+breathNameShadow.visible=false; breathNameHalo.visible=false; breathNamePoints.visible=false;
+scene.add(breathNameShadow); scene.add(breathNameHalo); scene.add(breathNamePoints);
+/* a feathered pool of night behind the name, so it reads against
+   moonlight, water and fireworks alike — never a hard-edged panel */
+var breathNameBacking=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,
+  color:0x02051a,transparent:true,opacity:0,depthWrite:false,fog:false}));
+breathNameBacking.position.set(breathNameCenter.x,breathNameCenter.y,breathNameCenter.z-0.45);
+breathNameBacking.renderOrder=7; breathNameBacking.visible=false;
+scene.add(breathNameBacking);
+function layoutBreathName(){
+  /* fit the whole name inside the frame at the framing the button,
+     the reward and the movie all use — wide on desktop, full-width
+     but never clipped on a phone */
+  var visibleH=2*18.6*Math.tan(camera.fov*Math.PI/360);
+  breathNameWidth=clamp(visibleH*camera.aspect*0.84,6.3,12.9);
+  /* distinct tiny buds, not a cloud: cores only just overlap their
+     neighbours, the halo stays a whisper so counters stay open */
+  var core=clamp(breathNameWidth*0.0135,0.105,0.175);
+  breathNameMat.size=core;
+  breathNameHaloMat.size=core*1.7;
+  breathNameShadowMat.size=core*1.55;
+  breathNameBacking.scale.set(breathNameWidth*1.18,breathNameWidth*0.44,1);
+}
+layoutBreathName();
+var breathNameState={active:false,t:0,holdUntil:0,opacity:0};
 function formBreathName(){
+  layoutBreathName();
   breathNameState.active=true; breathNameState.t=0;
-  breathNameState.holdUntil=timeNow+15;
+  breathNameState.holdUntil=timeNow+16;
+  breathNameBacking.visible=true;
+  breathNameShadow.visible=true; breathNameHalo.visible=true; breathNamePoints.visible=true;
   heroBloomTo(1,3.6);
   /* the clusters bloom as their buds lift away */
   if(breathGroup.userData.budMat){
@@ -2616,47 +2863,115 @@ function formBreathName(){
   gsap.fromTo(breathGroup.scale,{x:1,y:1,z:1},
     {x:1.045,y:1.09,z:1.045,duration:1.8,ease:'sine.out',yoyo:true,repeat:1});
 }
+function disperseBreathName(){
+  if(breathNameState.active)
+    breathNameState.holdUntil=Math.min(breathNameState.holdUntil,timeNow+0.4);
+}
 function updateBreathName(dt){
   if(!breathNameState.active)return;
   breathNameState.t+=dt;
   var fading=timeNow>breathNameState.holdUntil;
-  breathNameMat.opacity=damp(breathNameMat.opacity,fading?0:0.95,fading?0.6:1.3,dt);
-  if(fading&&breathNameMat.opacity<0.015){breathNameState.active=false;return;}
+  breathNameState.opacity=damp(breathNameState.opacity,fading?0:1,fading?0.55:1.6,dt);
+  var op=breathNameState.opacity;
+  breathNameMat.opacity=op;
+  breathNameHaloMat.opacity=op*0.07;
+  breathNameShadowMat.opacity=op*0.34;
+  breathNameBacking.material.opacity=op*0.38;
+  if(fading&&op<0.015){
+    breathNameState.active=false; breathNameBacking.visible=false;
+    breathNameShadow.visible=false; breathNameHalo.visible=false; breathNamePoints.visible=false;
+    return;
+  }
   for(var i=0;i<BREATH_N;i++){
-    var lt=clamp((breathNameState.t-breathNameDelays[i])/3.8,0,1);
+    var lt=clamp((breathNameState.t-breathNameDelays[i])/1.65,0,1);
     var e=1-Math.pow(1-lt,3);
     var st=breathNameStarts[i],tg=breathNameTargets[i];
-    var lift=Math.sin(e*Math.PI)*0.9;   /* buds rise first, then gather */
-    breathNamePos[i*3]=st.x+(tg.x-st.x)*e+Math.sin(timeNow*1.2+i*0.43)*0.04*e;
-    breathNamePos[i*3+1]=st.y+(tg.y-st.y)*e+lift+Math.sin(timeNow*1.5+i*0.71)*0.035*e;
-    breathNamePos[i*3+2]=st.z+(tg.z-st.z)*e;
+    var tx=breathNameCenter.x+tg.x*breathNameWidth;
+    var ty=breathNameCenter.y+tg.y*breathNameWidth;
+    var tz=breathNameCenter.z+tg.z;
+    var lift=Math.sin(e*Math.PI)*0.75;   /* buds rise first, then gather */
+    breathNamePos[i*3]=st.x+(tx-st.x)*e+Math.sin(timeNow*1.2+i*0.43)*0.025*e;
+    breathNamePos[i*3+1]=st.y+(ty-st.y)*e+lift+Math.sin(timeNow*1.5+i*0.71)*0.022*e;
+    breathNamePos[i*3+2]=st.z+(tz-st.z)*e;
   }
   breathNameGeo.attributes.position.needsUpdate=true;
 }
 
-/* ============ CAMERA FLIGHTS + CINEMATIC ============ */
-var mode='cine',cineTl=null,flyTween=null;
+/* ============ CAMERA FLIGHTS + THE MOVIE ============
+   Movie mode is a full guided tour that circles through everything:
+   the garden blooming, the two of them, the ocean and bonfire behind
+   them, a whole year of seasons (a firework at every change), the
+   moonlit petal messages, her name blooming from baby's breath, and
+   a fireworks finale. If she just watches, she sees it all. Touch
+   hands her control at any moment; Garden settings -> Watch the
+   movie brings the tour back from the beginning. */
+var mode='cine',cineTl=null,flyTween=null,activeCamTween=null;
+function claimCamTween(tw){
+  if(activeCamTween&&activeCamTween!==tw&&activeCamTween.isActive())
+    activeCamTween.kill();
+  activeCamTween=tw; flyTween=tw;
+}
+function setCam(px,py,pz,tx,ty,tz){
+  camera.position.set(px,py,pz);
+  camTarget.set(tx,ty,tz); camera.lookAt(camTarget);
+  stateFromPos(px,py,pz,tx,ty,tz,camCur);
+  stateFromPos(px,py,pz,tx,ty,tz,camGoal);
+}
+/* a glide that captures where the camera actually is when the shot
+   begins — so shots built into the movie timeline join up fluidly,
+   with no jump back to where the camera was when the film was made */
 function flyTo(px,py,pz,tx,ty,tz,dur,ease){
-  var o={px:camera.position.x,py:camera.position.y,pz:camera.position.z,tx:camTarget.x,ty:camTarget.y,tz:camTarget.z};
-  if(flyTween)flyTween.kill();
-  flyTween=gsap.to(o,{px:px,py:py,pz:pz,tx:tx,ty:ty,tz:tz,duration:dur,ease:ease||'sine.inOut',
+  var o={t:0},from=null;
+  var tw=gsap.to(o,{t:1,duration:dur,ease:ease||'sine.inOut',
+    onStart:function(){
+      claimCamTween(this);
+      from={px:camera.position.x,py:camera.position.y,pz:camera.position.z,
+            tx:camTarget.x,ty:camTarget.y,tz:camTarget.z};
+    },
     onUpdate:function(){
-      camera.position.set(o.px,o.py,o.pz);
-      camTarget.set(o.tx,o.ty,o.tz); camera.lookAt(camTarget);
-      stateFromPos(o.px,o.py,o.pz,o.tx,o.ty,o.tz,camCur);
-      stateFromPos(o.px,o.py,o.pz,o.tx,o.ty,o.tz,camGoal);
-    }});
-  return flyTween;
+      if(!from)return;
+      var e=o.t;
+      setCam(from.px+(px-from.px)*e,from.py+(py-from.py)*e,from.pz+(pz-from.pz)*e,
+             from.tx+(tx-from.tx)*e,from.ty+(ty-from.ty)*e,from.tz+(tz-from.tz)*e);
+    },
+    onComplete:function(){if(activeCamTween===this)activeCamTween=null;}
+  });
+  return tw;
+}
+function orbitPoint(cx,cz,r,a){return [cx+Math.sin(a)*r,cz+Math.cos(a)*r];}
+/* a true circling shot: the camera arcs around its subject while the
+   radius and height breathe in or out */
+function orbitShot(cx,cy,cz,r0,r1,h0,h1,a0,a1,dur){
+  var o={t:0};
+  var tw=gsap.to(o,{t:1,duration:dur,ease:'sine.inOut',
+    onStart:function(){claimCamTween(this);},
+    onUpdate:function(){
+      var e=o.t,a=a0+(a1-a0)*e,r=r0+(r1-r0)*e;
+      var pt=orbitPoint(cx,cz,r,a);
+      setCam(pt[0],h0+(h1-h0)*e,pt[1],cx,cy,cz);
+    },
+    onComplete:function(){if(activeCamTween===this)activeCamTween=null;}
+  });
+  return tw;
+}
+function moonlitMessage(F){
+  for(var i=0;i<pickMeshes.length;i++){
+    var u=pickMeshes[i].userData;
+    if(u.flower===F&&u.kind==='inside')return u.msg;
+  }
+  return 'Phuong — I adore you.';
 }
 function startCinematic(){
   mode='cine'; closeDock();
   document.body.classList.add('cine');
   var cineBtn=document.getElementById('btnCine');
   cineBtn.classList.add('active'); cineBtn.setAttribute('aria-pressed','true');
-  setChapter(1,'First, they grow'); heroBloom.v=0.62; applyHeroBloom(); disperseName();
+  setChapter(1,'First, they grow');
+  heroBloom.v=0.45; applyHeroBloom(); disperseName(); disperseBreathName();
   gsap.to('#reveal',{opacity:0,duration:0.8});
   if(cineTl)cineTl.kill();
-  stopSeasonPlay(); seasonMode='idle'; seasonDrive=false;
+  if(flyTween)flyTween.kill();
+  stopSeasonPlay(); seasonMode='idle'; seasonDrive=false; scrubStartSeason=null;
   seasonVal=0; seasonTarget=0; lastAppliedSeason=-10; applySeasonVisual(0);
   slider.value=0;
   flowers.forEach(function(F){
@@ -2667,45 +2982,103 @@ function startCinematic(){
   refreshBloomMeter(true);
   cineTl=gsap.timeline({defaults:{ease:'sine.inOut'}});
   var M=moonlitFlowers,f0=M[0],f1=M[2],f2=M[3];
-  cineTl.add(flyTo(0,4.6,14.5,0,2.0,0,0.1));
-  cineTl.add(function(){showToast('First, they grow','stems rising under the moon');
-    flowers.forEach(function(F,i){F.growTarget=1;F.delayUntil=timeNow+i*0.05;});});
-  cineTl.add(flyTo(0,3.0,9.5,0,1.6,0,5));
-  cineTl.add(flyTo(f0.topWorld.x+1.5,0.4,f0.topWorld.z+1.8,f0.topWorld.x,0.5,f0.topWorld.z,3.2));
-  cineTl.add(flyTo(f0.topWorld.x+0.85,f0.topWorld.y+0.35,f0.topWorld.z+0.95,f0.topWorld.x,f0.topWorld.y,f0.topWorld.z,4));
-  cineTl.add(function(){setBloom(f0,1,0.34,0);setChapter(2,'Written in the petals');showToast('Phuong','inside the petals — watch them open');},'<');
-  cineTl.add(flyTo(f0.topWorld.x+0.45,f0.topWorld.y+0.15,f0.topWorld.z+0.55,f0.topWorld.x,f0.topWorld.y,f0.topWorld.z,5.5),'<');
-  cineTl.add(flyTo(f1.topWorld.x+1.3,f1.topWorld.y+0.4,f1.topWorld.z+0.5,f1.topWorld.x,f1.topWorld.y,f1.topWorld.z,3));
-  cineTl.add(function(){setBloom(f1,1,0.4,0);},'>');
-  cineTl.add(flyTo(f1.topWorld.x-0.5,f1.topWorld.y+0.2,f1.topWorld.z-1.25,f1.topWorld.x,f1.topWorld.y,f1.topWorld.z,5),'<');
-  cineTl.add(flyTo(f2.topWorld.x-1.1,f2.topWorld.y+0.3,f2.topWorld.z-1.1,f2.topWorld.x,f2.topWorld.y,f2.topWorld.z,3.6));
-  cineTl.add(function(){setBloom(f2,1,0.55,0);setChapter(3,'The other side of the petal');showToast('I adore you','on the outside of the petals');},'<');
-  var b0=breathSpots[breathSpots.length-2];
-  cineTl.add(flyTo(b0.x+1.7,1.1,b0.z+1.9,b0.x,0.95,b0.z,3.4));
-  cineTl.add(function(){setChapter(4,"Baby's breath — her favourite");showToast("Baby's breath — her favourite",'');
-    moonlitFlowers.forEach(function(F,i){if(F.bloom<0.9)setBloom(F,1,0.6,i*0.3);});},'<');
-  cineTl.add(flyTo(b0.x-1.3,0.9,b0.z-0.7,0,1.2,0,4.2));
-  cineTl.add(flyTo(0,1.45,5.8,0,1.1,2.55,4.2));
-  cineTl.add(function(){setChapter(5,'My lady, my baby');showToast('My lady, my baby','in every season, it is you');celebrateCouple();heroBloomTo(1,4.2);},'<1');
-  cineTl.add(flyTo(1.8,1.2,4.7,0,1.05,2.6,3.8));
-  cineTl.add(function(){bloomWholeGarden();},'>');
-  cineTl.add(flyTo(0,6.2,16.5,0,2.1,0,6.5));
+  var b0=breathSpots[breathSpots.length-2],b1=breathSpots[breathSpots.length-1];
+
+  /* 1 · the garden wakes and blooms, circling wide */
   cineTl.add(function(){
-    setChapter(6,'Through every season');
+    setChapter(1,'First, they grow');
+    showToast('First, they grow','the garden wakes under the moon');
+    flowers.forEach(function(F,i){F.growTarget=1;F.delayUntil=timeNow+i*0.04;});
+    heroBloomTo(0.8,7);
+  });
+  cineTl.add(flyTo(-9.9,6.4,13.4,0,1.9,0,1.8));
+  cineTl.add(orbitShot(0,1.9,0,17,13.8,6.4,4.7,-0.62,0.48,9.5));
+  cineTl.add(function(){bloomWholeGarden();},'-=6');
+
+  /* 2 · the two of them, faces always clear */
+  cineTl.add(function(){
+    setChapter(2,'My lady, my baby');
+    celebrateCouple(); heroBloomTo(1,4.2);
+  });
+  var cp=orbitPoint(0,2.7,5.4,0.48);
+  cineTl.add(flyTo(cp[0],2.1,cp[1],0,1.12,2.7,3));
+  cineTl.add(orbitShot(0,1.12,2.7,5.4,4.5,2.1,1.65,0.48,-0.44,7.5));
+
+  /* 3 · the ocean behind them, moonlight and bonfire on the water */
+  cineTl.add(function(){
+    setChapter(3,'The ocean behind you');
+    showToast('Moonlight on the water','and the bonfire beside the shore');
+  });
+  cineTl.add(flyTo(-7.6,3.3,10.6,2.6,1.1,-8,4));
+  cineTl.add(flyTo(7.9,3.7,9.6,-1.2,1.5,-6,5.5));
+
+  /* 4 · a whole year of seasons, circling — a firework at every change,
+        winter's snowman and little tree beside them */
+  var sp=orbitPoint(0,-1,15.5,-0.38);
+  cineTl.add(flyTo(sp[0],5.8,sp[1],0,2.0,-1,3.5));
+  cineTl.add(function(){
+    setChapter(4,'Through every season');
     showToast('And the seasons turn…','watch the garden — the moonlit flowers stay open');
-    seasonDrive=true; seasonMode='play'; seasonRate=4/26;   /* one full year across the shot */
-  },'-=2');
-  cineTl.add(flyTo(0,5.7,15,0,2.1,0,26),'<');
+    seasonDrive=true; seasonMode='play'; seasonRate=4/24;
+  });
+  cineTl.add(orbitShot(0,2.0,-1,15.5,14.5,5.8,5.0,-0.38,0.38,24));
   cineTl.add(function(){
     stopSeasonPlay(); seasonMode='idle'; seasonRate=1/10;
-    bloomWholeGarden(); showReveal();
-  },'-=3');
+    bloomWholeGarden();
+  });
+
+  /* 5 · the moonlit messages, read from the petals themselves */
+  cineTl.add(function(){setChapter(5,'Written in the petals');});
+  [[f0,0.68,0.05],[f1,0.92,0.28],[f2,-0.92,-0.28]].forEach(function(cfg,idx){
+    var F=cfg[0],top=F.topWorld;
+    var pt=orbitPoint(top.x,top.z,1.3,cfg[1]);
+    cineTl.add(flyTo(pt[0],top.y+0.45,pt[1],top.x,top.y,top.z,idx===0?3.5:3));
+    cineTl.add(function(){
+      setBloom(F,1,0.45,0);
+      showToast(moonlitMessage(F),'a moonlit message · tap the petals to find all six');
+    });
+    cineTl.add(orbitShot(top.x,top.y,top.z,1.3,1.08,top.y+0.45,top.y+0.28,cfg[1],cfg[2],4.8));
+  });
+
+  /* 6 · baby's breath, her favourite — first the clusters themselves */
+  cineTl.add(function(){
+    setChapter(6,"Baby's breath — her favourite");
+    showToast("Baby's breath — her favourite",'tiny white stars, just for her');
+    moonlitFlowers.forEach(function(F,i){if(F.bloom<0.9)setBloom(F,1,0.6,i*0.3);});
+  });
+  cineTl.add(flyTo(b0.x+1.7,1.15,b0.z+1.9,b0.x,0.95,b0.z,3.2));
+  cineTl.add(orbitShot(b0.x,0.95,b0.z,2.55,2.3,1.15,1.0,0.72,-0.55,4.6));
+
+  /* 7 · her name blooms from the baby's breath, framed to be read */
+  var np=orbitPoint(0,-2.2,16.5,-0.10);
+  cineTl.add(flyTo(np[0],4.4,np[1],0,2.7,-2.2,3.6));
+  cineTl.add(function(){
+    setChapter(7,'Phuong, in baby\u2019s breath');
+    formBreathName(); chime();
+    showToast('Phuong','in baby\u2019s breath — her favourite');
+  });
+  cineTl.add(orbitShot(0,2.7,-2.2,16.5,16.1,4.4,4.7,-0.10,0.10,6.8));
+
+  /* 8 · finale: fireworks over the ocean with her name still blooming,
+        then the reveal */
+  cineTl.add(function(){
+    setChapter(8,'I adore you.');
+    swell(); launchFireworkShow(6);
+    spawnBurst(new THREE.Vector3(0,2.6,0),70,1.15); spawnRipple(0,0);
+  });
+  cineTl.add(orbitShot(0,2.4,-1.5,16.1,17.5,4.7,5.6,0.10,-0.16,7.5));
+  cineTl.add(function(){disperseBreathName(); showReveal();});
 }
 function showReveal(){
-  swell(); setChapter(7,'I adore you.');
-  spawnBurst(new THREE.Vector3(0,2.6,0),90,1.25); spawnRipple(0,0);
-  launchFireworkShow(6); formName();
-  gsap.delayedCall(2.6,function(){if(mode==='cine')document.body.classList.remove('cine');});
+  swell(); setChapter(8,'I adore you.');
+  gsap.delayedCall(2.6,function(){
+    if(mode==='cine'){
+      mode='manual';
+      var cineBtn=document.getElementById('btnCine');
+      cineBtn.classList.remove('active'); cineBtn.setAttribute('aria-pressed','false');
+      document.body.classList.remove('cine'); closeDock();
+    }
+  });
   gsap.to('#reveal',{opacity:1,duration:2.2,ease:'sine.inOut'});
   gsap.fromTo('#reveal .name',{scale:0.92},{scale:1,duration:2.6,ease:'sine.out'});
 }
@@ -2716,14 +3089,21 @@ var pointers={},pinchD=0;
 var velTheta=0,velPhi=0,lastMoveAt=0,lastTapAt=0,lastTapX=0,lastTapY=0;
 var focusedFlower=null,focusOrbitUntil=0,petalShowerHinted=false;
 function setManual(){
+  /* touch hands her control: the movie pauses, the seasons stop
+     turning on their own, and the settings handle that appears
+     points the way back to the movie */
   gsap.to('#reveal',{opacity:0,duration:0.9});
   if(mode==='manual')return;
   mode='manual';
   if(cineTl)cineTl.pause();
   if(flyTween)flyTween.kill();
+  stopSeasonPlay();
   document.body.classList.remove('cine');
   var cineBtn=document.getElementById('btnCine');
   cineBtn.classList.remove('active'); cineBtn.setAttribute('aria-pressed','false');
+  if(!document.body.classList.contains('dockOpen'))
+    document.getElementById('dockHandle').innerHTML='✿&nbsp; Settings · ▶ Movie';
+  showHandle();
 }
 el.addEventListener('pointerdown',function(e){
   initAudio(); closeDock(); showHandle();
@@ -2846,7 +3226,7 @@ var dockEl=document.getElementById('dock'),dockHandle=document.getElementById('d
 var handleTimer=null;
 function showHandle(){document.body.classList.remove('handleDim');clearTimeout(handleTimer);
   handleTimer=setTimeout(function(){if(!document.body.classList.contains('dockOpen'))document.body.classList.add('handleDim');},4200);}
-function closeDock(){document.body.classList.remove('dockOpen');dockHandle.setAttribute('aria-expanded','false');dockHandle.innerHTML='✿&nbsp; Garden settings';clearTimeout(dockTimer);showHandle();}
+function closeDock(){document.body.classList.remove('dockOpen');dockHandle.setAttribute('aria-expanded','false');dockHandle.innerHTML=(mode==='manual')?'✿&nbsp; Settings · ▶ Movie':'✿&nbsp; Garden settings';clearTimeout(dockTimer);showHandle();}
 function openDock(){document.body.classList.add('dockOpen');dockHandle.setAttribute('aria-expanded','true');dockHandle.innerHTML='✿&nbsp; Close settings';armDockTimer();showHandle();}
 function armDockTimer(){clearTimeout(dockTimer);dockTimer=setTimeout(closeDock,6500);}
 dockHandle.addEventListener('click',function(){initAudio();document.body.classList.contains('dockOpen')?closeDock():openDock();});
@@ -2940,7 +3320,7 @@ function adaptQuality(dt){
 }
 function animate(){
   requestAnimationFrame(animate);
-  var dt=Math.min(0.05,clock.getDelta());
+  var dt=Math.min(1/12,clock.getDelta());   /* stay in step with the camera even if a frame runs long */
   timeNow+=dt;
   var t=timeNow;
   adaptQuality(dt);
@@ -2989,6 +3369,7 @@ function animate(){
     if(wtree&&wtree.userData.star)
       wtree.userData.star.material.emissiveIntensity=0.9+0.45*Math.sin(t*2.2)+0.3*beatPulse();
   }
+  updateButterflies(t);
   breathGroup.rotation.z=Math.sin(t*0.7)*0.006;
   breathGroup.position.y=Math.sin(t*0.6)*0.02;
   him.rotation.y=0.20+Math.sin(t*0.4)*0.025;
@@ -3073,9 +3454,10 @@ addEventListener('resize',function(){
     camera.aspect=innerWidth/innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(innerWidth,innerHeight);
+    layoutBreathName();
   },120);
 });
-});
+},40);
 </script>
 </body>
 </html>
