@@ -26,41 +26,50 @@
 
 </script>
 <style>
-  :root{--ink:#fff7fb;--muted:#d8cbe8;--pink:#ff7ac8;--gold:#ffd98a;--glass:rgba(8,8,26,.66);--line:rgba(255,255,255,.16);--bottom-padding:0px}
+  :root{--ink:#fff7fb;--muted:#d8cbe8;--pink:#ff7ac8;--gold:#ffd98a;--glass:rgba(8,10,30,.52);--line:rgba(255,255,255,.16);--bottom-padding:0px}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#04061a;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   body{height:100dvh}
   #scene{position:fixed;inset:0;z-index:0;touch-action:none}
   canvas{display:block}
-  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(0,0,6,.72) 100%);z-index:3}
+  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,10,.34) 100%);z-index:3}
   #topbar{position:fixed;top:0;left:0;right:0;z-index:35;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;pointer-events:none;gap:12px}
-  #topbar h1{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.95),0 0 28px rgba(190,120,255,.5);line-height:1}
+  #topbar h1{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.95),0 0 28px rgba(190,120,255,.5);line-height:1}
   #topbar p{margin:4px 0 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#efe6ff;text-shadow:0 1px 10px #000}
   #seasonBadge{pointer-events:auto;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:9px 14px;font-size:13px;white-space:nowrap;font-weight:500}
   #seasonFlash{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;text-align:center;padding:20px;will-change:opacity,transform}
   #seasonFlash .sf-name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,7vw,56px);font-weight:700;line-height:.95;text-shadow:0 4px 40px rgba(0,0,0,.85),0 0 60px rgba(255,150,210,.4)}
   #seasonFlash .sf-sub{margin-top:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 2px 14px #000}
-  #bloomMeter{position:fixed;top:78px;left:16px;z-index:15;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:9px 12px;min-width:168px}
+  #bloomMeter{position:fixed;top:78px;left:16px;z-index:15;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:7px 10px;min-width:148px}
   #bloomMeter label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:16px}
   #bloomMeter label b{color:#fff;font-size:11px}
   .track{height:8px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:7px;overflow:hidden}
   #bloomFill{height:100%;width:8%;background:linear-gradient(90deg,#ff2e88,#ffb52e);border-radius:99px;transform-origin:left}
-  #dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);width:min(760px,calc(100vw - 16px));z-index:20;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:12px 12px 10px}
-  body:not(.entered) #dock,body:not(.entered) #bloomMeter,body:not(.entered) #topbar,body:not(.entered) #chapter{display:none}
+  #dock{display:none;position:fixed;left:50%;transform:translateX(-50%);max-height:64dvh;overflow:auto;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 56px);width:min(680px,calc(100vw - 16px));z-index:20;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:18px;padding:9px 10px 8px}
+  body:not(.entered) #dock,body:not(.entered) #bloomMeter,body:not(.entered) #topbar,body:not(.entered) #chapter,body:not(.entered) #dockHandle{display:none}
+  body.dockOpen #dock{display:block;animation:dockUp .4s cubic-bezier(.6,0,.2,1)}
+  @keyframes dockUp{from{transform:translateX(-50%) translateY(26px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+  body:not(.introDone) #dockHandle,body:not(.introDone) #topbar,body:not(.introDone) #bloomMeter{display:none}
+  body.handleDim #dockHandle{opacity:.3;transform:translateX(-50%) scale(.84)}
+  #dockHandle{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);z-index:21;min-height:38px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(8,10,30,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:opacity .35s,transform .35s}
+  #dockHandle:active{transform:translateX(-50%) scale(.97)}
+  body.cine #dock,body.cine #dockHandle{display:none!important}
+  body.cine #topbar,body.cine #bloomMeter{opacity:0;pointer-events:none}
+  #topbar,#bloomMeter{transition:opacity .6s}
   #btnRow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
-  .btn{min-height:42px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13.5px;cursor:pointer;font-weight:500;transition:background .25s,border-color .25s,transform .15s}
+  .btn{min-height:38px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12.5px;cursor:pointer;font-weight:500;transition:background .25s,border-color .25s,transform .15s}
   .btn:active{transform:scale(.97)}
   .btn.active{background:rgba(255,122,200,.22);border-color:#ff7ac8;color:#fff}
   .btn.bloomBtn{background:linear-gradient(135deg,#d81b74,#e85d3d);border:none;color:#fff}
-  #seasonPills{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-  .pill{flex:1;min-width:70px;min-height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:600;transition:background .35s,color .35s,border-color .35s}
+  #seasonPills{display:flex;gap:6px;justify-content:center;margin-top:7px;flex-wrap:wrap}
+  .pill{flex:1;min-width:70px;min-height:33px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:600;transition:background .35s,color .35s,border-color .35s}
   .pill.active{border-color:#fff;background:#fff;color:#14102a}
-  #seasonRow{display:flex;align-items:center;gap:10px;margin-top:9px}
+  #seasonRow{display:flex;align-items:center;gap:10px;margin-top:5px}
   #seasonRow label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-  #seasonSlider{flex:1;accent-color:#ff7ac8;height:34px;cursor:pointer}
+  #seasonSlider{flex:1;accent-color:#ff7ac8;height:26px;cursor:pointer}
   #seasonName{font-family:Georgia,"Times New Roman",serif;font-size:18px;min-width:78px;text-align:right;font-weight:700}
-  #hint{text-align:center;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4}
-  #intro{position:fixed;inset:0;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(10,4,24,.78),rgba(0,0,4,.98) 82%)}
+  #hint{text-align:center;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+  #intro{position:fixed;inset:0;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(10,6,30,.42),rgba(2,2,14,.78) 85%)}
   #intro .small{letter-spacing:.32em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
   #intro h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,8vw,72px);margin:14px 0 8px;font-weight:700;line-height:.98;text-shadow:0 4px 34px rgba(0,0,0,.8)}
   #intro h2 em{color:var(--pink)}
@@ -71,9 +80,9 @@
   #intro .steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px;max-width:560px}
   #intro .steps span{font-size:12px;border:1px solid rgba(255,255,255,.22);background:rgba(10,8,30,.5);padding:7px 11px;border-radius:999px}
   #intro .note{margin-top:14px;font-size:12px;color:var(--muted)}
-  #toast{position:fixed;left:50%;bottom:196px;transform:translateX(-50%) translateY(16px);z-index:22;background:rgba(14,8,30,.88);border:1px solid rgba(255,122,200,.4);border-radius:16px;padding:13px 22px;text-align:center;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;max-width:88vw;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);transform:translateX(-50%) translateY(16px);z-index:22;background:rgba(14,8,30,.88);border:1px solid rgba(255,122,200,.4);border-radius:16px;padding:13px 22px;text-align:center;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;max-width:min(560px,90vw);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  #toast .t1{font-family:Georgia,"Times New Roman",serif;font-size:28px;color:#ffd7ee;font-weight:700;line-height:1}
+  #toast .t1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,4.6vw,26px);color:#ffd7ee;font-weight:700;line-height:1.18}
   #toast .t2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
   #reveal{position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(3,2,14,.55) 100%);padding:20px}
   #reveal .name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(58px,13vw,124px);font-weight:700;line-height:1;color:#fff;text-shadow:0 0 34px rgba(255,122,200,.9),0 0 90px rgba(180,80,255,.55)}
@@ -83,19 +92,19 @@
   @media (max-width:560px){
     #topbar h1{font-size:18px;max-width:52vw}#topbar p{display:none}#seasonBadge{font-size:11px;padding:7px 10px}
     #bloomMeter{top:64px;left:10px;min-width:142px;padding:7px 9px}
-    #toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 308px)}#seasonName{min-width:62px;font-size:16px}
+    #toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px)}#seasonName{min-width:62px;font-size:16px}
     #chapter{top:62px;right:12px}#chapter .ch-title{font-size:15px}
     #dock{padding:10px 8px 8px}.btn{font-size:12.5px;padding:8px 11px}
   }
   @media (prefers-reduced-motion:reduce){.btn,#toast,.pill{transition:none}}
 
-  .letterbox{position:fixed;left:0;right:0;height:clamp(26px,5.5vh,54px);background:#01020a;z-index:12;pointer-events:none;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+  .letterbox{position:fixed;left:0;right:0;height:clamp(12px,2.6vh,26px);background:#01020a;z-index:12;pointer-events:none;transition:transform 1s cubic-bezier(.6,0,.2,1)}
   #barTop{top:0;transform:translateY(-101%)}#barBottom{bottom:0;transform:translateY(101%)}
   body.entered.cine .letterbox{transform:translateY(0)}
   #filmProgress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:40;background:linear-gradient(90deg,#ff5fa2,#ffd98a,#9fd8ff);transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .6s;pointer-events:none}
   body.entered.cine #filmProgress{opacity:1}
   #chapter{position:fixed;top:78px;right:18px;z-index:16;text-align:right;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .7s,transform .7s;max-width:46vw}
-  body.entered.cine #chapter{opacity:1;transform:translateY(0)}
+  body.introDone.cine #chapter{opacity:1;transform:translateY(0)}
   #chapter .ch-num{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;text-shadow:0 2px 12px #000}
   #chapter .ch-title{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:20px;margin-top:3px;text-shadow:0 2px 16px #000,0 0 26px rgba(255,122,200,.45)}
   .msgRow{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted)}
@@ -117,7 +126,7 @@
   .letterCard p em{color:#b02a6e}
   .letterCard .sig{text-align:right;font-style:italic;font-size:20px;margin-top:20px}
   #letterClose{display:block;margin:22px auto 0;min-height:44px;padding:11px 26px;border:none;border-radius:999px;background:linear-gradient(135deg,#7b2ff7,#e83e9b);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:600;cursor:pointer}
-  #toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 232px)}
+  #toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px)}
 </style>
 </head>
 <body>
@@ -147,6 +156,7 @@
   <div class="hintline">Drag to walk the garden yourself, tap a glowing flower to read it — or press Cinematic mode to watch the film again.</div>
 </div>
 
+<button id="dockHandle" aria-expanded="false" aria-controls="dock">✿&nbsp; Garden settings</button>
 <div id="dock">
   <div id="btnRow">
     <button class="btn bloomBtn" id="btnBloom">Bloom the garden</button>
@@ -173,14 +183,14 @@
     <span id="hushVal">soft</span>
     <button class="btn" id="btnFireworks" style="min-height:34px;padding:6px 14px">Fireworks</button>
   </div>
-  <div id="hint">Drag to look · Pinch to zoom · <b>Tap a glowing flower</b> to read it · Double-tap the sky for fireworks · Double-tap the ground for petals · Tap the two of us</div>
+  <div id="hint">Drag to look · <b>Tap any petal</b> — each one says something different · Double-tap the sky for fireworks</div>
 </div>
 
 <div id="intro">
   <div class="small">A gift, grown under moonlight</div>
   <h2>A Garden That<br/>Speaks of <em>You</em></h2>
   <p>The moonlight falls on flowers that carry words meant only for <strong>Phuong</strong>. Watch each bud grow and open petal by petal — then let the seasons turn: spring, summer, autumn and snow. <strong>Through every season, the moonlit flowers never close.</strong></p>
-  <div class="steps"><span>1 · Buds grow &amp; bloom</span><span>2 · Petals carry the words</span><span>3 · Seasons change — love doesn't</span><span>Find the 6 moonlit messages</span></div>
+  <div class="steps"><span>1 · Buds grow &amp; bloom</span><span>2 · Every petal, a different message</span><span>3 · Seasons change — love doesn't</span><span>Find the 6 moonlit messages</span></div>
   <button id="enterBtn">Enter &amp; watch it bloom</button>
   <div class="note">It plays on its own — touch anytime to take control · Sound on first tap</div>
 </div>
@@ -201,7 +211,7 @@
 requestAnimationFrame(function(){
 "use strict";
 var isMobile=Math.min(window.innerWidth,window.innerHeight)<700;
-var FLOWER_N=isMobile?16:26;
+var FLOWER_N=isMobile?11:16;
 var DPR_STEPS=isMobile?[1.25,1.1,1,0.85]:[1.5,1.25,1.1,1]; /* caps, best first; the page STARTS at step 1 (proven-fluid) and only earns step 0 after sustained high fps */
 var dprStep=1,dprGoodStreak=0;
 function clamp(v,a,b){return v<a?a:(v>b?b:v);}
@@ -217,7 +227,7 @@ renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false; renderer.shadowMap.needsUpdate=true;
 renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.13;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
 container.appendChild(renderer.domElement);
 var isSoftwareGL=false;
 try{
@@ -225,17 +235,17 @@ try{
   var gpuName=dbg?String(glCtx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)):'';
   isSoftwareGL=/swiftshader|llvmpipe|software/i.test(gpuName);
 }catch(e){}
-if(isSoftwareGL){dprStep=DPR_STEPS.length-1;renderer.setPixelRatio(0.75);renderer.shadowMap.enabled=false;}
+if(isSoftwareGL){dprStep=DPR_STEPS.length-1;renderer.setPixelRatio(0.5);renderer.shadowMap.enabled=false;}
 var scene=new THREE.Scene();
-scene.background=new THREE.Color(0x02040e);
-scene.fog=new THREE.FogExp2(0x0a1226,0.021);
+scene.background=new THREE.Color(0x22345f);
+scene.fog=new THREE.FogExp2(0x16233f,0.008);
 var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,220);
 camera.position.set(0,4.6,13.5);
 var camTarget=new THREE.Vector3(0,1.7,0);
 
 /* camera state: goal is where input wants to be, current eases toward it every frame */
-var camGoal={theta:0,phi:1.04,radius:13.5,tx:0,ty:1.7,tz:0};
-var camCur={theta:0,phi:1.04,radius:13.5,tx:0,ty:1.7,tz:0};
+var camGoal={theta:0,phi:1.18,radius:13.5,tx:0,ty:1.95,tz:0};
+var camCur={theta:0,phi:1.18,radius:13.5,tx:0,ty:1.95,tz:0};
 function syncCamFromState(s){
   var sp=Math.sin(s.phi);
   camera.position.set(s.tx+s.radius*sp*Math.sin(s.theta),Math.max(0.3,s.ty+s.radius*Math.cos(s.phi)),s.tz+s.radius*sp*Math.cos(s.theta));
@@ -273,10 +283,10 @@ function canvasTex(w,h,draw){var c=document.createElement('canvas');c.width=w;c.
 var softTex=canvasTex(128,128,function(x){var g=x.createRadialGradient(64,64,2,64,64,62);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.4,'rgba(255,255,255,0.42)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);});
 
 /* sky dome with moon glow + faint milky way */
-var skyUniforms={top:{value:new THREE.Color(0x01020a)},horizon:{value:new THREE.Color(0x0d1736)},glow:{value:new THREE.Color(0x7f9ccf)}};
+var skyUniforms={top:{value:new THREE.Color(0x060f28)},horizon:{value:new THREE.Color(0x22345f)},glow:{value:new THREE.Color(0x9db8f2)}};
 var sky=new THREE.Mesh(new THREE.SphereGeometry(95,28,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyUniforms,
   vertexShader:'varying vec3 vP; void main(){vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:'uniform vec3 top; uniform vec3 horizon; uniform vec3 glow; varying vec3 vP; void main(){vec3 d=normalize(vP); float h=clamp(d.y,0.0,1.0); vec3 c=mix(horizon,top,pow(h,0.55)); float m=pow(max(dot(d,normalize(vec3(-0.42,0.42,-0.8))),0.0),14.0); c+=glow*m*0.5; float band=exp(-pow((d.y-0.32-d.x*0.22)*4.2,2.0)); c+=vec3(0.55,0.62,0.85)*band*0.09; gl_FragColor=vec4(c,1.0);}'}));
+  fragmentShader:'uniform vec3 top; uniform vec3 horizon; uniform vec3 glow; varying vec3 vP; void main(){vec3 d=normalize(vP); float h=clamp(d.y,0.0,1.0); vec3 c=mix(horizon,top,pow(h,0.38)); c+=glow*exp(-h*4.2)*0.12; float m=pow(max(dot(d,normalize(vec3(-0.34,0.28,-0.9))),0.0),7.0); c+=glow*m*0.55; float band=exp(-pow((d.y-0.30-d.x*0.22)*4.2,2.0)); c+=vec3(0.55,0.62,0.85)*band*0.17; gl_FragColor=vec4(c,1.0);}'}));
 scene.add(sky);
 
 var moonTex=canvasTex(384,384,function(x){
@@ -284,27 +294,28 @@ var moonTex=canvasTex(384,384,function(x){
   for(var i=0;i<200;i++){var r=2+Math.random()*26,cx=Math.random()*384,cy=Math.random()*384;var cg=x.createRadialGradient(cx-r*0.3,cy-r*0.3,1,cx,cy,r);cg.addColorStop(0,'rgba(255,255,255,0.20)');cg.addColorStop(0.75,'rgba(140,155,180,0.15)');cg.addColorStop(1,'rgba(110,125,155,0.26)');x.fillStyle=cg;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
   [[112,128,44],[248,225,56],[188,90,28],[285,120,22],[135,270,33]].forEach(function(m){x.fillStyle='rgba(125,140,168,0.20)';x.beginPath();x.arc(m[0],m[1],m[2],0,7);x.fill();});
 });
-var moon=new THREE.Mesh(new THREE.SphereGeometry(2.3,28,28),new THREE.MeshBasicMaterial({map:moonTex,fog:false}));
-moon.position.set(-17,15.5,-36); scene.add(moon);
-var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xaec6ff,transparent:true,opacity:0.5,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));
-halo.scale.set(15,15,1); halo.position.copy(moon.position); scene.add(halo);
+var moon=new THREE.Mesh(new THREE.SphereGeometry(2.55,28,28),new THREE.MeshBasicMaterial({map:moonTex,fog:false}));
+moon.position.set(-13,10.5,-34); scene.add(moon);
+var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xaec6ff,transparent:true,opacity:0.62,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));
+halo.scale.set(14,14,1); halo.position.copy(moon.position); scene.add(halo);
 var haloBase=0.5;
 
-(function(){var n=isMobile?420:950,g=new THREE.BufferGeometry(),pos=new Float32Array(n*3),col=new Float32Array(n*3),c=new THREE.Color();
-  for(var i=0;i<n;i++){var th=Math.random()*Math.PI*2,ph=Math.acos(Math.random()*0.92),r=78+Math.random()*10;
-    pos[i*3]=r*Math.sin(ph)*Math.cos(th);pos[i*3+1]=r*Math.cos(ph)*0.72+2;pos[i*3+2]=r*Math.sin(ph)*Math.sin(th);
-    c.setHSL(0.6+Math.random()*0.1,Math.random()*0.45,0.74+Math.random()*0.26);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+(function(){function starLayer(n,size,op){var g=new THREE.BufferGeometry(),pos=new Float32Array(n*3),col=new Float32Array(n*3),c=new THREE.Color();
+  for(var i=0;i<n;i++){var th=Math.random()*Math.PI*2,el=0.035+Math.pow(Math.random(),1.55)*0.92,r=80+Math.random()*8,hr=r*Math.cos(el);
+    pos[i*3]=hr*Math.cos(th);pos[i*3+1]=r*Math.sin(el)+1.5;pos[i*3+2]=hr*Math.sin(th);
+    c.setHSL(0.58+Math.random()*0.1,Math.random()*0.32,0.84+Math.random()*0.16);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:0.55,map:softTex,vertexColors:true,transparent:true,opacity:0.95,depthWrite:false,fog:false,blending:THREE.AdditiveBlending})));})();
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:size,map:softTex,vertexColors:true,transparent:true,opacity:op,depthWrite:false,fog:false,blending:THREE.AdditiveBlending})));}
+  starLayer(isMobile?650:1350,1.05,0.95); starLayer(isMobile?110:220,1.95,1);})();
 
 var cloudGroup=new THREE.Group(); scene.add(cloudGroup);
 (function(){var ct=canvasTex(256,128,function(x){for(var i=0;i<42;i++){var cx=30+Math.random()*196,cy=44+Math.random()*42,r=16+Math.random()*32;var g=x.createRadialGradient(cx,cy,1,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,0.20)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}});
-  for(var i=0;i<8;i++){var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ct,color:0x93a7d4,transparent:true,opacity:0.14+Math.random()*0.14,depthWrite:false,fog:false}));
-    sp.position.set((Math.random()-0.5)*85,13+Math.random()*13,-28-Math.random()*22);sp.scale.set(20+Math.random()*18,4.5+Math.random()*3.5,1);sp.userData.v=0.12+Math.random()*0.2;cloudGroup.add(sp);}})();
+  for(var i=0;i<5;i++){var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ct,color:0xb4c4e8,transparent:true,opacity:0.11+Math.random()*0.09,depthWrite:false,fog:false}));
+    sp.position.set((Math.random()-0.5)*78,11+Math.random()*11,-32-Math.random()*16);sp.scale.set(16+Math.random()*14,3.4+Math.random()*2.4,1);sp.userData.v=0.12+Math.random()*0.2;cloudGroup.add(sp);}})();
 
-var mistSprites=[],mistBase=0.05;
-(function(){for(var i=0;i<6;i++){var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xbdd0ee,transparent:true,opacity:0.05,depthWrite:false}));
-  var a=Math.random()*Math.PI*2,r=4+Math.random()*10;sp.position.set(Math.cos(a)*r,0.45+Math.random()*0.5,Math.sin(a)*r);sp.scale.set(9+Math.random()*7,1.6+Math.random(),1);sp.userData={a:a,r:r,v:0.008+Math.random()*0.012};scene.add(sp);mistSprites.push(sp);}})();
+var mistSprites=[],mistBase=0.012;
+(function(){for(var i=0;i<4;i++){var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xbdd0ee,transparent:true,opacity:0.012,depthWrite:false}));
+  var a=Math.random()*Math.PI*2,r=4+Math.random()*10;sp.position.set(Math.cos(a)*r,0.45+Math.random()*0.5,Math.sin(a)*r);sp.scale.set(7+Math.random()*5,1.2+Math.random()*0.7,1);sp.userData={a:a,r:r,v:0.008+Math.random()*0.012};scene.add(sp);mistSprites.push(sp);}})();
 
 /* ============ GROUND / CLEARING / BEAM ============ */
 var groundTex=canvasTex(1024,1024,function(x){
@@ -356,7 +367,7 @@ var grassMesh;
 (function(){var blade=new THREE.BufferGeometry();
   blade.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-0.035,0,0, 0.035,0,0, 0.012,0.32,0.03, -0.012,0.32,0.03, 0,0.52,0.09]),3));
   blade.setIndex([0,1,2,0,2,3,3,2,4]); blade.computeVertexNormals();
-  var n=isMobile?500:1100; grassMesh=new THREE.InstancedMesh(blade,grassMat,n);
+  var n=isMobile?420:900; grassMesh=new THREE.InstancedMesh(blade,grassMat,n);
   var d=new THREE.Object3D(),c=new THREE.Color();
   for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,r=3.75+Math.pow(Math.random(),0.7)*13.5;
     d.position.set(Math.cos(a)*r,0,Math.sin(a)*r);d.rotation.set((Math.random()-0.5)*0.45,Math.random()*Math.PI,(Math.random()-0.5)*0.45);
@@ -366,7 +377,7 @@ var grassMesh;
 
 /* fallen petals: one instanced mesh */
 (function(){var pg=new THREE.PlaneGeometry(0.13,0.19),pm=new THREE.MeshStandardMaterial({roughness:0.8,side:THREE.DoubleSide});
-  var n=isMobile?80:150,im=new THREE.InstancedMesh(pg,pm,n),d=new THREE.Object3D(),c=new THREE.Color(),cols=[0xff8ac2,0xff5fa2,0xffffff,0xffb7dd,0xe83ae0];
+  var n=isMobile?45:90,im=new THREE.InstancedMesh(pg,pm,n),d=new THREE.Object3D(),c=new THREE.Color(),cols=[0xff8ac2,0xff5fa2,0xffffff,0xffb7dd,0xe83ae0];
   for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,r=0.6+Math.pow(Math.random(),0.6)*8;
     d.position.set(Math.cos(a)*r,0.025,Math.sin(a)*r);d.rotation.set(-Math.PI/2+(Math.random()-0.5)*0.5,0,Math.random()*Math.PI);
     var sc=0.7+Math.random();d.scale.set(sc,sc,sc);d.updateMatrix();im.setMatrixAt(i,d.matrix);c.setHex(cols[i%cols.length]);im.setColorAt(i,c);}
@@ -375,11 +386,11 @@ var grassMesh;
 var beamAlpha=canvasTex(64,256,function(x){var g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'rgba(255,255,255,0.85)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,256);});
 var beamCone=new THREE.Mesh(new THREE.ConeGeometry(3.3,13,28,1,true),new THREE.MeshBasicMaterial({color:0xdfe9ff,transparent:true,opacity:0.09,alphaMap:beamAlpha,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
 beamCone.position.set(1.1,6.6,-0.9); beamCone.rotation.z=0.1; scene.add(beamCone);
-var beamDust=(function(){var n=isMobile?80:150,g=new THREE.BufferGeometry(),pos=new Float32Array(n*3);
+var beamDust=(function(){var n=isMobile?45:90,g=new THREE.BufferGeometry(),pos=new Float32Array(n*3);
   for(var i=0;i<n;i++){var y=Math.random()*7,r=(1-y/9)*2.6*Math.sqrt(Math.random()),a=Math.random()*Math.PI*2;
     pos[i*3]=Math.cos(a)*r+0.4;pos[i*3+1]=0.3+y;pos[i*3+2]=Math.sin(a)*r-0.3;}
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  var p=new THREE.Points(g,new THREE.PointsMaterial({color:0xfff3d0,size:0.045,map:softTex,transparent:true,opacity:0.7,depthWrite:false,blending:THREE.AdditiveBlending}));
+  var p=new THREE.Points(g,new THREE.PointsMaterial({color:0xfff3d0,size:0.04,map:softTex,transparent:true,opacity:0.45,depthWrite:false,blending:THREE.AdditiveBlending}));
   scene.add(p);return p;})();
 
 /* ============ TREES (shared materials — one colour update per season) ============ */
@@ -394,9 +405,9 @@ var crownMat,farTreeMat,leafCardMat,crownCenters=[];
     for(var i=0;i<2400;i++){var cx=Math.random()*256,cy=Math.random()*256;x.fillStyle='rgba('+(50+Math.random()*70|0)+','+(95+Math.random()*80|0)+','+(45+Math.random()*50|0)+',0.55)';
       x.save();x.translate(cx,cy);x.rotate(Math.random()*3);x.beginPath();x.ellipse(0,0,3+Math.random()*5,1.6+Math.random()*2.6,0,0,7);x.fill();x.restore();}});
   leafTex.wrapS=leafTex.wrapT=THREE.RepeatWrapping;
-  crownMat=new THREE.MeshStandardMaterial({color:0x2a7d4c,map:leafTex,bumpMap:leafTex,bumpScale:0.04,roughness:0.95,flatShading:true});
+  crownMat=new THREE.MeshStandardMaterial({color:0x1e5c38,map:leafTex,bumpMap:leafTex,bumpScale:0.04,roughness:0.95});
   var trunkGeo=new THREE.CylinderGeometry(0.13,0.30,1,8);
-  var blobGeo=new THREE.IcosahedronGeometry(1,1);
+  var blobGeo=new THREE.IcosahedronGeometry(1,2);
   var branchGeo=new THREE.CylinderGeometry(0.04,0.07,1,6);
   var UP=new THREE.Vector3(0,1,0);
   for(var i=0;i<13;i++){
@@ -421,8 +432,8 @@ var crownMat,farTreeMat,leafCardMat,crownCenters=[];
   var coneGeo=new THREE.ConeGeometry(1,1,7);
   var far=new THREE.InstancedMesh(coneGeo,farTreeMat,24),d=new THREE.Object3D();
   for(var f=0;f<24;f++){var fa=(f/24)*Math.PI*2+Math.random()*0.2,fr=24+Math.random()*6;
-    var fh=5.5+Math.random()*4;d.position.set(Math.cos(fa)*fr,fh/2-0.4,Math.sin(fa)*fr);
-    d.rotation.set(0,Math.random()*3,0);d.scale.set(1.8+Math.random()*1.6,fh,1.8+Math.random()*1.6);
+    var fh=4.5+Math.random()*3;d.position.set(Math.cos(fa)*fr,fh/2-0.4,Math.sin(fa)*fr);
+    d.rotation.set(0,Math.random()*3,0);d.scale.set(1.15+Math.random()*0.9,fh,1.15+Math.random()*0.9);
     d.updateMatrix();far.setMatrixAt(f,d.matrix);}
   scene.add(far);
 })();
@@ -487,12 +498,12 @@ function petalTexture(hex,text,opts){
   }
   var grad=x.createLinearGradient(0,S,0,0);
   if(opts.leaf){grad.addColorStop(0,'#174d28');grad.addColorStop(0.5,hex);grad.addColorStop(1,'#55b06e');}
-  else{grad.addColorStop(0,shade(hex,-64));grad.addColorStop(0.32,shade(hex,-18));grad.addColorStop(0.62,hex);grad.addColorStop(0.86,shade(hex,30));grad.addColorStop(1,shade(hex,62));}
+  else{grad.addColorStop(0,shade(hex,-48));grad.addColorStop(0.3,shade(hex,-14));grad.addColorStop(0.58,hex);grad.addColorStop(0.84,shade(hex,20));grad.addColorStop(1,shade(hex,42));}
   shape(); x.fillStyle=grad; x.fill();
   x.save(); shape(); x.clip();
   /* pale throat near the base, deepening toward the rim */
   var tg=x.createRadialGradient(256*u,505*u,8*u,256*u,505*u,310*u);
-  tg.addColorStop(0,opts.leaf?'rgba(220,255,220,0.18)':'rgba(255,238,196,0.40)');tg.addColorStop(1,'rgba(255,255,255,0)');
+  tg.addColorStop(0,opts.leaf?'rgba(220,255,220,0.16)':'rgba(255,240,205,0.34)');tg.addColorStop(1,'rgba(255,255,255,0)');
   x.fillStyle=tg;x.fillRect(0,0,S,S);
   var eg=x.createRadialGradient(256*u,256*u,150*u,256*u,256*u,330*u);
   eg.addColorStop(0,'rgba(0,0,0,0)');eg.addColorStop(1,opts.leaf?'rgba(6,40,18,0.34)':'rgba(70,0,48,0.26)');
@@ -515,12 +526,21 @@ function petalTexture(hex,text,opts){
       x.strokeStyle='rgba(255,255,255,0.10)';x.lineWidth=1.2*u;
       x.beginPath();x.moveTo(vx,vy);x.lineTo(vx+(v>0?26:-26)*u,vy-34*u);x.stroke();}}
   }
+  /* fine longitudinal striations, like real petal fibres */
+  for(var st3=0;st3<46;st3++){var fx=(96+st3*7.2+(st3%5)*1.7)*u;
+    x.strokeStyle=st3%2?'rgba(255,255,255,0.055)':'rgba(60,0,40,0.05)';x.lineWidth=1.1*u;
+    x.beginPath();x.moveTo(256*u+(fx-256*u)*0.18,492*u);
+    x.quadraticCurveTo(fx,300*u,256*u+(fx-256*u)*1.12,52*u);x.stroke();}
+  /* light glowing through the thin rim of the petal */
+  var rg=x.createLinearGradient(0,190*u,0,0);
+  rg.addColorStop(0,'rgba(255,255,255,0)');rg.addColorStop(1,opts.leaf?'rgba(210,255,215,0.14)':'rgba(255,235,248,0.22)');
+  x.fillStyle=rg;x.fillRect(0,0,S,190*u);
   /* organic mottling */
-  for(var bl=0;bl<18;bl++){var bx=(80+Math.random()*352)*u,by=(40+Math.random()*430)*u,br=(16+Math.random()*58)*u;
+  for(var bl=0;bl<14;bl++){var bx=(80+Math.random()*352)*u,by=(40+Math.random()*430)*u,br=(16+Math.random()*58)*u;
     var bg2=x.createRadialGradient(bx,by,1,bx,by,br);
-    bg2.addColorStop(0,Math.random()<0.5?'rgba(255,255,255,0.09)':'rgba(70,0,50,0.09)');bg2.addColorStop(1,'rgba(0,0,0,0)');
+    bg2.addColorStop(0,Math.random()<0.5?'rgba(255,255,255,0.06)':'rgba(70,0,50,0.06)');bg2.addColorStop(1,'rgba(0,0,0,0)');
     x.fillStyle=bg2;x.beginPath();x.arc(bx,by,br,0,7);x.fill();}
-  for(var sp=0;sp<170;sp++){var sx=(70+Math.random()*372)*u,sy=(30+Math.random()*460)*u;
+  for(var sp=0;sp<90;sp++){var sx=(70+Math.random()*372)*u,sy=(30+Math.random()*460)*u;
     x.fillStyle=Math.random()<0.5?'rgba(255,255,255,'+(Math.random()*0.11)+')':'rgba(60,0,40,'+(Math.random()*0.09)+')';
     x.beginPath();x.arc(sx,sy,(0.8+Math.random()*2.4)*u,0,7);x.fill();}
   shape(); x.strokeStyle=opts.leaf?'rgba(10,50,24,0.5)':'rgba(80,0,55,0.30)'; x.lineWidth=6*u; x.stroke();
@@ -553,24 +573,43 @@ var PETAL_SHAPE={
 function petalGeo(kind){
   if(geoCache[kind])return geoCache[kind];
   var P=PETAL_SHAPE[kind]||PETAL_SHAPE.rose;
-  var g=new THREE.PlaneGeometry(P.w,P.l,12,16),p=g.attributes.position;
-  var cols=new Float32Array(p.count*3);
-  for(var i=0;i<p.count;i++){
-    var ox=p.getX(i),y=p.getY(i),t=clamp((y+P.l/2)/P.l,0,1);     /* 0 base → 1 tip (clamped: float dust at the base made Math.pow NaN) */
-    var profile=0.52+0.48*Math.sin(Math.min(1,t*1.12)*Math.PI*0.62);
-    var nx=ox*profile;
+  var W=10,H=13,pos=[],col=[],uv=[],idx=[];
+  function vert(ox,t,back){
     var edge=Math.abs(ox)/(P.w/2);
-    var cup=Math.pow(edge,2.2)*P.bend*P.cup;                      /* edges curl up */
-    var arc=Math.sin(t*Math.PI*0.55)*P.bend-Math.pow(t,2.4)*P.bend*0.72; /* rises, tip recurves back */
-    var ruffle=Math.sin((ox/P.w)*Math.PI*3.4+1.3)*P.ruffle*Math.pow(t,3);
+    var profile=0.34+0.66*Math.sin(Math.min(1,t*1.12)*Math.PI*0.62);
+    var nx=ox*profile;
+    var cup=Math.pow(edge,2.2)*P.bend*P.cup;
+    var arc=Math.sin(t*Math.PI*0.55)*P.bend-Math.pow(t,2.4)*P.bend*0.72;
+    var ruffle=Math.sin((ox/P.w)*Math.PI*3.4+1.3)*P.ruffle*Math.pow(t,3)+Math.sin(t*9.0+edge*2.2)*0.008*t*edge;
     var twist=nx*t*P.twist;
-    p.setX(i,nx); p.setZ(i,cup+arc+ruffle+twist);
-    var shadeV=0.66+0.34*Math.min(1,t*1.6);                       /* darker throat */
-    shadeV*=1-0.10*Math.pow(edge,2)*t;                            /* edges a touch deeper */
-    cols[i*3]=Math.min(1,shadeV*1.02);cols[i*3+1]=shadeV;cols[i*3+2]=Math.min(1,shadeV*1.04);
+    var z=cup+arc+ruffle+twist;
+    /* real thickness: plump through the middle, tapering to a fine rim — a solid petal, not a card */
+    var thick=0.055*Math.max(0,1-edge*edge)*(0.3+0.7*Math.sin(Math.PI*Math.min(1,t*1.05)));
+    if(back)z-=thick;
+    pos.push(nx,(t-0.5)*P.l,z);
+    var shadeV=0.58+0.42*Math.min(1,t*1.6);
+    shadeV*=1-0.10*Math.pow(edge,2)*t;
+    if(back)shadeV*=0.68;
+    col.push(Math.min(1,shadeV*1.02),shadeV,Math.min(1,shadeV*1.04));
+    uv.push(ox/P.w+0.5,t);
   }
-  g.setAttribute('color',new THREE.BufferAttribute(cols,3));
-  g.computeVertexNormals(); geoCache[kind]=g; return g;
+  for(var side=0;side<2;side++)
+    for(var j=0;j<=H;j++)for(var i=0;i<=W;i++)
+      vert(-P.w/2+P.w*i/W,j/H,side===1);
+  var row=W+1,backOff=row*(H+1);
+  for(var j2=0;j2<H;j2++)for(var i2=0;i2<W;i2++){
+    var a=j2*row+i2,b=a+1,c2=a+row,d=c2+1;
+    idx.push(a,c2,b,b,c2,d);                                   /* front shell */
+    idx.push(backOff+a,backOff+b,backOff+c2,backOff+b,backOff+d,backOff+c2); /* back shell */
+  }
+  function rim(f1,f2){idx.push(f1,backOff+f1,f2,f2,backOff+f1,backOff+f2);}
+  for(var i3=0;i3<W;i3++){rim(i3,i3+1);rim(H*row+i3+1,H*row+i3);}
+  for(var j3=0;j3<H;j3++){rim((j3+1)*row,j3*row);rim(j3*row+W,(j3+1)*row+W);}
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));
+  g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));
+  g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(uv),2));
+  g.setIndex(idx); g.computeVertexNormals(); geoCache[kind]=g; return g;
 }
 
 /* shared petal materials — opaque cutout (no transparency sorting), soft sheen via low roughness */
@@ -581,27 +620,35 @@ function petalMat(hex,text,opts){
   if(matCache[key])return matCache[key];
   var m=new THREE.MeshStandardMaterial({
     map:petalTexture(hex,text,opts),
-    side:opts.side==='F'?THREE.FrontSide:(opts.side==='B'?THREE.BackSide:THREE.DoubleSide),
-    roughness:opts.leaf?0.58:0.38,metalness:0.0,
+    side:opts.side==='B'?THREE.BackSide:THREE.FrontSide,
+    roughness:opts.leaf?0.62:0.52,metalness:0.0,
+    bumpMap:petalTexture(hex,text,opts),bumpScale:0.012,
     alphaTest:0.45,vertexColors:true,
     emissive:new THREE.Color(opts.leaf?'#1d5c30':hex),
-    emissiveIntensity:opts.moonlit?0.21:0.05
+    emissiveIntensity:opts.moonlit?0.13:0.025
   });
   if(opts.moonlit)moonlitMats.push(m);
   matCache[key]=m; return m;
 }
 
 /* ============ FLOWERS ============ */
-var palette=['#e81e73','#f24d8f','#c92bb8','#f0643c','#e8a41c','#8a3ffc','#e82e4d','#f276b2','#a85ce0','#e8bc2e'];
+var palette=['#c2184f','#e75480','#a83272','#d95f43','#d99a26','#7d4fa3','#c22e3e','#e58bb1','#9668b8','#d9b23a'];
 var insideWords=['Phuong','My lady','Phuong','My lady'];
+/* every petal in the garden carries a different line — 12x12x12 combinations, dealt out in a shuffled stride so no two petals repeat */
+var MSG_A=['Phuong,','My lady,','My baby,','Beautiful Phuong,','Sweetheart,','My love,','Dearest Phuong,','My darling,','Lovely one,','My heart,','Gentle Phuong,','My moonlight,'];
+var MSG_B=['every petal here opens for you','the moon rises just to watch you smile','my heart blooms wherever you are','you make every season feel like spring','loving you is the easiest thing I know','your name is written all over my heart','every star envies the light in your eyes','you are the calm my soul was searching for','my favourite place is beside you','you turn ordinary days into gardens','I would find you in every lifetime','your laughter is my favourite season'];
+var MSG_C=['— today, tomorrow, always.','— and I will choose you again.','— in every season, it is you.','— forever yours, Faz.','— with all my heart.','— now and for all my days.','— my lady, my baby.','— until the stars grow old.','— again and again, happily.','— because it has always been you.','— through blossom, gold and snow.','— and then some more.'];
+var petalMsgCount=0;
+function nextPetalMessage(){var n=(petalMsgCount*37)%1728;petalMsgCount++;
+  return {msg:MSG_A[n%12]+' '+MSG_B[Math.floor(n/12)%12]+' '+MSG_C[Math.floor(n/144)%12],no:petalMsgCount};}
 var outsideWords=['I adore you','I adore you','I adore you'];
 var leafWords=['My baby','forever yours','my lady, my baby','always, in every season','cutie pie'];
 var flowers=[],pickMeshes=[];
 var TYPE={
-  rose:  {counts:[6,5,4],opens:[1.28,0.98,0.62],scales:[1,0.78,0.55]},
-  lily:  {counts:[6,3],  opens:[1.52,1.12],     scales:[1,0.72]},
-  tulip: {counts:[6,5],  opens:[0.58,0.36],     scales:[1,0.8]},
-  cosmos:{counts:[8,6],  opens:[1.38,1.06],     scales:[1,0.7]}
+  rose:  {counts:[8,6,5,4],opens:[1.32,1.05,0.78,0.5],scales:[1,0.8,0.6,0.42]},
+  lily:  {counts:[6,4],     opens:[1.55,1.15],          scales:[1,0.74]},
+  tulip: {counts:[7,6,5],   opens:[0.62,0.42,0.26],     scales:[1,0.82,0.62]},
+  cosmos:{counts:[9,7,5],  opens:[1.4,1.1,0.8],        scales:[1,0.78,0.58]}
 };
 var stemMats={rose:new THREE.MeshStandardMaterial({color:0x2c6e3c,roughness:0.8}),
               plain:new THREE.MeshStandardMaterial({color:0x2f8a46,roughness:0.8})};
@@ -619,7 +666,7 @@ function makeFlower(cfg){
   var group=new THREE.Group(); var h=cfg.h, lean=cfg.lean;
   var pts=[]; for(var i=0;i<=6;i++){var t=i/6;pts.push(new THREE.Vector3(Math.sin(t*lean)*0.6*t+Math.sin(t*5+cfg.rot)*0.03,t*h,Math.cos(t*lean*0.7)*0.32*t));}
   var curve=new THREE.CatmullRomCurve3(pts);
-  var stem=new THREE.Mesh(new THREE.TubeGeometry(curve,12,0.04,6),cfg.type==='rose'?stemMats.rose:stemMats.plain);
+  var stem=new THREE.Mesh(new THREE.TubeGeometry(curve,12,0.032,6),cfg.type==='rose'?stemMats.rose:stemMats.plain);
   stem.castShadow=true; group.add(stem);
   if(cfg.type==='rose'){
     for(var th=0;th<4;th++){var tp=curve.getPoint(0.2+th*0.17);
@@ -634,13 +681,17 @@ function makeFlower(cfg){
         color:'rgba(245,255,245,0.97)',glow:'rgba(160,255,190,0.85)'}));
     leaf.position.copy(curve.getPoint(0.3+li*0.24));
     leaf.rotation.set(-0.85,li*2.4+cfg.rot,0.95*(li%2?-1:1));
-    leaf.scale.setScalar(0.9+li*0.15); group.add(leaf);
-    if(cfg.moonlit&&li===0){leaf.userData={msg:leafText,kind:'leaf',flower:null};pickMeshes.push(leaf);}
+    leaf.scale.setScalar(0.72+li*0.13); group.add(leaf);
+    var lm=nextPetalMessage();leaf.userData={msg:lm.msg,petalNo:lm.no,kind:'leaf',flower:null};pickMeshes.push(leaf);
   }
   var head=new THREE.Group(); head.position.copy(top); head.rotation.z=lean*0.3; group.add(head);
   var calyx=new THREE.Mesh(calyxGeo,calyxMat); calyx.position.y=0.05; head.add(calyx);
   var bud=new THREE.Mesh(budGeo,budMat);
   bud.scale.set(0.8,1.35,0.8); bud.position.y=0.18; head.add(bud);
+  if(cfg.moonlit){for(var sep=0;sep<5;sep++){var sp2=new THREE.Group();
+    var sh=new THREE.Group(); sh.position.y=0.16; sh.scale.setScalar(0.52);
+    sh.add(new THREE.Mesh(petalGeo('leaf'),petalMat('#2e7d46',null,{leaf:true})));
+    sp2.add(sh); sp2.rotation.y=sep/5*Math.PI*2+0.4; sp2.rotation.x=0.85; head.add(sp2);}}
   var pivots=[];
   for(var L=0;L<T.counts.length;L++){
     var count=T.counts[L],scale=T.scales[L];
@@ -649,18 +700,22 @@ function makeFlower(cfg){
       var pivot=new THREE.Group();
       var holder=new THREE.Group();
       holder.position.y=PETAL_SHAPE[cfg.type].l*scale*0.38;
-      holder.scale.setScalar(scale*(0.94+((pi*37+L*11)%10)*0.012));
+      holder.scale.set(scale*(0.92+((pi*37+L*11)%10)*0.016),scale*(0.94+((pi*53+L*7)%10)*0.014),scale);holder.rotation.z=(((pi*29+L*17)%10)-5)*0.02;
       if(cfg.moonlit){
         var inTxt=insideWords[(cfg.idx+pi)%insideWords.length];
         var outTxt=outsideWords[(cfg.idx+pi)%outsideWords.length];
         var front=new THREE.Mesh(petalGeo(cfg.type),petalMat(col,inTxt,{side:'F',moonlit:true,pointed:cfg.type==='lily'}));
         var back=new THREE.Mesh(petalGeo(cfg.type),petalMat(shade(col,-14),outTxt,{side:'B',moonlit:true,pointed:cfg.type==='lily',color:'rgba(255,242,250,0.97)'}));
-        front.userData={msg:inTxt,kind:'inside',flower:null};
-        back.userData={msg:outTxt,kind:'outside',flower:null};
+        var fm=nextPetalMessage(),bm=nextPetalMessage();
+        front.userData={msg:fm.msg,petalNo:fm.no,kind:'inside',flower:null};
+        back.userData={msg:bm.msg,petalNo:bm.no,kind:'outside',flower:null};
         pickMeshes.push(front);pickMeshes.push(back);
         holder.add(front);holder.add(back);
       }else{
         var petal=new THREE.Mesh(petalGeo(cfg.type),petalMat(col,null,{pointed:cfg.type==='lily'}));
+        var pm2=nextPetalMessage();
+        petal.userData={msg:pm2.msg,petalNo:pm2.no,kind:'petal',flower:null};
+        pickMeshes.push(petal);
         holder.add(petal);
       }
       pivot.add(holder);
@@ -722,13 +777,13 @@ function applyBloom(F,force){
   var b=F.bloom;
   for(var i=0;i<F.pivots.length;i++){
     var p=F.pivots[i];
-    var delay=p.userData.layer*0.20;                       /* outer petals first, inner after */
+    var delay=p.userData.layer*0.16;                       /* outer petals first, inner after */
     var lb=clamp((b-delay)/Math.max(0.01,1-delay),0,1);
     var e=easeOut(lb);
     p.rotation.x=-(0.05+(p.userData.open-0.05)*e);         /* tight bud → laid wide */
     var s=0.42+0.62*e; p.scale.set(s,s,s);
   }
-  F.head.scale.setScalar(0.55+0.60*b);
+  F.head.scale.setScalar(0.68+0.82*b);
   var bs=Math.max(0.01,1-b);
   F.bud.scale.set(0.8*bs,1.35*Math.max(0.01,1-b*0.92),0.8*bs);
   F.bud.visible=b<0.92;
@@ -766,7 +821,7 @@ var breathSpots=[];
       var nd=dir.clone(); nd.x+=(Math.random()-0.5)*0.85; nd.z+=(Math.random()-0.5)*0.85; nd.y+=Math.random()*0.25; nd.normalize();
       twig(end,nd,len*0.68,depth-1,origin);}
   }
-  var clusters=isMobile?10:14;
+  var clusters=isMobile?7:10;
   for(var ci2=0;ci2<clusters;ci2++){
     var a=Math.random()*Math.PI*2,r=2.6+Math.random()*9;
     var origin=new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r);
@@ -787,8 +842,8 @@ var breathSpots=[];
   lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(linePts),3));
   breathGroup.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x9fc79a,transparent:true,opacity:0.75})));
   var count=budPos.length/3;
-  var buds=new THREE.InstancedMesh(new THREE.SphereGeometry(0.045,7,7),
-    new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xc8c8dc,emissiveIntensity:0.38,roughness:0.35}),count);
+  var buds=new THREE.InstancedMesh(new THREE.SphereGeometry(0.038,7,7),
+    new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xc8c8dc,emissiveIntensity:0.22,roughness:0.35}),count);
   var d=new THREE.Object3D(),c=new THREE.Color();
   for(var i=0;i<count;i++){
     d.position.set(budPos[i*3],budPos[i*3+1],budPos[i*3+2]);
@@ -837,7 +892,7 @@ function face(g,hy,skin,lipColor,feminine){
 }
 function makeHim(){
   var g=new THREE.Group();
-  var skin=new THREE.MeshStandardMaterial({color:0xb97a52,roughness:0.55});
+  var skin=new THREE.MeshStandardMaterial({color:0x8a5636,roughness:0.6});
   var knitTex=canvasTex(256,256,function(x){x.fillStyle='#aab4cc';x.fillRect(0,0,256,256);
     for(var i=0;i<256;i+=4){x.fillStyle=i%8?'rgba(255,255,255,0.14)':'rgba(20,26,50,0.16)';x.fillRect(0,i,256,2);}
     for(var j=0;j<3000;j++){x.fillStyle='rgba(255,255,255,'+Math.random()*0.12+')';x.fillRect(Math.random()*256,Math.random()*256,2,1);}});
@@ -863,7 +918,7 @@ function makeHim(){
   var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.058,0.12,10),skin);neck.position.y=1.56;g.add(neck);
   ball(g,0,1.695,0,0.104,0.128,0.108,skin);
   ball(g,0,1.625,0.028,0.082,0.07,0.082,skin);
-  face(g,1.70,skin,0x8a4f3d,false);
+  face(g,1.70,skin,0x6e3d2c,false);
   var hairM=new THREE.MeshStandardMaterial({color:0x17110d,roughness:0.92});
   ball(g,0,1.775,-0.02,0.105,0.075,0.105,hairM);
   /* tight curls as one instanced mesh */
@@ -938,7 +993,7 @@ function spriteTex(kind){
 var particleUniformsList=[];
 function makeParticles(n,color,size,kind,fall,sway,additive){
   var g=new THREE.BufferGeometry(),pos=new Float32Array(n*3),seed=new Float32Array(n);
-  for(var i=0;i<n;i++){pos[i*3]=(Math.random()-0.5)*28;pos[i*3+1]=Math.random()*8;pos[i*3+2]=(Math.random()-0.5)*28;seed[i]=Math.random();}
+  for(var i=0;i<n;i++){pos[i*3]=(Math.random()-0.5)*24;pos[i*3+1]=Math.random()*8;pos[i*3+2]=(Math.random()-0.5)*24;seed[i]=Math.random();}
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));
   g.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
   var uniforms={
@@ -952,25 +1007,27 @@ function makeParticles(n,color,size,kind,fall,sway,additive){
     vertexShader:[
       'attribute float aSeed;',
       'uniform float uTime; uniform float uSize; uniform float uFall; uniform float uSway; uniform float uFlow;',
-      'varying float vSeed;',
+      'varying float vSeed; varying float vFade;',
       'void main(){',
       '  vSeed=aSeed;',
       '  vec3 p=position;',
-      '  p.y=mod(p.y-uTime*uFall*(1.0+uFlow*1.6),8.0);',
-      '  p.x+=sin(uTime*(0.7+uFlow*1.3)+aSeed*43.0)*(uSway+uFlow*1.15);',
-      '  p.z+=cos(uTime*(0.53+uFlow)+aSeed*31.0)*(uSway*0.7+uFlow*0.8);',
+      '  p.y=mod(p.y-uTime*uFall*(1.0+uFlow*0.5),8.0);',
+      '  p.x+=sin(uTime*(0.42+uFlow*0.5)+aSeed*43.0)*(uSway+uFlow*0.45);',
+      '  p.z+=cos(uTime*(0.33+uFlow*0.4)+aSeed*31.0)*(uSway*0.7+uFlow*0.3);',
       '  vec4 mv=modelViewMatrix*vec4(p,1.0);',
-      '  gl_PointSize=uSize*(240.0/max(1.0,-mv.z))*(0.7+aSeed*0.6);',
+      '  float dist=max(1.0,-mv.z);',
+      '  vFade=smoothstep(2.2,5.5,dist)*(1.0-smoothstep(23.0,34.0,dist));',
+      '  gl_PointSize=min(uSize*(240.0/dist)*(0.8+aSeed*0.35),26.0);',
       '  gl_Position=projectionMatrix*mv;',
       '}'
     ].join('\n'),
     fragmentShader:[
       'uniform sampler2D uMap; uniform vec3 uColor; uniform float uOpacity; uniform float uTime;',
-      'varying float vSeed;',
+      'varying float vSeed; varying float vFade;',
       'void main(){',
       '  vec4 tex=texture2D(uMap,gl_PointCoord);',
-      '  float tw=0.82+0.18*sin(uTime*2.2+vSeed*80.0);',
-      '  float a=tex.a*uOpacity*tw;',
+      '  float tw=0.88+0.12*sin(uTime*1.4+vSeed*80.0);',
+      '  float a=tex.a*uOpacity*tw*vFade;',
       '  if(a<0.01) discard;',
       '  gl_FragColor=vec4(uColor*tex.rgb,a);',
       '}'
@@ -982,10 +1039,10 @@ function makeParticles(n,color,size,kind,fall,sway,additive){
   particleUniformsList.push(uniforms);
   return {points:p,uniforms:uniforms};
 }
-var blossomP=makeParticles(isMobile?150:300,0xffb7dd,26,'petal',0.5,0.35,false);
-var fireflies=makeParticles(isMobile?90:180,0xffe9a8,17,'glow',-0.05,0.5,true);
-var leavesP=makeParticles(isMobile?140:280,0xe87e26,30,'leaf',0.8,0.55,false);
-var snowP=makeParticles(isMobile?450:950,0xffffff,19,'snow',1.05,0.3,false);
+var blossomP=makeParticles(isMobile?38:72,0xffb7dd,0.85,'petal',0.18,0.24,false);
+var fireflies=makeParticles(isMobile?40:80,0xffe9a8,0.95,'glow',-0.025,0.38,true);
+var leavesP=makeParticles(isMobile?34:68,0xe87e26,0.95,'leaf',0.2,0.3,false);
+var snowP=makeParticles(isMobile?170:360,0xffffff,0.85,'snow',0.42,0.2,false);
 var seasonParticles=[blossomP,fireflies,leavesP,snowP];
 var particleBase=[0,0.16,0,0];
 
@@ -993,21 +1050,21 @@ var particleBase=[0,0.16,0,0];
 function C(hex){return new THREE.Color(hex);}
 var SEASONS=[
   {name:'Spring',sub:'Everything begins again',badge:'Spring — buds opening',
-   skyTop:C(0x01020a),horizon:C(0x0d1736),glow:C(0x7f9ccf),fog:0.013,
-   ground:C(0x123a24),grass:C(0x1f6b36),crown:C(0x1c633c),clearing:C(0x2c3a5c),far:C(0x07160f),
-   moon:C(0xcfe0ff),moonI:1.12,amb:0.46,warm:0,bloom:0.92,mist:0.026,halo:0.5,beam:C(0xdfe9ff),glowCol:C(0xff5fb0),hush:1.0},
+   skyTop:C(0x060f28),horizon:C(0x22345f),glow:C(0x9db8f2),fog:0.008,
+   ground:C(0x08220f),grass:C(0x11451f),crown:C(0x11381f),clearing:C(0x1a2742),far:C(0x04120b),
+   moon:C(0xcfe0ff),moonI:1.12,amb:0.34,warm:0,bloom:0.92,mist:0.012,halo:0.5,beam:C(0xdfe9ff),glowCol:C(0xff5fb0),hush:1.0},
   {name:'Summer',sub:'In full, glorious bloom',badge:'Summer — in full bloom',
-   skyTop:C(0x010612),horizon:C(0x08222f),glow:C(0xffe9b0),fog:0.011,
-   ground:C(0x0f4522),grass:C(0x1e7434),crown:C(0x11522c),clearing:C(0x27404f),far:C(0x06170f),
-   moon:C(0xffe9b0),moonI:1.25,amb:0.58,warm:0.3,bloom:1.0,mist:0.02,halo:0.42,beam:C(0xfff0c8),glowCol:C(0xff7a9e),hush:0.88},
+   skyTop:C(0x051626),horizon:C(0x143c4c),glow:C(0xffe9b0),fog:0.007,
+   ground:C(0x0a3319),grass:C(0x175c2c),crown:C(0x0e4023),clearing:C(0x1f3542),far:C(0x05130c),
+   moon:C(0xffe9b0),moonI:1.25,amb:0.42,warm:0.3,bloom:1.0,mist:0.01,halo:0.44,beam:C(0xfff0c8),glowCol:C(0xff7a9e),hush:0.88},
   {name:'Autumn',sub:'Golden — and still blooming',badge:'Autumn — golden, still blooming',
-   skyTop:C(0x07030d),horizon:C(0x21101f),glow:C(0xffc98a),fog:0.015,
-   ground:C(0x3d220c),grass:C(0x6b4214),crown:C(0x9c4a14),clearing:C(0x3c2c38),far:C(0x140a0d),
-   moon:C(0xffc98a),moonI:1.05,amb:0.44,warm:0.9,bloom:0.78,mist:0.036,halo:0.46,beam:C(0xffd9a8),glowCol:C(0xff8a4d),hush:1.14},
+   skyTop:C(0x100818),horizon:C(0x3a2233),glow:C(0xffc98a),fog:0.009,
+   ground:C(0x2e1a08),grass:C(0x54340f),crown:C(0x7c3a10),clearing:C(0x30222c),far:C(0x0f070a),
+   moon:C(0xffc98a),moonI:1.05,amb:0.32,warm:0.9,bloom:0.78,mist:0.016,halo:0.48,beam:C(0xffd9a8),glowCol:C(0xff8a4d),hush:1.14},
   {name:'Winter',sub:'Snow falls — love stays',badge:'Winter — snow falls, love stays',
-   skyTop:C(0x020612),horizon:C(0x16263f),glow:C(0xdbeafe),fog:0.018,
-   ground:C(0xaebfd8),grass:C(0xc4d3e8),crown:C(0xb9c9de),clearing:C(0xaebfd8),far:C(0x16233a),
-   moon:C(0xdbeafe),moonI:1.15,amb:0.62,warm:0,bloom:0.10,mist:0.055,halo:0.66,beam:C(0xe6f0ff),glowCol:C(0x9fc4ff),hush:0.62}
+   skyTop:C(0x081630),horizon:C(0x2a4470),glow:C(0xdbeafe),fog:0.01,
+   ground:C(0x8fa5c0),grass:C(0xa8bcd4),crown:C(0x9db2c8),clearing:C(0x8fa5c0),far:C(0x101c2e),
+   moon:C(0xdbeafe),moonI:1.15,amb:0.46,warm:0,bloom:0.10,mist:0.026,halo:0.62,beam:C(0xe6f0ff),glowCol:C(0x9fc4ff),hush:0.62}
 ];
 var seasonVal=0;            /* continuous, unwrapped — can grow past 4 while playing */
 var seasonTarget=0;
@@ -1032,7 +1089,7 @@ function applySeasonVisual(v){
   lerpInto(skyUniforms.horizon.value,A.horizon,B.horizon,f);
   lerpInto(skyUniforms.glow.value,A.glow,B.glow,f);
   scene.background.copy(skyUniforms.horizon.value);
-  scene.fog.color.copy(skyUniforms.horizon.value);
+  scene.fog.color.copy(skyUniforms.horizon.value).multiplyScalar(0.5);
   scene.fog.density=A.fog+(B.fog-A.fog)*f;
   lerpInto(groundMat.color,A.ground,B.ground,f);
   lerpInto(grassMat.color,A.grass,B.grass,f);
@@ -1044,7 +1101,7 @@ function applySeasonVisual(v){
   moonLight.intensity=A.moonI+(B.moonI-A.moonI)*f;
   ambient.intensity=A.amb+(B.amb-A.amb)*f;
   warmGlow.intensity=A.warm+(B.warm-A.warm)*f;
-  hemi.intensity=0.28+0.14*(idx===3?1-f:(nxt===3?f:0))+0.1*(idx===1?1-f:(nxt===1?f:0));
+  hemi.intensity=0.2+0.1*(idx===3?1-f:(nxt===3?f:0))+0.1*(idx===1?1-f:(nxt===1?f:0));
   mistBase=A.mist+(B.mist-A.mist)*f;
   haloBase=A.halo+(B.halo-A.halo)*f;
   lerpInto(beam.color,A.beam,B.beam,f);
@@ -1056,7 +1113,7 @@ function applySeasonVisual(v){
     var w=particleBase[i];
     if(i===idx)w+=(1-particleBase[i])*(1-f);
     if(i===nxt)w+=(1-particleBase[i])*f;
-    seasonParticles[i].uniforms.uOpacity.value=clamp(w,0,1)*0.55;
+    seasonParticles[i].uniforms.uOpacity.value=clamp(w,0,1)*0.34;
     seasonParticles[i].uniforms.uFlow.value=Math.sin(f*Math.PI);   /* mid-transition: particles stream & morph */
     seasonParticles[i].points.visible=w>0.015;
   }
@@ -1416,7 +1473,7 @@ function showToast(main,sub){
   document.getElementById('toastSub').textContent=sub||'written in the petals';
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){toast.classList.remove('show');},3600);
+  toastTimer=setTimeout(function(){toast.classList.remove('show');},4700);
 }
 
 
@@ -1552,7 +1609,7 @@ function updateShootingStar(dt){
   if(!starState.active){
     if(timeNow<starState.next)return;
     starState.active=true; starState.t=0;
-    starState.from.set(-20+Math.random()*14,13+Math.random()*6,-36);
+    starState.from.set(-20+Math.random()*14,10.5+Math.random()*4.5,-36);
     starState.to.copy(starState.from).add(new THREE.Vector3(17,-6.5,0));
     return;
   }
@@ -1788,11 +1845,11 @@ var SEASON_CASCADE={Spring:0xffb7dd,Summer:0xffe9a8,Autumn:0xff9a3c,Winter:0xdbe
 function seasonCascade(S){
   if(timeNow<1.2)return;
   var col=new THREE.Color(SEASON_CASCADE[S.name]||0xffffff);
-  var n=isMobile?80:130;
+  var n=isMobile?42:72;
   for(var i=0;i<n;i++){
     var a=Math.random()*Math.PI*2,r=2+Math.random()*11;
     _fwO.set(Math.cos(a)*r,6.5+Math.random()*4.5,Math.sin(a)*r);
-    _fwV.set((Math.random()-0.5)*0.7,-0.25-Math.random()*0.5,(Math.random()-0.5)*0.7);
+    _fwV.set((Math.random()-0.5)*0.45,-0.1-Math.random()*0.24,(Math.random()-0.5)*0.45);
     var c=col.clone(); c.offsetHSL((Math.random()-0.5)*0.03,0,(Math.random()-0.5)*0.12);
     fwSpawn(_fwO,_fwV,c,3.6+Math.random()*1.6,0.15,-0.34,0.75,Math.random()*0.7);
   }
@@ -1840,7 +1897,7 @@ document.getElementById('btnFireworks').addEventListener('click',function(){
 
 /* ============ THE HERO PEONY — luminous, translucent, blue-rooted ============ */
 var heroGroup=new THREE.Group(); heroGroup.position.set(0,0,-2.7); scene.add(heroGroup);
-var heroPivots=[],heroBloom={v:0.18},heroRootMats=[];
+var heroPivots=[],heroBloom={v:0.7},heroRootMats=[];
 (function(){
   var stemMat=new THREE.MeshStandardMaterial({color:0x1d5c46,roughness:0.55,emissive:0x0a3d5c,emissiveIntensity:0.5});
   var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.075,2.05,10),stemMat);
@@ -1861,16 +1918,18 @@ var heroPivots=[],heroBloom={v:0.18},heroRootMats=[];
   rootGlow.rotation.x=-Math.PI/2; rootGlow.position.y=0.04; heroGroup.add(rootGlow);
   /* layered translucent white-gold petals with light inside */
   var head=new THREE.Group(); head.position.y=2.12; heroGroup.add(head);
-  var layers=[{n:9,scale:2.35,open:1.42,tint:0xfff3d9},{n:8,scale:1.85,open:1.08,tint:0xffe9c4},
-              {n:7,scale:1.38,open:0.74,tint:0xfff8ea},{n:6,scale:0.95,open:0.42,tint:0xffffff}];
+  var layers=[{n:11,scale:2.5,open:1.5,tint:0xf6c9d8},{n:9,scale:2.05,open:1.18,tint:0xf9d9e2},
+              {n:8,scale:1.6,open:0.86,tint:0xfff0e6},{n:6,scale:1.15,open:0.55,tint:0xfff8ea},
+              {n:5,scale:0.75,open:0.3,tint:0xffffff}];
   layers.forEach(function(L,li){
     var mat=new THREE.MeshStandardMaterial({color:L.tint,map:petalTexture('#f7e3c2',null,{}),
-      transparent:true,opacity:0.86,side:THREE.DoubleSide,roughness:0.32,alphaTest:0.32,
-      emissive:0xffc978,emissiveIntensity:0.34,depthWrite:false});
+      bumpMap:petalTexture('#f7e3c2',null,{}),bumpScale:0.015,
+      roughness:0.42,alphaTest:0.45,vertexColors:true,
+      emissive:0xff9ec4,emissiveIntensity:0.26});
     for(var i=0;i<L.n;i++){
       var pivot=new THREE.Group();
       var holder=new THREE.Group();
-      holder.position.y=0.34*L.scale; holder.scale.setScalar(L.scale);
+      holder.position.y=0.34*L.scale; holder.scale.setScalar(L.scale); holder.rotation.z=((i*29+li*17)%10-5)*0.025;
       var petal=new THREE.Mesh(petalGeo('rose'),mat);
       holder.add(petal); pivot.add(holder);
       pivot.rotation.y=i/L.n*Math.PI*2+li*0.45;
@@ -1878,9 +1937,16 @@ var heroPivots=[],heroBloom={v:0.18},heroRootMats=[];
       head.add(pivot); heroPivots.push(pivot);
     }
   });
-  var core=new THREE.Mesh(new THREE.SphereGeometry(0.20,16,14),
+  var core=new THREE.Mesh(new THREE.SphereGeometry(0.24,16,14),
     new THREE.MeshStandardMaterial({color:0xffe9a8,emissive:0xffb84d,emissiveIntensity:1.15,roughness:0.35}));
   core.position.y=0.16; head.add(core);
+  var stam=new THREE.InstancedMesh(new THREE.SphereGeometry(0.035,7,7),
+    new THREE.MeshStandardMaterial({color:0xffd98a,emissive:0xcc8800,emissiveIntensity:0.7,roughness:0.4}),36);
+  var sd2=new THREE.Object3D();
+  for(var sti=0;sti<36;sti++){var sta=sti/36*Math.PI*2,str2=0.2+((sti*13)%10)*0.022;
+    sd2.position.set(Math.cos(sta)*str2,0.3+((sti*7)%10)*0.02,Math.sin(sta)*str2);
+    sd2.scale.set(1,1.7,1); sd2.updateMatrix(); stam.setMatrixAt(sti,sd2.matrix);}
+  head.add(stam);
   var heroLight=new THREE.PointLight(0xffd98a,1.25,11); heroLight.position.y=2.35; heroGroup.add(heroLight);
   heroGroup.userData.light=heroLight; heroGroup.userData.head=head;
   /* faint reflection on the dark surface below */
@@ -1906,7 +1972,7 @@ var heroPivots=[],heroBloom={v:0.18},heroRootMats=[];
 function applyHeroBloom(){
   var b=heroBloom.v;
   heroPivots.forEach(function(p){
-    var delay=p.userData.layer*0.16;
+    var delay=p.userData.layer*0.13;
     var lb=clamp((b-delay)/Math.max(0.01,1-delay),0,1),e=easeOut(lb);
     p.rotation.x=-(0.06+(p.userData.open-0.06)*e);
     var sc=0.5+0.5*e; p.scale.set(sc,sc,sc);
@@ -1999,25 +2065,25 @@ function flyTo(px,py,pz,tx,ty,tz,dur,ease){
   return flyTween;
 }
 function startCinematic(){
-  mode='cine';
+  mode='cine'; closeDock();
   document.body.classList.add('cine');
   var cineBtn=document.getElementById('btnCine');
   cineBtn.classList.add('active'); cineBtn.setAttribute('aria-pressed','true');
-  setChapter(1,'First, they grow'); heroBloom.v=0.18; applyHeroBloom(); disperseName();
+  setChapter(1,'First, they grow'); heroBloom.v=0.62; applyHeroBloom(); disperseName();
   gsap.to('#reveal',{opacity:0,duration:0.8});
   if(cineTl)cineTl.kill();
   stopSeasonPlay(); seasonMode='idle'; seasonDrive=false;
   seasonVal=0; seasonTarget=0; lastAppliedSeason=-10; applySeasonVisual(0);
   slider.value=0;
   flowers.forEach(function(F){
-    F.bloom=F.moonlit?0.05:0; F.grow=0.3;
-    F.bloomTarget=F.bloom; F.growTarget=0.3; F.delayUntil=0;
+    F.bloom=F.moonlit?0.3:0.18; F.grow=0.55;
+    F.bloomTarget=F.bloom; F.growTarget=0.55; F.delayUntil=0;
     applyBloom(F,true);
   });
   refreshBloomMeter(true);
   cineTl=gsap.timeline({defaults:{ease:'sine.inOut'}});
   var M=moonlitFlowers,f0=M[0],f1=M[2],f2=M[3];
-  cineTl.add(flyTo(0,5.5,14.5,0,1.7,0,0.1));
+  cineTl.add(flyTo(0,4.6,14.5,0,2.0,0,0.1));
   cineTl.add(function(){showToast('First, they grow','stems rising under the moon');
     flowers.forEach(function(F,i){F.growTarget=1;F.delayUntil=timeNow+i*0.05;});});
   cineTl.add(flyTo(0,3.0,9.5,0,1.6,0,5));
@@ -2036,16 +2102,16 @@ function startCinematic(){
     moonlitFlowers.forEach(function(F,i){if(F.bloom<0.9)setBloom(F,1,0.6,i*0.3);});},'<');
   cineTl.add(flyTo(b0.x-1.3,0.9,b0.z-0.7,0,1.2,0,4.2));
   cineTl.add(flyTo(0,1.45,5.8,0,1.1,2.55,4.2));
-  cineTl.add(function(){setChapter(5,'My lady, my baby');showToast('My lady, my baby','in every season, it is you');celebrateCouple();heroBloomTo(0.82,4.2);},'<1');
+  cineTl.add(function(){setChapter(5,'My lady, my baby');showToast('My lady, my baby','in every season, it is you');celebrateCouple();heroBloomTo(1,4.2);},'<1');
   cineTl.add(flyTo(1.8,1.2,4.7,0,1.05,2.6,3.8));
   cineTl.add(function(){bloomWholeGarden();},'>');
-  cineTl.add(flyTo(0,7.5,16.5,0,1.5,0,6.5));
+  cineTl.add(flyTo(0,6.2,16.5,0,2.1,0,6.5));
   cineTl.add(function(){
     setChapter(6,'Through every season');
     showToast('And the seasons turn…','watch the garden — the moonlit flowers stay open');
     seasonDrive=true; seasonMode='play'; seasonRate=4/26;   /* one full year across the shot */
   },'-=2');
-  cineTl.add(flyTo(0,6.8,15,0,1.5,0,26),'<');
+  cineTl.add(flyTo(0,5.7,15,0,2.1,0,26),'<');
   cineTl.add(function(){
     stopSeasonPlay(); seasonMode='idle'; seasonRate=1/10;
     bloomWholeGarden(); showReveal();
@@ -2076,7 +2142,7 @@ function setManual(){
   cineBtn.classList.remove('active'); cineBtn.setAttribute('aria-pressed','false');
 }
 el.addEventListener('pointerdown',function(e){
-  initAudio();
+  initAudio(); closeDock(); showHandle();
   pointers[e.pointerId]={x:e.clientX,y:e.clientY};
   dragging=true;moved=0;lastX=e.clientX;lastY=e.clientY;
   velTheta=0;velPhi=0;lastMoveAt=performance.now();focusOrbitUntil=0;
@@ -2133,11 +2199,12 @@ function handleTap(e){
   if(hits.length){
     var u=hits[0].object.userData;
     if(u.msg){
-      var where=u.kind==='inside'?'inside the petal':u.kind==='outside'?'outside the petal':'written on a leaf';
-      showToast(u.msg,where+' · moonlit messages '+foundCount+' of 6');
+      var where=u.kind==='leaf'?'written on a leaf':'petal '+u.petalNo+' · every petal says something different';
+      if(u.flower&&u.flower.moonlit)where+=' · moonlit messages '+foundCount+' of 6';
+      showToast(u.msg,where);
       bell(880,0.05);
     }
-    if(u.flower){markMessageFound(u.flower);focusFlower(u.flower);}
+    if(u.flower){markMessageFound(u.flower);focusFlower(u.flower,true);}
     if(isDouble){spawnBurst(hits[0].point,48,1);chime();}
     return;
   }
@@ -2173,27 +2240,39 @@ function handleTap(e){
     }
   }
 }
-function focusFlower(F){
+function focusFlower(F,keepToast){
   setManual(); seasonDrive=false;
   focusedFlower=F; focusOrbitUntil=timeNow+7;
   if(F.bloom<0.95){
     setBloom(F,1,0.7,0);
-    showToast('Watch it open…',F.moonlit?'the moonlit ones carry the words':'petal by petal');
+    if(!keepToast)showToast('Watch it open…','tap any petal — each one says something different');
     if(F.moonlit)setTimeout(function(){markMessageFound(F);},2000);
   }
   else{
     if(F.moonlit)markMessageFound(F);
-    showToast(F.moonlit?'Already in full bloom':'In full bloom','tap a petal to read it · it will slowly turn for you');
+    if(!keepToast)showToast('In full bloom','tap any petal — each one says something different');
   }
   var dir=camera.position.clone().sub(F.topWorld).normalize().multiplyScalar(1.45);
   var dest=F.topWorld.clone().add(dir); dest.y=F.topWorld.y+0.3;
   flyTo(dest.x,dest.y,dest.z,F.topWorld.x,F.topWorld.y,F.topWorld.z,2.1);
 }
 
+/* settings dropdown: small handle, opens on touch, auto-hides, gone in cinematic */
+var dockEl=document.getElementById('dock'),dockHandle=document.getElementById('dockHandle'),dockTimer=null;
+var handleTimer=null;
+function showHandle(){document.body.classList.remove('handleDim');clearTimeout(handleTimer);
+  handleTimer=setTimeout(function(){if(!document.body.classList.contains('dockOpen'))document.body.classList.add('handleDim');},4200);}
+function closeDock(){document.body.classList.remove('dockOpen');dockHandle.setAttribute('aria-expanded','false');dockHandle.innerHTML='✿&nbsp; Garden settings';clearTimeout(dockTimer);showHandle();}
+function openDock(){document.body.classList.add('dockOpen');dockHandle.setAttribute('aria-expanded','true');dockHandle.innerHTML='✿&nbsp; Close settings';armDockTimer();showHandle();}
+function armDockTimer(){clearTimeout(dockTimer);dockTimer=setTimeout(closeDock,6500);}
+dockHandle.addEventListener('click',function(){initAudio();document.body.classList.contains('dockOpen')?closeDock():openDock();});
+dockEl.addEventListener('pointerdown',armDockTimer);
+dockEl.addEventListener('input',armDockTimer);
+
 /* buttons */
 document.getElementById('btnHome').addEventListener('click',function(){
   initAudio(); setManual();
-  flyTo(0,4.2,12.5,0,1.7,0,2.2);
+  flyTo(0,3.8,12.5,0,2.0,0,2.2);
 });
 document.getElementById('btnCine').addEventListener('click',function(){initAudio();startCinematic();});
 var soundBtn=document.getElementById('btnSound');
@@ -2211,8 +2290,8 @@ function enterGarden(withSound){
   if(withSound)initAudio();
   document.body.classList.add('entered');
   var intro=document.getElementById('intro');
-  gsap.to(intro,{opacity:0,duration:1.2,onComplete:function(){intro.style.display='none';}});
-  flashSeason(SEASONS[0]);
+  gsap.to(intro,{opacity:0,duration:0.8,onComplete:function(){intro.style.display='none';
+    document.body.classList.add('introDone'); showHandle();}});
   startCinematic();
 }
 document.getElementById('enterBtn').addEventListener('click',function(){enterGarden(true);});
@@ -2252,7 +2331,9 @@ addEventListener('keydown',function(e){
 var clock=new THREE.Clock();
 var frameN=0,nextAmbientRipple=9,filmProgressEl=document.getElementById('filmProgress');
 var fpsFrames=0,fpsTime=0,qualityCheckedAt=0;
+var softwareTrimmed=false;
 function adaptQuality(dt){
+  if(isSoftwareGL&&!softwareTrimmed){softwareTrimmed=true;grassMesh.visible=false;cloudGroup.visible=false;}
   fpsFrames++; fpsTime+=dt;
   if(timeNow-qualityCheckedAt<2.5||fpsTime<2)return;
   var fps=fpsFrames/fpsTime;
@@ -2323,7 +2404,7 @@ function animate(){
   her.position.y=Math.sin(t*0.85+0.4)*0.006;
 
   for(var p=0;p<particleUniformsList.length;p++)particleUniformsList[p].uTime.value=t;
-  beamCone.material.opacity=0.078+0.02*Math.sin(t*0.5)+0.026*beatPulse();
+  beamCone.material.opacity=0.024+0.008*Math.sin(t*0.5)+0.01*beatPulse();
   beamDust.rotation.y=t*0.03;
   beamDust.position.y=Math.sin(t*0.35)*0.15;
   for(var ci=0;ci<cloudGroup.children.length;ci++){
