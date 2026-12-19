@@ -32,13 +32,13 @@
   body{height:100dvh}
   #scene{position:fixed;inset:0;z-index:0;touch-action:none}
   canvas{display:block}
-  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(2,2,12,.55) 100%);z-index:3}
+  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(0,0,6,.72) 100%);z-index:3}
   #topbar{position:fixed;top:0;left:0;right:0;z-index:35;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;pointer-events:none;gap:12px}
   #topbar h1{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.95),0 0 28px rgba(190,120,255,.5);line-height:1}
   #topbar p{margin:4px 0 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#efe6ff;text-shadow:0 1px 10px #000}
   #seasonBadge{pointer-events:auto;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:9px 14px;font-size:13px;white-space:nowrap;font-weight:500}
   #seasonFlash{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;text-align:center;padding:20px;will-change:opacity,transform}
-  #seasonFlash .sf-name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(46px,10vw,84px);font-weight:700;line-height:.95;text-shadow:0 4px 40px rgba(0,0,0,.85),0 0 60px rgba(255,150,210,.4)}
+  #seasonFlash .sf-name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,7vw,56px);font-weight:700;line-height:.95;text-shadow:0 4px 40px rgba(0,0,0,.85),0 0 60px rgba(255,150,210,.4)}
   #seasonFlash .sf-sub{margin-top:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 2px 14px #000}
   #bloomMeter{position:fixed;top:78px;left:16px;z-index:15;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:9px 12px;min-width:168px}
   #bloomMeter label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:16px}
@@ -46,7 +46,7 @@
   .track{height:8px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:7px;overflow:hidden}
   #bloomFill{height:100%;width:8%;background:linear-gradient(90deg,#ff2e88,#ffb52e);border-radius:99px;transform-origin:left}
   #dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);width:min(760px,calc(100vw - 16px));z-index:20;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:12px 12px 10px}
-  body:not(.entered) #dock,body:not(.entered) #bloomMeter{display:none}
+  body:not(.entered) #dock,body:not(.entered) #bloomMeter,body:not(.entered) #topbar,body:not(.entered) #chapter{display:none}
   #btnRow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
   .btn{min-height:42px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13.5px;cursor:pointer;font-weight:500;transition:background .25s,border-color .25s,transform .15s}
   .btn:active{transform:scale(.97)}
@@ -60,13 +60,13 @@
   #seasonSlider{flex:1;accent-color:#ff7ac8;height:34px;cursor:pointer}
   #seasonName{font-family:Georgia,"Times New Roman",serif;font-size:18px;min-width:78px;text-align:right;font-weight:700}
   #hint{text-align:center;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4}
-  #intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(52,18,84,.42),rgba(2,2,10,.88) 80%)}
+  #intro{position:fixed;inset:0;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(10,4,24,.78),rgba(0,0,4,.98) 82%)}
   #intro .small{letter-spacing:.32em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
   #intro h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,8vw,72px);margin:14px 0 8px;font-weight:700;line-height:.98;text-shadow:0 4px 34px rgba(0,0,0,.8)}
   #intro h2 em{color:var(--pink)}
   #intro p{max-width:540px;color:#f2e9fa;font-weight:300;line-height:1.65;font-size:16px;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.85)}
   #intro p strong{color:#fff;font-weight:600}
-  #enterBtn{margin-top:24px;min-height:54px;padding:15px 36px;font-size:16px;border-radius:999px;border:none;background:linear-gradient(135deg,#7b2ff7,#e83e9b);color:#fff;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;font-weight:600;box-shadow:0 10px 36px rgba(232,62,155,.4);transition:transform .2s}
+  #enterBtn{pointer-events:auto;margin-top:24px;min-height:54px;padding:15px 36px;font-size:16px;border-radius:999px;border:none;background:linear-gradient(135deg,#7b2ff7,#e83e9b);color:#fff;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;font-weight:600;box-shadow:0 10px 36px rgba(232,62,155,.4);transition:transform .2s}
   #enterBtn:active{transform:scale(.97)}
   #intro .steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px;max-width:560px}
   #intro .steps span{font-size:12px;border:1px solid rgba(255,255,255,.22);background:rgba(10,8,30,.5);padding:7px 11px;border-radius:999px}
@@ -83,22 +83,58 @@
   @media (max-width:560px){
     #topbar h1{font-size:18px;max-width:52vw}#topbar p{display:none}#seasonBadge{font-size:11px;padding:7px 10px}
     #bloomMeter{top:64px;left:10px;min-width:142px;padding:7px 9px}
-    #toast{bottom:218px}#seasonName{min-width:62px;font-size:16px}
+    #toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 308px)}#seasonName{min-width:62px;font-size:16px}
+    #chapter{top:62px;right:12px}#chapter .ch-title{font-size:15px}
     #dock{padding:10px 8px 8px}.btn{font-size:12.5px;padding:8px 11px}
   }
   @media (prefers-reduced-motion:reduce){.btn,#toast,.pill{transition:none}}
+
+  .letterbox{position:fixed;left:0;right:0;height:clamp(26px,5.5vh,54px);background:#01020a;z-index:12;pointer-events:none;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+  #barTop{top:0;transform:translateY(-101%)}#barBottom{bottom:0;transform:translateY(101%)}
+  body.entered.cine .letterbox{transform:translateY(0)}
+  #filmProgress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:40;background:linear-gradient(90deg,#ff5fa2,#ffd98a,#9fd8ff);transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .6s;pointer-events:none}
+  body.entered.cine #filmProgress{opacity:1}
+  #chapter{position:fixed;top:78px;right:18px;z-index:16;text-align:right;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .7s,transform .7s;max-width:46vw}
+  body.entered.cine #chapter{opacity:1;transform:translateY(0)}
+  #chapter .ch-num{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;text-shadow:0 2px 12px #000}
+  #chapter .ch-title{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:20px;margin-top:3px;text-shadow:0 2px 16px #000,0 0 26px rgba(255,122,200,.45)}
+  .msgRow{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted)}
+  .msgDots{display:flex;gap:4px}
+  .msgDot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;transition:background .4s,box-shadow .4s}
+  .msgDot.found{background:#ff7ac8;box-shadow:0 0 8px rgba(255,122,200,.95)}
+  .btn:focus-visible,.pill:focus-visible,#enterBtn:focus-visible,#letterClose:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+  #hushRow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;font-size:11px;color:var(--muted)}
+  #hushRow label{letter-spacing:.14em;text-transform:uppercase;font-size:10px;white-space:nowrap}
+  #hushLevel{width:118px;accent-color:#9fd8ff;height:24px;cursor:pointer}
+  #hushVal{min-width:44px;text-align:left;color:#dceeff;font-weight:600}
+  #letter{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 40%,rgba(64,24,92,.45),rgba(2,2,12,.82) 82%);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .55s ease}
+  #letter.open{opacity:1;pointer-events:auto}
+  .letterCard{width:min(560px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:linear-gradient(165deg,#fffaf4,#ffeef6 70%,#f7e8ff);color:#3a2130;border-radius:22px;padding:clamp(24px,5vw,42px);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 70px rgba(255,122,200,.28);font-family:Georgia,"Times New Roman",serif;transform:translateY(14px) scale(.985);transition:transform .55s cubic-bezier(.2,.8,.25,1)}
+  #letter.open .letterCard{transform:translateY(0) scale(1)}
+  .letterCard .kicker{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#a34d7d;font-weight:700;text-align:center}
+  .letterCard h2{font-size:clamp(30px,6vw,42px);margin:10px 0 16px;text-align:center;line-height:1.05}
+  .letterCard p{font-size:17px;line-height:1.75;margin:0 0 15px}
+  .letterCard p em{color:#b02a6e}
+  .letterCard .sig{text-align:right;font-style:italic;font-size:20px;margin-top:20px}
+  #letterClose{display:block;margin:22px auto 0;min-height:44px;padding:11px 26px;border:none;border-radius:999px;background:linear-gradient(135deg,#7b2ff7,#e83e9b);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+  #toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 232px)}
 </style>
 </head>
 <body>
 <div id="scene"></div>
 <div id="vignette"></div>
 
+<div class="letterbox" id="barTop"></div>
+<div class="letterbox" id="barBottom"></div>
+<div id="filmProgress"></div>
+<div id="chapter" aria-hidden="true"><span class="ch-num" id="chNum">Chapter one</span><span class="ch-title" id="chTitle">First, they grow</span></div>
+
 <div id="topbar">
   <div><h1>A Garden That Speaks of You</h1><p>Under moonlight · for Phuong</p></div>
   <div id="seasonBadge">Spring — watch them bloom</div>
 </div>
 
-<div id="bloomMeter" aria-live="polite"><label><span>Garden in bloom</span><b id="bloomPct">0%</b></label><div class="track"><div id="bloomFill"></div></div></div>
+<div id="bloomMeter" aria-live="polite"><label><span>Garden in bloom</span><b id="bloomPct">0%</b></label><div class="track"><div id="bloomFill"></div></div><div class="msgRow"><span>Moonlit messages</span><span class="msgDots" id="msgDots"><span class="msgDot"></span><span class="msgDot"></span><span class="msgDot"></span><span class="msgDot"></span><span class="msgDot"></span><span class="msgDot"></span></span><b id="msgCount">0 / 6</b></div></div>
 
 <div id="seasonFlash"><div class="sf-name" id="sfName">Spring</div><div class="sf-sub" id="sfSub">Everything begins again</div></div>
 
@@ -114,10 +150,11 @@
 <div id="dock">
   <div id="btnRow">
     <button class="btn bloomBtn" id="btnBloom">Bloom the garden</button>
-    <button class="btn active" id="btnCine">Cinematic mode</button>
-    <button class="btn" id="btnSeasons">Play the seasons</button>
+    <button class="btn active" id="btnCine" aria-pressed="true">Watch the film</button>
+    <button class="btn" id="btnSeasons" aria-pressed="false">Play seasons</button>
+    <button class="btn" id="btnLetter">A letter for you</button>
     <button class="btn" id="btnHome">Start view</button>
-    <button class="btn" id="btnSound">Sound on</button>
+    <button class="btn" id="btnSound" aria-pressed="true">Sound on</button>
   </div>
   <div id="seasonPills" role="group" aria-label="Choose a season">
     <button class="pill active" data-season="0">Spring</button>
@@ -130,16 +167,34 @@
     <input type="range" id="seasonSlider" min="0" max="399" value="0" step="1" aria-label="Season of the year"/>
     <div id="seasonName">Spring</div>
   </div>
-  <div id="hint">Drag to look · Scroll / pinch to zoom · <b>Tap any flower</b> to bloom it · Tap a glowing petal to read its message</div>
+  <div id="hushRow">
+    <label for="hushLevel">Soothing hush</label>
+    <input type="range" id="hushLevel" min="0" max="100" value="55" step="1" aria-label="Soothing background hush level"/>
+    <span id="hushVal">soft</span>
+    <button class="btn" id="btnFireworks" style="min-height:34px;padding:6px 14px">Fireworks</button>
+  </div>
+  <div id="hint">Drag to look · Pinch to zoom · <b>Tap a glowing flower</b> to read it · Double-tap the sky for fireworks · Double-tap the ground for petals · Tap the two of us</div>
 </div>
 
 <div id="intro">
   <div class="small">A gift, grown under moonlight</div>
   <h2>A Garden That<br/>Speaks of <em>You</em></h2>
   <p>The moonlight falls on flowers that carry words meant only for <strong>Phuong</strong>. Watch each bud grow and open petal by petal — then let the seasons turn: spring, summer, autumn and snow. <strong>Through every season, the moonlit flowers never close.</strong></p>
-  <div class="steps"><span>1 · Buds grow &amp; bloom</span><span>2 · Petals carry the words</span><span>3 · Seasons change — love doesn't</span></div>
+  <div class="steps"><span>1 · Buds grow &amp; bloom</span><span>2 · Petals carry the words</span><span>3 · Seasons change — love doesn't</span><span>Find the 6 moonlit messages</span></div>
   <button id="enterBtn">Enter &amp; watch it bloom</button>
-  <div class="note">Sound starts when you enter · Best with volume up</div>
+  <div class="note">It plays on its own — touch anytime to take control · Sound on first tap</div>
+</div>
+
+<div id="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle" aria-hidden="true">
+  <div class="letterCard">
+    <div class="kicker">For Phuong · my lady, my baby</div>
+    <h2 id="letterTitle">Through every season,<br/>it is you.</h2>
+    <p>My lady,</p>
+    <p>I made this garden because some feelings are too big for an ordinary message. Every flower here opens for you — but the ones touched by moonlight carry the truest words: <em>Phuong. My lady. My baby. I adore you.</em></p>
+    <p>Seasons will keep changing around us — blossom, summer gold, falling leaves, snow — and still, in every one of them, I will choose you. The moonlit flowers never close. Neither does this.</p>
+    <p class="sig">— Faz</p>
+    <button id="letterClose">Back to the garden</button>
+  </div>
 </div>
 
 <script>
@@ -147,7 +202,7 @@ requestAnimationFrame(function(){
 "use strict";
 var isMobile=Math.min(window.innerWidth,window.innerHeight)<700;
 var FLOWER_N=isMobile?16:26;
-var DPR_STEPS=isMobile?[1.6,1.3,1.1,1]:[1.9,1.4,1.15,1]; /* caps, best first; the page STARTS at step 1 (proven-fluid) and only earns step 0 after sustained high fps */
+var DPR_STEPS=isMobile?[1.25,1.1,1,0.85]:[1.5,1.25,1.1,1]; /* caps, best first; the page STARTS at step 1 (proven-fluid) and only earns step 0 after sustained high fps */
 var dprStep=1,dprGoodStreak=0;
 function clamp(v,a,b){return v<a?a:(v>b?b:v);}
 function damp(cur,target,rate,dt){return cur+(target-cur)*(1-Math.exp(-rate*dt));}
@@ -160,12 +215,20 @@ var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-perfo
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,DPR_STEPS[dprStep]));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate=false; renderer.shadowMap.needsUpdate=true;
 renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.16;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.13;
 container.appendChild(renderer.domElement);
+var isSoftwareGL=false;
+try{
+  var glCtx=renderer.getContext(),dbg=glCtx.getExtension('WEBGL_debug_renderer_info');
+  var gpuName=dbg?String(glCtx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)):'';
+  isSoftwareGL=/swiftshader|llvmpipe|software/i.test(gpuName);
+}catch(e){}
+if(isSoftwareGL){dprStep=DPR_STEPS.length-1;renderer.setPixelRatio(0.75);renderer.shadowMap.enabled=false;}
 var scene=new THREE.Scene();
-scene.background=new THREE.Color(0x0b1030);
-scene.fog=new THREE.FogExp2(0x27355e,0.020);
+scene.background=new THREE.Color(0x02040e);
+scene.fog=new THREE.FogExp2(0x0a1226,0.021);
 var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,220);
 camera.position.set(0,4.6,13.5);
 var camTarget=new THREE.Vector3(0,1.7,0);
@@ -188,8 +251,8 @@ function stateFromPos(px,py,pz,tx,ty,tz,s){
 syncCamFromState(camCur);
 
 /* ============ LIGHTS ============ */
-var ambient=new THREE.AmbientLight(0x44598c,0.7); scene.add(ambient);
-var hemi=new THREE.HemisphereLight(0x8fb0e8,0x1c2b1a,0.5); scene.add(hemi);
+var ambient=new THREE.AmbientLight(0x33477a,0.46); scene.add(ambient);
+var hemi=new THREE.HemisphereLight(0x7d9bd8,0x101c12,0.32); scene.add(hemi);
 var moonLight=new THREE.DirectionalLight(0xcfe0ff,1.05);
 moonLight.position.set(-11,17,-7); moonLight.castShadow=true;
 moonLight.shadow.mapSize.set(1024,1024);
@@ -210,7 +273,7 @@ function canvasTex(w,h,draw){var c=document.createElement('canvas');c.width=w;c.
 var softTex=canvasTex(128,128,function(x){var g=x.createRadialGradient(64,64,2,64,64,62);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.4,'rgba(255,255,255,0.42)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);});
 
 /* sky dome with moon glow + faint milky way */
-var skyUniforms={top:{value:new THREE.Color(0x050818)},horizon:{value:new THREE.Color(0x2b3a66)},glow:{value:new THREE.Color(0x8fa8d8)}};
+var skyUniforms={top:{value:new THREE.Color(0x01020a)},horizon:{value:new THREE.Color(0x0d1736)},glow:{value:new THREE.Color(0x7f9ccf)}};
 var sky=new THREE.Mesh(new THREE.SphereGeometry(95,28,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyUniforms,
   vertexShader:'varying vec3 vP; void main(){vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
   fragmentShader:'uniform vec3 top; uniform vec3 horizon; uniform vec3 glow; varying vec3 vP; void main(){vec3 d=normalize(vP); float h=clamp(d.y,0.0,1.0); vec3 c=mix(horizon,top,pow(h,0.55)); float m=pow(max(dot(d,normalize(vec3(-0.42,0.42,-0.8))),0.0),14.0); c+=glow*m*0.5; float band=exp(-pow((d.y-0.32-d.x*0.22)*4.2,2.0)); c+=vec3(0.55,0.62,0.85)*band*0.09; gl_FragColor=vec4(c,1.0);}'}));
@@ -274,12 +337,26 @@ clearing.rotation.x=-Math.PI/2; clearing.position.y=0.015; clearing.receiveShado
   im.castShadow=true;im.receiveShadow=true;scene.add(im);})();
 
 /* grass: one instanced mesh, tinted per blade */
+var grassTime={value:0};
 var grassMat=new THREE.MeshStandardMaterial({color:0x2f7d43,roughness:0.9,side:THREE.DoubleSide});
+grassMat.onBeforeCompile=function(shader){
+  shader.uniforms.uTime=grassTime;
+  shader.vertexShader='uniform float uTime;\n'+shader.vertexShader.replace(
+    '#include <begin_vertex>',
+    '#include <begin_vertex>\n'+
+    'float bendW=pow(clamp(position.y/0.52,0.0,1.0),2.0);\n'+
+    '#ifdef USE_INSTANCING\n'+
+    'float gPhase=instanceMatrix[3].x*0.75+instanceMatrix[3].z*0.55;\n'+
+    '#else\nfloat gPhase=0.0;\n#endif\n'+
+    'float gust=0.55+0.45*sin(uTime*0.45+gPhase*0.35);\n'+
+    'transformed.x+=sin(uTime*1.7+gPhase)*0.055*bendW*gust;\n'+
+    'transformed.z+=cos(uTime*1.25+gPhase*1.3)*0.035*bendW*gust;');
+};
 var grassMesh;
 (function(){var blade=new THREE.BufferGeometry();
   blade.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-0.035,0,0, 0.035,0,0, 0.012,0.32,0.03, -0.012,0.32,0.03, 0,0.52,0.09]),3));
   blade.setIndex([0,1,2,0,2,3,3,2,4]); blade.computeVertexNormals();
-  var n=isMobile?650:1300; grassMesh=new THREE.InstancedMesh(blade,grassMat,n);
+  var n=isMobile?500:1100; grassMesh=new THREE.InstancedMesh(blade,grassMat,n);
   var d=new THREE.Object3D(),c=new THREE.Color();
   for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,r=3.75+Math.pow(Math.random(),0.7)*13.5;
     d.position.set(Math.cos(a)*r,0,Math.sin(a)*r);d.rotation.set((Math.random()-0.5)*0.45,Math.random()*Math.PI,(Math.random()-0.5)*0.45);
@@ -306,7 +383,7 @@ var beamDust=(function(){var n=isMobile?80:150,g=new THREE.BufferGeometry(),pos=
   scene.add(p);return p;})();
 
 /* ============ TREES (shared materials — one colour update per season) ============ */
-var crownMat,farTreeMat;
+var crownMat,farTreeMat,leafCardMat,crownCenters=[];
 (function(){
   var barkTex=canvasTex(256,512,function(x){x.fillStyle='#8a7a68';x.fillRect(0,0,256,512);
     for(var i=0;i<200;i++){var bx=Math.random()*256;x.strokeStyle='rgba('+(40+Math.random()*50|0)+','+(30+Math.random()*38|0)+',22,'+(0.35+Math.random()*0.4)+')';x.lineWidth=1+Math.random()*4;
@@ -336,7 +413,8 @@ var crownMat,farTreeMat;
       var blob=new THREE.Mesh(blobGeo,crownMat);
       var bs=0.75+Math.random()*0.75;blob.scale.set(bs,bs*0.82,bs);
       blob.position.set(bx,by,bz);blob.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
-      blob.castShadow=true;t.add(blob);}
+      blob.castShadow=true;t.add(blob);
+      crownCenters.push([Math.cos(a)*r+bx,by,Math.sin(a)*r+bz,bs]);}
     t.position.set(Math.cos(a)*r,0,Math.sin(a)*r); t.rotation.y=Math.random()*3; scene.add(t);
   }
   farTreeMat=new THREE.MeshStandardMaterial({color:0x10241f,roughness:1,flatShading:true});
@@ -347,6 +425,44 @@ var crownMat,farTreeMat;
     d.rotation.set(0,Math.random()*3,0);d.scale.set(1.8+Math.random()*1.6,fh,1.8+Math.random()*1.6);
     d.updateMatrix();far.setMatrixAt(f,d.matrix);}
   scene.add(far);
+})();
+
+/* leaf cards: alpha-tested clusters over each crown — the cheap, realistic
+   foliage technique used across open-source three.js forests */
+(function(){
+  var leafCardTex=canvasTex(256,256,function(x){
+    x.clearRect(0,0,256,256);
+    for(var i=0;i<150;i++){
+      var cx=128+(Math.random()-0.5)*190,cy=128+(Math.random()-0.5)*190;
+      var d=Math.hypot(cx-128,cy-128); if(d>112)continue;
+      var len=15+Math.random()*22,wid=len*0.42,ang=Math.random()*Math.PI*2;
+      var tone=165+Math.random()*75;
+      x.save(); x.translate(cx,cy); x.rotate(ang);
+      x.fillStyle='rgba('+(tone*0.72|0)+','+(tone|0)+','+(tone*0.66|0)+',0.96)';
+      x.beginPath(); x.moveTo(-len/2,0);
+      x.quadraticCurveTo(0,-wid,len/2,0); x.quadraticCurveTo(0,wid,-len/2,0); x.fill();
+      x.strokeStyle='rgba(60,80,50,0.55)'; x.lineWidth=1.4;
+      x.beginPath(); x.moveTo(-len/2,0); x.lineTo(len/2,0); x.stroke();
+      x.restore();
+    }
+  });
+  leafCardMat=new THREE.MeshStandardMaterial({map:leafCardTex,alphaTest:0.42,side:THREE.DoubleSide,roughness:0.92});
+  var cardGeo=new THREE.PlaneGeometry(0.85,0.85);
+  var per=isMobile?5:9,count=crownCenters.length*per;
+  var cards=new THREE.InstancedMesh(cardGeo,leafCardMat,count);
+  var d=new THREE.Object3D(),c=new THREE.Color(),idx=0;
+  crownCenters.forEach(function(cc){
+    for(var i=0;i<per;i++){
+      var th=Math.random()*Math.PI*2,ph=Math.acos(Math.random()*2-1),rr=cc[3]*(0.72+Math.random()*0.4);
+      d.position.set(cc[0]+rr*Math.sin(ph)*Math.cos(th),cc[1]+rr*Math.cos(ph)*0.82,cc[2]+rr*Math.sin(ph)*Math.sin(th));
+      d.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);
+      var sc=0.75+Math.random()*0.85; d.scale.set(sc,sc,sc); d.updateMatrix();
+      cards.setMatrixAt(idx,d.matrix);
+      c.setHSL(0.29+Math.random()*0.05,0.32,0.62+Math.random()*0.3); cards.setColorAt(idx,c);
+      idx++;
+    }
+  });
+  cards.castShadow=false; cards.visible=!isSoftwareGL; scene.add(cards);
 })();
 
 /* ============ PETAL TEXTURES — words drawn INTO the petal ============ */
@@ -466,10 +582,10 @@ function petalMat(hex,text,opts){
   var m=new THREE.MeshStandardMaterial({
     map:petalTexture(hex,text,opts),
     side:opts.side==='F'?THREE.FrontSide:(opts.side==='B'?THREE.BackSide:THREE.DoubleSide),
-    roughness:opts.leaf?0.62:0.46,metalness:0.0,
+    roughness:opts.leaf?0.58:0.38,metalness:0.0,
     alphaTest:0.45,vertexColors:true,
     emissive:new THREE.Color(opts.leaf?'#1d5c30':hex),
-    emissiveIntensity:opts.moonlit?0.16:0.035
+    emissiveIntensity:opts.moonlit?0.21:0.05
   });
   if(opts.moonlit)moonlitMats.push(m);
   matCache[key]=m; return m;
@@ -594,7 +710,7 @@ function makeFlower(cfg){
   group.position.set(cfg.x,0,cfg.z); group.rotation.y=cfg.rot; scene.add(group);
   var F={group:group,head:head,bud:bud,centre:centre,pivots:pivots,
     bloom:0,grow:0.25,bloomTarget:0,growTarget:0.25,bloomRate:0.8,delayUntil:0,
-    moonlit:cfg.moonlit,phase:Math.random()*Math.PI*2,type:cfg.type,applied:-1,
+    moonlit:cfg.moonlit,idx:cfg.idx,found:false,phase:Math.random()*Math.PI*2,type:cfg.type,applied:-1,
     topWorld:new THREE.Vector3(cfg.x+top.x,h,cfg.z+top.z)};
   pickMeshes.forEach(function(m){if(m.userData&&!m.userData.flower)m.userData.flower=F;});
   flowers.push(F); applyBloom(F,true); return F;
@@ -828,21 +944,21 @@ function makeParticles(n,color,size,kind,fall,sway,additive){
   var uniforms={
     uTime:{value:0},uOpacity:{value:0},uSize:{value:size},
     uColor:{value:new THREE.Color(color)},uMap:{value:spriteTex(kind)},
-    uFall:{value:fall},uSway:{value:sway}
+    uFall:{value:fall},uSway:{value:sway},uFlow:{value:0}
   };
   var mat=new THREE.ShaderMaterial({
     uniforms:uniforms,transparent:true,depthWrite:false,
     blending:additive?THREE.AdditiveBlending:THREE.NormalBlending,
     vertexShader:[
       'attribute float aSeed;',
-      'uniform float uTime; uniform float uSize; uniform float uFall; uniform float uSway;',
+      'uniform float uTime; uniform float uSize; uniform float uFall; uniform float uSway; uniform float uFlow;',
       'varying float vSeed;',
       'void main(){',
       '  vSeed=aSeed;',
       '  vec3 p=position;',
-      '  p.y=mod(p.y-uTime*uFall,8.0);',
-      '  p.x+=sin(uTime*0.7+aSeed*43.0)*uSway;',
-      '  p.z+=cos(uTime*0.53+aSeed*31.0)*uSway*0.7;',
+      '  p.y=mod(p.y-uTime*uFall*(1.0+uFlow*1.6),8.0);',
+      '  p.x+=sin(uTime*(0.7+uFlow*1.3)+aSeed*43.0)*(uSway+uFlow*1.15);',
+      '  p.z+=cos(uTime*(0.53+uFlow)+aSeed*31.0)*(uSway*0.7+uFlow*0.8);',
       '  vec4 mv=modelViewMatrix*vec4(p,1.0);',
       '  gl_PointSize=uSize*(240.0/max(1.0,-mv.z))*(0.7+aSeed*0.6);',
       '  gl_Position=projectionMatrix*mv;',
@@ -877,26 +993,26 @@ var particleBase=[0,0.16,0,0];
 function C(hex){return new THREE.Color(hex);}
 var SEASONS=[
   {name:'Spring',sub:'Everything begins again',badge:'Spring — buds opening',
-   skyTop:C(0x050818),horizon:C(0x2b3a66),glow:C(0x8fa8d8),fog:0.020,
-   ground:C(0x1d5233),grass:C(0x2f7d43),crown:C(0x2a7d4c),clearing:C(0x46587c),far:C(0x10241f),
-   moon:C(0xcfe0ff),moonI:1.05,amb:0.70,warm:0,bloom:0.92,mist:0.05,halo:0.5},
+   skyTop:C(0x01020a),horizon:C(0x0d1736),glow:C(0x7f9ccf),fog:0.013,
+   ground:C(0x123a24),grass:C(0x1f6b36),crown:C(0x1c633c),clearing:C(0x2c3a5c),far:C(0x07160f),
+   moon:C(0xcfe0ff),moonI:1.12,amb:0.46,warm:0,bloom:0.92,mist:0.026,halo:0.5,beam:C(0xdfe9ff),glowCol:C(0xff5fb0),hush:1.0},
   {name:'Summer',sub:'In full, glorious bloom',badge:'Summer — in full bloom',
-   skyTop:C(0x04101f),horizon:C(0x173d4d),glow:C(0xffe9b0),fog:0.015,
-   ground:C(0x175c2e),grass:C(0x2e8a3e),crown:C(0x176b3a),clearing:C(0x3d5a6e),far:C(0x0c241c),
-   moon:C(0xffe9b0),moonI:1.2,amb:0.85,warm:0.3,bloom:1.0,mist:0.035,halo:0.42},
+   skyTop:C(0x010612),horizon:C(0x08222f),glow:C(0xffe9b0),fog:0.011,
+   ground:C(0x0f4522),grass:C(0x1e7434),crown:C(0x11522c),clearing:C(0x27404f),far:C(0x06170f),
+   moon:C(0xffe9b0),moonI:1.25,amb:0.58,warm:0.3,bloom:1.0,mist:0.02,halo:0.42,beam:C(0xfff0c8),glowCol:C(0xff7a9e),hush:0.88},
   {name:'Autumn',sub:'Golden — and still blooming',badge:'Autumn — golden, still blooming',
-   skyTop:C(0x120818),horizon:C(0x3d2138),glow:C(0xffc98a),fog:0.023,
-   ground:C(0x5a3410),grass:C(0x8a5a1e),crown:C(0xc25e1e),clearing:C(0x5a4450),far:C(0x241418),
-   moon:C(0xffc98a),moonI:1.0,amb:0.65,warm:0.9,bloom:0.78,mist:0.07,halo:0.46},
+   skyTop:C(0x07030d),horizon:C(0x21101f),glow:C(0xffc98a),fog:0.015,
+   ground:C(0x3d220c),grass:C(0x6b4214),crown:C(0x9c4a14),clearing:C(0x3c2c38),far:C(0x140a0d),
+   moon:C(0xffc98a),moonI:1.05,amb:0.44,warm:0.9,bloom:0.78,mist:0.036,halo:0.46,beam:C(0xffd9a8),glowCol:C(0xff8a4d),hush:1.14},
   {name:'Winter',sub:'Snow falls — love stays',badge:'Winter — snow falls, love stays',
-   skyTop:C(0x0a1428),horizon:C(0x3a4f78),glow:C(0xdbeafe),fog:0.032,
-   ground:C(0xc9d8ee),grass:C(0xdfe9f7),crown:C(0xd7e2f0),clearing:C(0xc9d8ee),far:C(0x2a3a52),
-   moon:C(0xdbeafe),moonI:1.1,amb:0.9,warm:0,bloom:0.10,mist:0.11,halo:0.66}
+   skyTop:C(0x020612),horizon:C(0x16263f),glow:C(0xdbeafe),fog:0.018,
+   ground:C(0xaebfd8),grass:C(0xc4d3e8),crown:C(0xb9c9de),clearing:C(0xaebfd8),far:C(0x16233a),
+   moon:C(0xdbeafe),moonI:1.15,amb:0.62,warm:0,bloom:0.10,mist:0.055,halo:0.66,beam:C(0xe6f0ff),glowCol:C(0x9fc4ff),hush:0.62}
 ];
 var seasonVal=0;            /* continuous, unwrapped — can grow past 4 while playing */
 var seasonTarget=0;
 var seasonMode='idle';      /* idle | play | goto | scrub */
-var seasonRate=1/9;         /* one season every 9 seconds while playing */
+var seasonRate=1/10;        /* one season every 10s = three bars of the 72bpm score */
 var seasonDrive=true;       /* flowers follow the season */
 var shownSeasonIdx=0,lastAppliedSeason=-10;
 var seasonBadge=document.getElementById('seasonBadge'),
@@ -921,21 +1037,27 @@ function applySeasonVisual(v){
   lerpInto(groundMat.color,A.ground,B.ground,f);
   lerpInto(grassMat.color,A.grass,B.grass,f);
   lerpInto(crownMat.color,A.crown,B.crown,f);
+  if(leafCardMat)lerpInto(leafCardMat.color,A.crown,B.crown,f);
   lerpInto(clearingMat.color,A.clearing,B.clearing,f);
   lerpInto(farTreeMat.color,A.far,B.far,f);
   lerpInto(moonLight.color,A.moon,B.moon,f);
   moonLight.intensity=A.moonI+(B.moonI-A.moonI)*f;
   ambient.intensity=A.amb+(B.amb-A.amb)*f;
   warmGlow.intensity=A.warm+(B.warm-A.warm)*f;
-  hemi.intensity=0.42+0.18*(idx===3?1-f:(nxt===3?f:0))+0.1*(idx===1?1-f:(nxt===1?f:0));
+  hemi.intensity=0.28+0.14*(idx===3?1-f:(nxt===3?f:0))+0.1*(idx===1?1-f:(nxt===1?f:0));
   mistBase=A.mist+(B.mist-A.mist)*f;
   haloBase=A.halo+(B.halo-A.halo)*f;
+  lerpInto(beam.color,A.beam,B.beam,f);
+  lerpInto(beamCone.material.color,A.beam,B.beam,f);
+  lerpInto(pinkGlow.color,A.glowCol,B.glowCol,f);
+  hushSeasonFactor=A.hush+(B.hush-A.hush)*f;
   /* particles crossfade between the two neighbouring seasons */
   for(var i=0;i<4;i++){
     var w=particleBase[i];
     if(i===idx)w+=(1-particleBase[i])*(1-f);
     if(i===nxt)w+=(1-particleBase[i])*f;
-    seasonParticles[i].uniforms.uOpacity.value=clamp(w,0,1)*0.95;
+    seasonParticles[i].uniforms.uOpacity.value=clamp(w,0,1)*0.55;
+    seasonParticles[i].uniforms.uFlow.value=Math.sin(f*Math.PI);   /* mid-transition: particles stream & morph */
     seasonParticles[i].points.visible=w>0.015;
   }
   /* flowers follow: smooth bloom level for this point in the year */
@@ -965,8 +1087,9 @@ function flashSeason(S){
   document.getElementById('sfSub').textContent=S.sub;
   if(flashTl)flashTl.kill();
   flashTl=gsap.timeline();
-  flashTl.fromTo('#seasonFlash',{opacity:0,scale:0.96},{opacity:1,scale:1,duration:0.9,ease:'sine.out'})
-         .to('#seasonFlash',{opacity:0,duration:1.1,ease:'sine.inOut',delay:1.2});
+  flashTl.fromTo('#seasonFlash',{opacity:0,scale:0.97},{opacity:0.92,scale:1,duration:0.8,ease:'sine.out'})
+         .to('#seasonFlash',{opacity:0,duration:1.0,ease:'sine.inOut',delay:0.9});
+  seasonChime(); seasonCascade(S);
 }
 function nearestSeasonValue(targetIdx){
   var wrapped=((seasonVal%4)+4)%4;
@@ -976,7 +1099,7 @@ function nearestSeasonValue(targetIdx){
 }
 var seasonsBtn=document.getElementById('btnSeasons');
 function stopSeasonPlay(){
-  if(seasonMode==='play'){seasonMode='idle';seasonsBtn.classList.remove('active');seasonsBtn.textContent='Play the seasons';}
+  if(seasonMode==='play'){seasonMode='idle';seasonsBtn.classList.remove('active');seasonsBtn.textContent='Play seasons';seasonsBtn.setAttribute('aria-pressed','false');}
 }
 slider.addEventListener('input',function(){
   initAudio(); stopSeasonPlay();
@@ -996,8 +1119,8 @@ pills.forEach(function(p){
 seasonsBtn.addEventListener('click',function(){
   initAudio();
   if(seasonMode==='play'){stopSeasonPlay();return;}
-  seasonDrive=true; seasonMode='play'; seasonRate=1/9;
-  this.classList.add('active'); this.textContent='Pause seasons';
+  seasonDrive=true; seasonMode='play'; seasonRate=1/10;
+  this.classList.add('active'); this.textContent='Pause seasons'; this.setAttribute('aria-pressed','true');
   showToast('Through every season','spring · summer · autumn · winter — and back');
 });
 applySeasonVisual(0);
@@ -1018,61 +1141,273 @@ function refreshBloomMeter(force){
     bloomFillEl.style.width=Math.max(4,pct)+'%';
   }
 }
-function setBloom(F,to,rate,delay){
+function setBloom(F,to,rate,delay,quiet){
   F.bloomTarget=to; F.growTarget=1;
   F.bloomRate=rate||0.7;
   F.delayUntil=timeNow+(delay||0);
-  if(to>=0.99)setTimeout(function(){chime();},((delay||0)+2.2)*1000);
+  if(to>=0.99&&!quiet)setTimeout(function(){chime();},((delay||0)+2.2)*1000);
 }
 function bloomWholeGarden(){
   seasonDrive=false;
-  flowers.forEach(function(F,i){setBloom(F,1,0.62,i*0.07);});
+  flowers.forEach(function(F,i){setBloom(F,1,0.62,i*0.07,true);});
+  heroBloomTo(1,3.4);
+  setTimeout(function(){chime();spawnBurst(new THREE.Vector3(0,2.3,0),64,1.15);spawnRipple(0,0);},1700);
   showToast('Watch them open','outer petals first — then the words appear');
 }
 document.getElementById('btnBloom').addEventListener('click',function(){initAudio();setManual();bloomWholeGarden();});
 
-/* ============ AUDIO — original Web Audio score ============ */
+/* ============ AUDIO — original Web Audio score, tuned & beat-synced ============
+   One chord at a time (Am – F – Dm – E), a lookahead scheduler so nothing
+   drifts, chimes quantised to the next beat, and a soothing hush bed
+   (ocean swell + soft rain, pink noise through slow filters) underneath. */
 var AC=null,master=null,padGain=null,arpGain=null,windGain=null,soundOn=true,step=0;
+var hushGain=null,hushFilter=null,hushLevel=0.55,hushSeasonFactor=1,noiseBufferShared=null;
+var BPM=72,BEAT=60/BPM,EIGHTH=BEAT/2,BAR=BEAT*4;
+var musicStart=0,nextStepTime=0,schedulerTimer=null;
+var CHORDS=[
+  {root:45,pad:[57,60,64],arp:[69,72,76,79,81]},   /* Am */
+  {root:41,pad:[53,57,60],arp:[65,69,72,76,77]},   /* F  */
+  {root:38,pad:[50,53,57],arp:[62,65,69,72,74]},   /* Dm */
+  {root:40,pad:[52,56,59],arp:[64,68,71,74,76]}    /* E  -> resolves home to Am */
+];
+function midiFreq(m){return 440*Math.pow(2,(m-69)/12);}
+function beatPhase(){
+  if(AC&&musicStart)return ((AC.currentTime-musicStart)/BEAT)%1;
+  return (timeNow/BEAT)%1;
+}
+function beatPulse(){return Math.exp(-beatPhase()*4.5);}   /* 1 on the beat, decaying after */
+function nextBeatTime(extra){
+  if(!AC||!musicStart)return AC?AC.currentTime:0;
+  var beats=Math.ceil((AC.currentTime-musicStart)/BEAT+0.03)+(extra||0);
+  return musicStart+beats*BEAT;
+}
+function chordAt(when){
+  if(!musicStart)return CHORDS[0];
+  var bar=Math.floor(Math.max(0,when-musicStart)/BAR);
+  return CHORDS[((bar%4)+4)%4];
+}
+function hushTargetGain(){return Math.pow(hushLevel,1.5)*0.20*hushSeasonFactor;}
+function pinkNoiseBuffer(seconds){
+  var len=Math.floor(AC.sampleRate*seconds),buf=AC.createBuffer(2,len,AC.sampleRate);
+  for(var ch=0;ch<2;ch++){
+    var d=buf.getChannelData(ch),b0=0,b1=0,b2=0;
+    for(var i=0;i<len;i++){
+      var w=Math.random()*2-1;
+      b0=0.997*b0+0.029*w; b1=0.985*b1+0.032*w; b2=0.95*b2+0.048*w;
+      d[i]=(b0+b1+b2+w*0.05)*1.6;
+    }
+    /* crossfade the loop seam so it never clicks */
+    var fade=Math.floor(AC.sampleRate*0.25);
+    for(var j=0;j<fade;j++){var f=j/fade;d[j]=d[j]*f+d[len-fade+j]*(1-f);}
+  }
+  return buf;
+}
+function buildHush(){
+  hushGain=AC.createGain(); hushGain.gain.value=hushTargetGain(); hushGain.connect(master);
+  var buf=pinkNoiseBuffer(4); noiseBufferShared=buf;
+  /* ocean: low pink noise, slow swell in gain and filter */
+  var ocean=AC.createBufferSource(); ocean.buffer=buf; ocean.loop=true;
+  hushFilter=AC.createBiquadFilter(); hushFilter.type='lowpass'; hushFilter.frequency.value=380; hushFilter.Q.value=0.4;
+  windGain=AC.createGain(); windGain.gain.value=0.8;
+  ocean.connect(hushFilter); hushFilter.connect(windGain); windGain.connect(hushGain); ocean.start();
+  var swellLfo=AC.createOscillator(),swellDepth=AC.createGain();
+  swellLfo.frequency.value=0.07; swellDepth.gain.value=0.22;
+  swellLfo.connect(swellDepth); swellDepth.connect(windGain.gain); swellLfo.start();
+  var toneLfo=AC.createOscillator(),toneDepth=AC.createGain();
+  toneLfo.frequency.value=0.045; toneDepth.gain.value=110;
+  toneLfo.connect(toneDepth); toneDepth.connect(hushFilter.frequency); toneLfo.start();
+  /* soft rain: the same hush, high and barely there */
+  var rain=AC.createBufferSource(); rain.buffer=buf; rain.loop=true; rain.playbackRate.value=1.7;
+  var rainHp=AC.createBiquadFilter(); rainHp.type='highpass'; rainHp.frequency.value=1600;
+  var rainGain=AC.createGain(); rainGain.gain.value=0.10;
+  rain.connect(rainHp); rainHp.connect(rainGain); rainGain.connect(hushGain); rain.start(0,1.3);
+  var rainLfo=AC.createOscillator(),rainDepth=AC.createGain();
+  rainLfo.frequency.value=0.11; rainDepth.gain.value=0.035;
+  rainLfo.connect(rainDepth); rainDepth.connect(rainGain.gain); rainLfo.start();
+}
+function padNote(midi,when,dur,vol){
+  var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+  o.type='triangle'; o.frequency.value=midiFreq(midi);
+  o2.type='sine'; o2.frequency.value=midiFreq(midi)*2; o2.detune.value=4;
+  f.type='lowpass'; f.frequency.value=1400;
+  g.gain.setValueAtTime(0.0001,when);
+  g.gain.exponentialRampToValueAtTime(vol,when+1.3);
+  g.gain.setValueAtTime(vol,when+Math.max(1.4,dur-1.1));
+  g.gain.exponentialRampToValueAtTime(0.0001,when+dur+0.6);
+  var g2=AC.createGain(); g2.gain.value=0.25;
+  o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(padGain);
+  o.start(when); o2.start(when); o.stop(when+dur+0.8); o2.stop(when+dur+0.8);
+}
+function bassNote(midi,when,vol){
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type='sine'; o.frequency.value=midiFreq(midi);
+  g.gain.setValueAtTime(0.0001,when);
+  g.gain.exponentialRampToValueAtTime(vol,when+0.09);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+BEAT*1.9);
+  o.connect(g); g.connect(master); o.start(when); o.stop(when+BEAT*2);
+}
+function scheduleStep(sIdx,when){
+  var eighth=sIdx%8,bar=Math.floor(sIdx/8),chord=CHORDS[((bar%4)+4)%4];
+  if(eighth===0){
+    for(var i=0;i<chord.pad.length;i++)padNote(chord.pad[i],when,BAR+0.8,0.040);
+    bassNote(chord.root,when,0.060);
+  }
+  if(eighth===4)bassNote(chord.root+7,when,0.034);
+  /* harp arpeggio — sparse while the garden sleeps, fuller as it blooms */
+  if(bloomLevel<0.22&&eighth%2===1)return;
+  if(bloomLevel<0.55&&eighth===7)return;
+  /* slow romantic piano line over the harp — an original melody, one phrase per chord */
+  var melody=[[76,74,72],[69,72,77],[77,76,74],[71,75,76]][((bar%4)+4)%4];
+  if(eighth===0)pianoNote(midiFreq(melody[0]),0.055+bloomLevel*0.03,when,-0.12);
+  if(eighth===3)pianoNote(midiFreq(melody[1]),0.045+bloomLevel*0.025,when,0.1);
+  if(eighth===6&&bloomLevel>0.3)pianoNote(midiFreq(melody[2]),0.05+bloomLevel*0.03,when,0.02);
+  if(eighth===0&&hushLevel>0.04){
+    cricketChirp(when+BEAT*0.5,-0.55); cricketChirp(when+BEAT*2.5,0.6);
+    if(bar%4===2)nightBird(when+BEAT*1.5);
+  }
+  var pattern=[0,2,4,3,2,4,1,2];
+  var pan=(eighth%2===0?-1:1)*(0.18+0.14*(eighth%3));
+  pluck(midiFreq(chord.arp[pattern[eighth]]),0.030+bloomLevel*0.034,when,pan);
+  if(eighth===6&&bloomLevel>0.45)bell(midiFreq(chord.arp[4]+12),0.016,when);
+}
+function schedulerTick(){
+  if(!AC)return;
+  if(nextStepTime<AC.currentTime-0.4){          /* tab slept: rejoin the beat, never burst */
+    nextStepTime=AC.currentTime+0.06;
+    step=Math.ceil((nextStepTime-musicStart)/EIGHTH);
+  }
+  while(nextStepTime<AC.currentTime+0.35){
+    if(soundOn&&!document.hidden)scheduleStep(step,nextStepTime);
+    step++; nextStepTime+=EIGHTH;
+  }
+}
 function initAudio(){
-  if(AC){if(AC.state==='suspended')AC.resume();return;}
+  if(AC){if(AC.state==='suspended'&&soundOn)AC.resume();return;}
   try{
     AC=new (window.AudioContext||window.webkitAudioContext)();
-    master=AC.createGain(); master.gain.value=soundOn?0.85:0;
-    var conv=AC.createConvolver(),len=Math.floor(AC.sampleRate*2.8),ir=AC.createBuffer(2,len,AC.sampleRate);
-    for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
-    conv.buffer=ir; var wet=AC.createGain(); wet.gain.value=0.5;
-    master.connect(AC.destination); master.connect(conv); conv.connect(wet); wet.connect(AC.destination);
-    padGain=AC.createGain(); padGain.gain.value=0.05; padGain.connect(master);
-    arpGain=AC.createGain(); arpGain.gain.value=0.16; arpGain.connect(master);
-    [110,87.31,130.81,98].forEach(function(f,ri){[1,1.5,2].forEach(function(m){
-      var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f*m;o.detune.value=Math.random()*10-5;
-      g.gain.value=0.05;o.connect(g);g.connect(padGain);o.start();
-      var lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=0.05+ri*0.017;lg.gain.value=0.025;
-      lfo.connect(lg);lg.connect(g.gain);lfo.start();});});
-    var bass=AC.createOscillator(),bg=AC.createGain(); bass.type='sine'; bass.frequency.value=55; bg.gain.value=0.06;
-    bass.connect(bg); bg.connect(master); bass.start();
-    var nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),nd=nb.getChannelData(0);
-    for(var j=0;j<nd.length;j++)nd[j]=Math.random()*2-1;
-    var noise=AC.createBufferSource(); noise.buffer=nb; noise.loop=true;
-    var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=480; bp.Q.value=0.6;
-    windGain=AC.createGain(); windGain.gain.value=0.015;
-    noise.connect(bp); bp.connect(windGain); windGain.connect(master); noise.start();
-    var wlfo=AC.createOscillator(),wlg=AC.createGain(); wlfo.frequency.value=0.07; wlg.gain.value=0.012;
-    wlfo.connect(wlg); wlg.connect(windGain.gain); wlfo.start();
-    var scale=[220,261.63,329.63,392,440,523.25,659.25],pattern=[0,2,4,3,5,4,2,1,0,2,4,6,5,4,2,3];
-    setInterval(function(){
-      if(!soundOn||document.hidden)return;
-      if(Math.random()>0.35+bloomLevel*0.6)return;
-      var f=scale[pattern[step%pattern.length]%scale.length];step++;
-      pluck(f,0.10+bloomLevel*0.08);
-      if(step%8===0)bell(scale[Math.floor(Math.random()*3)]*2,0.05);
-    },460);
+    var comp=AC.createDynamicsCompressor();
+    comp.threshold.value=-20; comp.ratio.value=5; comp.attack.value=0.01; comp.release.value=0.3;
+    comp.connect(AC.destination);
+    master=AC.createGain(); master.gain.value=soundOn?0.9:0; master.connect(comp);
+    var conv=AC.createConvolver(),len=Math.floor(AC.sampleRate*3.2),ir=AC.createBuffer(2,len,AC.sampleRate);
+    for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.7);}
+    conv.buffer=ir; var wet=AC.createGain(); wet.gain.value=0.42;
+    master.connect(conv); conv.connect(wet); wet.connect(comp);
+    padGain=AC.createGain(); padGain.gain.value=0.85; padGain.connect(master);
+    arpGain=AC.createGain(); arpGain.gain.value=0.9; arpGain.connect(master);
+    /* dotted-eighth echo, locked to the tempo */
+    var delay=AC.createDelay(2); delay.delayTime.value=BEAT*0.75;
+    var fb=AC.createGain(); fb.gain.value=0.30;
+    var df=AC.createBiquadFilter(); df.type='lowpass'; df.frequency.value=1900;
+    var delayOut=AC.createGain(); delayOut.gain.value=0.16;
+    arpGain.connect(delay); delay.connect(df); df.connect(fb); fb.connect(delay);
+    df.connect(delayOut); delayOut.connect(master);
+    buildHush();
+    musicStart=AC.currentTime+0.08; nextStepTime=musicStart; step=0;
+    schedulerTimer=setInterval(schedulerTick,90); schedulerTick();
   }catch(e){}
 }
-function pluck(freq,vol){if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+1.4);o.connect(g);g.connect(arpGain||master);o.start();o.stop(AC.currentTime+1.5);}
-function bell(freq,vol){if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+2.4);o.connect(g);g.connect(master);o.start();o.stop(AC.currentTime+2.5);}
-function chime(){if(!AC||!soundOn)return;[523.25,659.25,783.99,1046.5].forEach(function(f,i){setTimeout(function(){bell(f,0.09);},i*110);});}
-function swell(){if(!AC||!soundOn)return;padGain.gain.cancelScheduledValues(AC.currentTime);padGain.gain.setValueAtTime(padGain.gain.value,AC.currentTime);padGain.gain.linearRampToValueAtTime(0.16,AC.currentTime+3);padGain.gain.linearRampToValueAtTime(0.05,AC.currentTime+8);[220,261.63,329.63,440].forEach(function(f,i){setTimeout(function(){bell(f,0.07);},i*220);});}
+function pianoNote(freq,vol,when,pan){
+  if(!AC)return; when=when||AC.currentTime;
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0.0001,when);
+  g.gain.exponentialRampToValueAtTime(vol,when+0.008);
+  g.gain.exponentialRampToValueAtTime(vol*0.42,when+0.55);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+3.1);
+  [[1,'triangle',1],[2,'sine',0.34],[3,'sine',0.12],[4.2,'sine',0.045]].forEach(function(h){
+    var o=AC.createOscillator(),hg=AC.createGain();
+    o.type=h[1]; o.frequency.value=freq*h[0]; hg.gain.value=h[2];
+    o.connect(hg); hg.connect(g); o.start(when); o.stop(when+3.2);
+  });
+  if(AC.createStereoPanner){var pn=AC.createStereoPanner();pn.pan.value=pan||0;g.connect(pn);pn.connect(master);}
+  else g.connect(master);
+}
+function cricketChirp(when,pan){
+  if(!AC||!hushGain)return;
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type='sine'; o.frequency.value=4250+Math.random()*350;
+  g.gain.setValueAtTime(0.0001,when);
+  for(var i=0;i<3;i++){
+    var at=when+i*0.11;
+    g.gain.linearRampToValueAtTime(0.05,at+0.02);
+    g.gain.linearRampToValueAtTime(0.0001,at+0.075);
+  }
+  if(AC.createStereoPanner){var pn=AC.createStereoPanner();pn.pan.value=pan;g.connect(pn);pn.connect(hushGain);}
+  else g.connect(hushGain);
+  o.connect(g); o.start(when); o.stop(when+0.45);
+}
+function nightBird(when){
+  if(!AC||!hushGain)return;
+  [0,0.24].forEach(function(off,i){
+    var o=AC.createOscillator(),g=AC.createGain(),at=when+off;
+    o.type='sine';
+    o.frequency.setValueAtTime(i?2650:2350,at);
+    o.frequency.exponentialRampToValueAtTime(i?3150:2950,at+0.13);
+    g.gain.setValueAtTime(0.0001,at);
+    g.gain.exponentialRampToValueAtTime(0.035,at+0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001,at+0.17);
+    o.connect(g); g.connect(hushGain); o.start(at); o.stop(at+0.2);
+  });
+}
+function pluck(freq,vol,when,pan){
+  if(!AC)return; when=when||AC.currentTime;
+  var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();
+  o.type='triangle'; o.frequency.value=freq;
+  o2.type='sine'; o2.frequency.value=freq*2; g2.gain.value=0.22;
+  g.gain.setValueAtTime(0.0001,when);
+  g.gain.exponentialRampToValueAtTime(vol,when+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+1.7);
+  o.connect(g); o2.connect(g2); g2.connect(g);
+  if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan||0;g.connect(p);p.connect(arpGain||master);}
+  else g.connect(arpGain||master);
+  o.start(when); o2.start(when); o.stop(when+1.8); o2.stop(when+1.8);
+}
+function bell(freq,vol,when){
+  if(!AC)return; when=when||AC.currentTime;
+  var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();
+  o.type='sine'; o.frequency.value=freq;
+  o2.type='sine'; o2.frequency.value=freq*2.76; g2.gain.value=0.16;
+  g.gain.setValueAtTime(0.0001,when);
+  g.gain.exponentialRampToValueAtTime(vol,when+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+2.8);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+  o.start(when); o2.start(when); o.stop(when+3); o2.stop(when+3);
+}
+function chime(){   /* lands on the next beat, in the current chord */
+  if(!AC||!soundOn)return;
+  var when=nextBeatTime(0),chord=chordAt(when);
+  [chord.arp[1],chord.arp[2],chord.arp[4],chord.arp[4]+12].forEach(function(m,i){
+    bell(midiFreq(m),0.042,when+i*EIGHTH);
+  });
+}
+function seasonChime(){
+  if(!AC||!soundOn)return;
+  var when=nextBeatTime(0),chord=chordAt(when);
+  bell(midiFreq(chord.arp[2]+12),0.030,when);
+  bell(midiFreq(chord.arp[4]+12),0.022,when+BEAT);
+}
+function swell(){
+  if(!AC||!soundOn)return;
+  var when=nextBeatTime(0);
+  padGain.gain.cancelScheduledValues(AC.currentTime);
+  padGain.gain.setTargetAtTime(1.25,when,1.1);
+  padGain.gain.setTargetAtTime(0.85,when+BAR*2,1.8);
+  CHORDS[0].arp.forEach(function(m,i){bell(midiFreq(m+12),0.034,when+i*BEAT);});
+}
+/* soothing hush level — its own control, under the Sound on/off master */
+var hushSlider=document.getElementById('hushLevel'),hushValEl=document.getElementById('hushVal');
+function hushLabel(){
+  hushValEl.textContent=hushLevel<=0.01?'off':hushLevel<0.34?'whisper':hushLevel<0.72?'soft':'full';
+}
+hushSlider.addEventListener('input',function(){
+  hushLevel=parseFloat(hushSlider.value)/100; hushLabel();
+});
+hushLabel();
+document.addEventListener('visibilitychange',function(){
+  if(!AC)return;
+  if(document.hidden)AC.suspend();
+  else if(soundOn)AC.resume();
+});
 
 /* ============ TOAST ============ */
 var toast=document.getElementById('toast'),toastTimer=null;
@@ -1082,6 +1417,571 @@ function showToast(main,sub){
   toast.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){toast.classList.remove('show');},3600);
+}
+
+
+/* ============ CHAPTERS / LETTER / MESSAGE COLLECTION ============ */
+var chapterWords=['Chapter one','Chapter two','Chapter three','Chapter four','Chapter five','Chapter six','Finale'];
+function setChapter(n,title){
+  document.getElementById('chNum').textContent=chapterWords[n-1]||'';
+  document.getElementById('chTitle').textContent=title;
+}
+var letterEl=document.getElementById('letter');
+function openLetter(){
+  letterEl.classList.add('open'); letterEl.setAttribute('aria-hidden','false');
+  document.getElementById('letterClose').focus();
+}
+function closeLetter(){
+  letterEl.classList.remove('open'); letterEl.setAttribute('aria-hidden','true');
+}
+document.getElementById('letterClose').addEventListener('click',closeLetter);
+letterEl.addEventListener('click',function(e){if(e.target===letterEl)closeLetter();});
+document.getElementById('btnLetter').addEventListener('click',function(){initAudio();openLetter();chime();});
+
+var foundCount=0;
+function updateMessageMeter(){
+  document.getElementById('msgCount').textContent=foundCount+' / 6';
+  var dots=document.getElementById('msgDots').children;
+  moonlitFlowers.forEach(function(F,i){if(dots[i])dots[i].classList.toggle('found',!!F.found);});
+}
+function markMessageFound(F){
+  if(!F||!F.moonlit||F.found)return false;
+  F.found=true; foundCount++; updateMessageMeter();
+  spawnBurst(F.topWorld,36,0.9); spawnRipple(F.group.position.x,F.group.position.z);
+  if(foundCount>=6){
+    setTimeout(function(){
+      swell();
+      spawnBurst(new THREE.Vector3(0,2.4,0),110,1.35); spawnRipple(0,0);
+      launchFireworkShow(5); formName();
+      showToast('You found every word','all six moonlit messages — for you, Phuong');
+      setTimeout(openLetter,1500);
+    },650);
+  }
+  return true;
+}
+
+/* ============ PETAL-HEART BURSTS + RIPPLES (one Points pool, reused) ============ */
+var burstTex=canvasTex(96,96,function(x){
+  x.translate(48,50); x.fillStyle='rgba(255,255,255,0.96)';
+  x.beginPath(); x.moveTo(0,30);
+  x.bezierCurveTo(-34,4,-26,-30,-11,-30); x.bezierCurveTo(-3,-30,0,-22,0,-16);
+  x.bezierCurveTo(0,-22,3,-30,11,-30); x.bezierCurveTo(26,-30,34,4,0,30);
+  x.fill();
+});
+var BURST_N=isMobile?190:300;
+var burstPos=new Float32Array(BURST_N*3),burstCol=new Float32Array(BURST_N*3);
+var burstBase=new Float32Array(BURST_N*3),burstVel=new Float32Array(BURST_N*3);
+var burstLife=new Float32Array(BURST_N),burstMax=new Float32Array(BURST_N),burstCursor=0;
+for(var bi=0;bi<BURST_N;bi++)burstPos[bi*3+1]=-20;
+var burstGeo=new THREE.BufferGeometry();
+burstGeo.setAttribute('position',new THREE.BufferAttribute(burstPos,3));
+burstGeo.setAttribute('color',new THREE.BufferAttribute(burstCol,3));
+var burstPoints=new THREE.Points(burstGeo,new THREE.PointsMaterial({
+  size:0.17,map:burstTex,vertexColors:true,transparent:true,depthWrite:false,
+  blending:THREE.AdditiveBlending,sizeAttenuation:true}));
+burstPoints.frustumCulled=false; scene.add(burstPoints);
+var burstPalette=[new THREE.Color(0xff7ac8),new THREE.Color(0xffb7dd),new THREE.Color(0xffd98a),
+                  new THREE.Color(0xc9a7ff),new THREE.Color(0xffffff)];
+function spawnBurst(origin,count,power){
+  power=power||1;
+  for(var n=0;n<count;n++){
+    var i=burstCursor; burstCursor=(burstCursor+1)%BURST_N;
+    var a=Math.random()*Math.PI*2,r=Math.random()*0.22;
+    burstPos[i*3]=origin.x+Math.cos(a)*r;
+    burstPos[i*3+1]=origin.y+(Math.random()-0.5)*0.2;
+    burstPos[i*3+2]=origin.z+Math.sin(a)*r;
+    var sp=(0.45+Math.random()*1.35)*power;
+    burstVel[i*3]=Math.cos(a)*sp*0.75;
+    burstVel[i*3+1]=(0.85+Math.random()*1.5)*power;
+    burstVel[i*3+2]=Math.sin(a)*sp*0.75;
+    burstMax[i]=burstLife[i]=1.7+Math.random()*1.5;
+    var c=burstPalette[Math.floor(Math.random()*burstPalette.length)];
+    burstBase[i*3]=c.r; burstBase[i*3+1]=c.g; burstBase[i*3+2]=c.b;
+  }
+}
+var ripples=[];
+for(var ri=0;ri<6;ri++){
+  var rm=new THREE.Mesh(new THREE.RingGeometry(0.9,1,56),
+    new THREE.MeshBasicMaterial({color:0xff9fd2,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+  rm.rotation.x=-Math.PI/2; rm.position.y=0.035; rm.visible=false; scene.add(rm);
+  ripples.push({mesh:rm,age:9});
+}
+function spawnRipple(x,z){
+  var slot=ripples[0];
+  for(var i=0;i<ripples.length;i++)if(ripples[i].age>1.4){slot=ripples[i];break;}
+  slot.age=0; slot.mesh.position.x=x; slot.mesh.position.z=z; slot.mesh.visible=true;
+}
+function updateBursts(dt){
+  var drag=Math.exp(-1.35*dt);
+  for(var i=0;i<BURST_N;i++){
+    if(burstLife[i]<=0)continue;
+    burstLife[i]-=dt;
+    if(burstLife[i]<=0){burstPos[i*3+1]=-20;burstCol[i*3]=burstCol[i*3+1]=burstCol[i*3+2]=0;continue;}
+    burstVel[i*3]*=drag; burstVel[i*3+2]*=drag;
+    burstVel[i*3+1]=burstVel[i*3+1]*drag-0.42*dt;
+    burstPos[i*3]+=burstVel[i*3]*dt+Math.sin(timeNow*5.2+i*1.7)*0.0016;
+    burstPos[i*3+1]+=burstVel[i*3+1]*dt;
+    burstPos[i*3+2]+=burstVel[i*3+2]*dt+Math.cos(timeNow*4.6+i*2.3)*0.0016;
+    var f=Math.min(1,burstLife[i]/burstMax[i]*1.6);
+    burstCol[i*3]=burstBase[i*3]*f; burstCol[i*3+1]=burstBase[i*3+1]*f; burstCol[i*3+2]=burstBase[i*3+2]*f;
+  }
+  burstGeo.attributes.position.needsUpdate=true;
+  burstGeo.attributes.color.needsUpdate=true;
+  for(var r=0;r<ripples.length;r++){
+    var rp=ripples[r]; if(rp.age>1.4){rp.mesh.visible=false;continue;}
+    rp.age+=dt;
+    var sc=0.35+rp.age*2.7; rp.mesh.scale.set(sc,sc,sc);
+    rp.mesh.material.opacity=0.5*Math.max(0,1-rp.age/1.4);
+  }
+}
+
+/* ============ SHOOTING STAR ============ */
+var starTex=canvasTex(256,32,function(x){
+  var g=x.createLinearGradient(0,0,256,0);
+  g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(0.75,'rgba(210,228,255,0.55)');
+  g.addColorStop(1,'rgba(255,255,255,1)'); x.fillStyle=g; x.fillRect(0,10,256,12);
+  var rg=x.createRadialGradient(246,16,1,246,16,15);
+  rg.addColorStop(0,'rgba(255,255,255,1)'); rg.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=rg; x.fillRect(228,0,28,32);
+});
+var shootingStar=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex,color:0xeaf2ff,transparent:true,opacity:0,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));
+shootingStar.scale.set(6.5,0.8,1); shootingStar.material.rotation=-0.36; scene.add(shootingStar);
+var starState={active:false,t:0,next:7+Math.random()*7,
+  from:new THREE.Vector3(),to:new THREE.Vector3()};
+function updateShootingStar(dt){
+  if(!starState.active){
+    if(timeNow<starState.next)return;
+    starState.active=true; starState.t=0;
+    starState.from.set(-20+Math.random()*14,13+Math.random()*6,-36);
+    starState.to.copy(starState.from).add(new THREE.Vector3(17,-6.5,0));
+    return;
+  }
+  starState.t+=dt/1.5;
+  if(starState.t>=1){
+    starState.active=false; shootingStar.material.opacity=0;
+    starState.next=timeNow+9+Math.random()*11; return;
+  }
+  shootingStar.position.lerpVectors(starState.from,starState.to,starState.t);
+  shootingStar.material.opacity=Math.sin(starState.t*Math.PI)*0.9;
+}
+
+/* ============ TAP THE TWO OF US ============ */
+var coupleLean={v:0},coupleBusy=false;
+function applyCoupleLean(){
+  him.position.x=-0.37+0.055*coupleLean.v; her.position.x=0.37-0.055*coupleLean.v;
+  him.rotation.z=-0.06*coupleLean.v; her.rotation.z=0.06*coupleLean.v;
+}
+function celebrateCouple(){
+  spawnBurst(new THREE.Vector3(0,2.05,2.7),66,1.05); spawnRipple(0,2.7); chime();
+  showToast('Faz & Phuong','my lady, my baby — in every season');
+  if(coupleBusy)return; coupleBusy=true;
+  gsap.to(coupleLean,{v:1,duration:0.85,ease:'sine.inOut',yoyo:true,repeat:1,repeatDelay:1.7,
+    onUpdate:applyCoupleLean,onComplete:function(){coupleBusy=false;applyCoupleLean();}});
+}
+
+
+/* ============ FIREWORKS — GPU shells, chrysanthemum + satellites + willow ============
+   Technique learned from open-source three.js particle work (MIT projects such
+   as danlex/particles and the classic ShaderParticleGroup examples): upload
+   origin/velocity/birth once as attributes and integrate ballistics in the
+   vertex shader — pos = origin + vel*(1-exp(-drag*age))/drag + g*age^2/2 —
+   so thousands of sparks cost the CPU nothing per frame. All code here is
+   written from scratch for this garden. */
+var FW_N=isMobile?3000:4600;
+var fwOrigin=new Float32Array(FW_N*3),fwVel=new Float32Array(FW_N*3),fwCol=new Float32Array(FW_N*3);
+var fwBirth=new Float32Array(FW_N),fwLife=new Float32Array(FW_N),fwSize=new Float32Array(FW_N);
+var fwGrav=new Float32Array(FW_N),fwDrag=new Float32Array(FW_N),fwSeed=new Float32Array(FW_N);
+for(var fwi=0;fwi<FW_N;fwi++){fwBirth[fwi]=-100;fwLife[fwi]=0.001;fwSeed[fwi]=Math.random();}
+var fwGeo=new THREE.BufferGeometry();
+fwGeo.setAttribute('position',new THREE.BufferAttribute(fwOrigin,3));
+fwGeo.setAttribute('aVel',new THREE.BufferAttribute(fwVel,3));
+fwGeo.setAttribute('aColor',new THREE.BufferAttribute(fwCol,3));
+fwGeo.setAttribute('aBirth',new THREE.BufferAttribute(fwBirth,1));
+fwGeo.setAttribute('aLife',new THREE.BufferAttribute(fwLife,1));
+fwGeo.setAttribute('aSize',new THREE.BufferAttribute(fwSize,1));
+fwGeo.setAttribute('aGrav',new THREE.BufferAttribute(fwGrav,1));
+fwGeo.setAttribute('aDrag',new THREE.BufferAttribute(fwDrag,1));
+fwGeo.setAttribute('aSeed',new THREE.BufferAttribute(fwSeed,1));
+var fwUniforms={uTime:{value:0}};
+var fwPoints=new THREE.Points(fwGeo,new THREE.ShaderMaterial({
+  uniforms:fwUniforms,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:[
+    'attribute vec3 aVel; attribute vec3 aColor;',
+    'attribute float aBirth; attribute float aLife; attribute float aSize;',
+    'attribute float aGrav; attribute float aDrag; attribute float aSeed;',
+    'uniform float uTime; varying vec3 vColor; varying float vFade;',
+    'void main(){',
+    '  float age=uTime-aBirth;',
+    '  float t=clamp(age/aLife,0.0,1.0);',
+    '  vec3 p=position;',
+    '  float travel=(1.0-exp(-aDrag*max(age,0.0)))/max(aDrag,0.001);',
+    '  p+=aVel*travel;',
+    '  p.y+=0.5*aGrav*age*age;',
+    '  p.x+=sin(age*2.1+aSeed*61.0)*0.05*age;',
+    '  float sparkle=0.72+0.28*sin(age*(14.0+aSeed*22.0)+aSeed*90.0);',
+    '  vFade=(age<0.0||age>aLife)?0.0:(1.0-t)*(1.0-t)*sparkle;',
+    '  vColor=aColor;',
+    '  vec4 mv=modelViewMatrix*vec4(p,1.0);',
+    '  gl_PointSize=(vFade<=0.001)?0.0:aSize*(300.0/max(1.0,-mv.z))*(1.0-t*0.45);',
+    '  gl_Position=projectionMatrix*mv;',
+    '}'
+  ].join('\n'),
+  fragmentShader:[
+    'varying vec3 vColor; varying float vFade;',
+    'void main(){',
+    '  vec2 d=gl_PointCoord-0.5;',
+    '  float a=smoothstep(0.5,0.05,length(d))*vFade;',
+    '  if(a<0.004)discard;',
+    '  gl_FragColor=vec4(vColor*(0.75+vFade*1.5),a);',
+    '}'
+  ].join('\n')
+}));
+fwPoints.frustumCulled=false; scene.add(fwPoints);
+var fwCursor=0;
+function fwSpawn(origin,vel,color,life,size,grav,drag,delay){
+  var i=fwCursor; fwCursor=(fwCursor+1)%FW_N;
+  fwOrigin[i*3]=origin.x; fwOrigin[i*3+1]=origin.y; fwOrigin[i*3+2]=origin.z;
+  fwVel[i*3]=vel.x; fwVel[i*3+1]=vel.y; fwVel[i*3+2]=vel.z;
+  fwCol[i*3]=color.r; fwCol[i*3+1]=color.g; fwCol[i*3+2]=color.b;
+  fwBirth[i]=timeNow+(delay||0); fwLife[i]=life; fwSize[i]=size;
+  fwGrav[i]=grav; fwDrag[i]=drag;
+}
+function fwFlush(){
+  ['position','aVel','aColor','aBirth','aLife','aSize','aGrav','aDrag'].forEach(function(k){
+    fwGeo.attributes[k].needsUpdate=true;
+  });
+}
+var FW_GOLD=new THREE.Color(0xffc95e),FW_PALE=new THREE.Color(0xfff0c0);
+var FW_SATS=[new THREE.Color(0xff5fa2),new THREE.Color(0x2ee6c8),new THREE.Color(0x4da3ff),new THREE.Color(0x7dff6a)];
+var _fwV=new THREE.Vector3(),_fwO=new THREE.Vector3();
+function fwShell(center,count,speed,color,life,size,grav,drag,delay,flatten){
+  for(var i=0;i<count;i++){
+    var th=Math.random()*Math.PI*2,ph=Math.acos(Math.random()*2-1);
+    var sp=speed*(0.82+Math.random()*0.3);
+    _fwV.set(Math.sin(ph)*Math.cos(th)*sp,Math.cos(ph)*sp*(flatten||1),Math.sin(ph)*Math.sin(th)*sp);
+    var c=color.clone(); c.offsetHSL((Math.random()-0.5)*0.02,0,(Math.random()-0.5)*0.14);
+    fwSpawn(center,_fwV,c,life*(0.8+Math.random()*0.45),size*(0.75+Math.random()*0.6),grav,drag,delay);
+  }
+}
+/* rocket ascent trail: a small CPU pool of fading sparks */
+var TRAIL_N=260,trailPos=new Float32Array(TRAIL_N*3),trailCol=new Float32Array(TRAIL_N*3);
+var trailLife=new Float32Array(TRAIL_N),trailCursor=0;
+for(var tri=0;tri<TRAIL_N;tri++)trailPos[tri*3+1]=-20;
+var trailGeo=new THREE.BufferGeometry();
+trailGeo.setAttribute('position',new THREE.BufferAttribute(trailPos,3));
+trailGeo.setAttribute('color',new THREE.BufferAttribute(trailCol,3));
+var trailPoints=new THREE.Points(trailGeo,new THREE.PointsMaterial({
+  size:0.13,map:softTex,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+trailPoints.frustumCulled=false; scene.add(trailPoints);
+function spawnTrail(pos){
+  var i=trailCursor; trailCursor=(trailCursor+1)%TRAIL_N;
+  trailPos[i*3]=pos.x+(Math.random()-0.5)*0.09;
+  trailPos[i*3+1]=pos.y+(Math.random()-0.5)*0.09;
+  trailPos[i*3+2]=pos.z+(Math.random()-0.5)*0.09;
+  trailLife[i]=0.55+Math.random()*0.3;
+}
+/* burst flash, light spill and ground shimmer */
+var fwFlash=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffe9b8,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+fwFlash.scale.set(9,9,1); scene.add(fwFlash);
+var fwLight=new THREE.PointLight(0xffd98a,0,60); scene.add(fwLight);
+var shimmers=[];
+for(var shi=0;shi<4;shi++){
+  var shm=new THREE.Mesh(new THREE.CircleGeometry(6.5,36),
+    new THREE.MeshBasicMaterial({map:softTex,color:0xffc95e,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  shm.rotation.x=-Math.PI/2; shm.position.y=0.045; scene.add(shm);
+  shimmers.push({mesh:shm,age:9});
+}
+var rockets=[];
+for(var rki=0;rki<8;rki++){
+  var rsp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffe9b8,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  rsp.scale.set(0.42,0.42,1); scene.add(rsp);
+  rockets.push({sprite:rsp,active:false,t:0,dur:1,big:false,
+    from:new THREE.Vector3(),to:new THREE.Vector3()});
+}
+function fireworkSound(big){
+  if(!AC||!soundOn)return;
+  var t0=AC.currentTime+0.22;   /* sound arrives a breath after the flash */
+  var boom=AC.createOscillator(),bg=AC.createGain();
+  boom.type='sine';
+  boom.frequency.setValueAtTime(big?96:82,t0);
+  boom.frequency.exponentialRampToValueAtTime(36,t0+0.9);
+  bg.gain.setValueAtTime(0.0001,t0);
+  bg.gain.exponentialRampToValueAtTime(big?0.14:0.09,t0+0.03);
+  bg.gain.exponentialRampToValueAtTime(0.0001,t0+1.25);
+  boom.connect(bg); bg.connect(master); boom.start(t0); boom.stop(t0+1.35);
+  if(!noiseBufferShared)return;
+  for(var i=0;i<(big?16:10);i++){          /* soft crackle rain */
+    var src=AC.createBufferSource(); src.buffer=noiseBufferShared;
+    src.playbackRate.value=1.6+Math.random()*1.6;
+    var bp=AC.createBiquadFilter(); bp.type='bandpass';
+    bp.frequency.value=2400+Math.random()*2600; bp.Q.value=1.1;
+    var g=AC.createGain(),at=t0+0.12+Math.random()*1.15;
+    g.gain.setValueAtTime(0.0001,at);
+    g.gain.exponentialRampToValueAtTime(0.012+Math.random()*0.02,at+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,at+0.09+Math.random()*0.12);
+    src.connect(bp); bp.connect(g); g.connect(master);
+    src.start(at,Math.random()*3); src.stop(at+0.3);
+  }
+}
+function launchWhoosh(){
+  if(!AC||!soundOn||!noiseBufferShared)return;
+  var t0=AC.currentTime;
+  var src=AC.createBufferSource(); src.buffer=noiseBufferShared; src.playbackRate.value=0.8;
+  var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=2.2;
+  bp.frequency.setValueAtTime(500,t0);
+  bp.frequency.exponentialRampToValueAtTime(2600,t0+0.85);
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(0.028,t0+0.25);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+0.95);
+  src.connect(bp); bp.connect(g); g.connect(master);
+  src.start(t0,Math.random()*2); src.stop(t0+1);
+}
+function explodeFirework(center,big){
+  var scale=big?1.35:1;
+  fwFlash.position.copy(center); fwFlash.material.opacity=0.95;
+  fwFlash.scale.set(9*scale,9*scale,1);
+  fwLight.position.copy(center); fwLight.intensity=big?2.6:1.7;
+  var slot=shimmers[0];
+  for(var i=0;i<shimmers.length;i++)if(shimmers[i].age>2.6){slot=shimmers[i];break;}
+  slot.age=0;
+  slot.mesh.position.x=clamp(center.x*0.62,-11,11);
+  slot.mesh.position.z=clamp(center.z*0.62,-11,11);
+  slot.mesh.scale.set(scale,scale,scale);
+  /* huge golden chrysanthemum */
+  fwShell(center,Math.round((isMobile?330:520)*scale),5.6*scale,FW_GOLD,2.7,0.30,-1.55,0.52,0);
+  fwShell(center,Math.round(120*scale),3.1*scale,FW_PALE,2.1,0.24,-1.35,0.6,0.05);
+  /* coloured satellite shells blooming inside it */
+  FW_SATS.forEach(function(col,si){
+    var a=si/FW_SATS.length*Math.PI*2+Math.random()*0.7;
+    _fwO.set(center.x+Math.cos(a)*2.3*scale,center.y+(Math.random()-0.5)*2.4,center.z+Math.sin(a)*2.3*scale);
+    fwShell(_fwO,Math.round((isMobile?55:85)*scale),1.75*scale,col,1.9,0.26,-1.15,0.72,0.28+si*0.09);
+  });
+  /* willow cascade: slow, heavy drag, long sparkling rain */
+  fwShell(center,Math.round((isMobile?170:270)*scale),4.1*scale,FW_GOLD,4.4,0.22,-0.82,1.12,0.12,0.82);
+  fwFlush();
+  fireworkSound(big);
+}
+function launchRocket(target,big){
+  var slot=null;
+  for(var i=0;i<rockets.length;i++)if(!rockets[i].active){slot=rockets[i];break;}
+  if(!slot)return;
+  slot.active=true; slot.t=0; slot.big=!!big;
+  slot.from.set(target.x*0.3,0.25,6.5);
+  slot.to.copy(target);
+  slot.dur=1.0+Math.random()*0.25;
+  slot.sprite.material.opacity=0.95;
+  launchWhoosh();
+}
+function launchFireworkShow(count){
+  launchRocket(new THREE.Vector3(0,16.5,-21),true);
+  for(var i=1;i<count;i++){
+    (function(i){
+      setTimeout(function(){
+        launchRocket(new THREE.Vector3((Math.random()-0.5)*26,12.5+Math.random()*6.5,-17-Math.random()*9),i===count-1);
+      },i*680);
+    })(i);
+  }
+}
+/* seasons arrive as a flowing particle cascade, never a snap */
+var SEASON_CASCADE={Spring:0xffb7dd,Summer:0xffe9a8,Autumn:0xff9a3c,Winter:0xdbeafe};
+function seasonCascade(S){
+  if(timeNow<1.2)return;
+  var col=new THREE.Color(SEASON_CASCADE[S.name]||0xffffff);
+  var n=isMobile?80:130;
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2,r=2+Math.random()*11;
+    _fwO.set(Math.cos(a)*r,6.5+Math.random()*4.5,Math.sin(a)*r);
+    _fwV.set((Math.random()-0.5)*0.7,-0.25-Math.random()*0.5,(Math.random()-0.5)*0.7);
+    var c=col.clone(); c.offsetHSL((Math.random()-0.5)*0.03,0,(Math.random()-0.5)*0.12);
+    fwSpawn(_fwO,_fwV,c,3.6+Math.random()*1.6,0.15,-0.34,0.75,Math.random()*0.7);
+  }
+  fwFlush();
+}
+function updateFireworks(dt){
+  fwUniforms.uTime.value=timeNow;
+  rockets.forEach(function(rk){
+    if(!rk.active)return;
+    rk.t+=dt/rk.dur;
+    if(rk.t>=1){
+      rk.active=false; rk.sprite.material.opacity=0;
+      explodeFirework(rk.to,rk.big);
+      return;
+    }
+    var e=1-Math.pow(1-rk.t,2.2);
+    rk.sprite.position.lerpVectors(rk.from,rk.to,e);
+    rk.sprite.position.x+=Math.sin(rk.t*22)*0.05;
+    spawnTrail(rk.sprite.position); spawnTrail(rk.sprite.position);
+  });
+  for(var i=0;i<TRAIL_N;i++){
+    if(trailLife[i]<=0)continue;
+    trailLife[i]-=dt;
+    trailPos[i*3+1]-=dt*0.55;
+    var f=Math.max(0,trailLife[i]/0.8);
+    trailCol[i*3]=1.0*f; trailCol[i*3+1]=0.82*f; trailCol[i*3+2]=0.45*f;
+    if(trailLife[i]<=0)trailPos[i*3+1]=-20;
+  }
+  trailGeo.attributes.position.needsUpdate=true;
+  trailGeo.attributes.color.needsUpdate=true;
+  fwFlash.material.opacity=Math.max(0,fwFlash.material.opacity-dt*4.2);
+  fwLight.intensity=Math.max(0,fwLight.intensity-dt*2.4);
+  shimmers.forEach(function(sh){
+    if(sh.age>2.6){sh.mesh.material.opacity=0;return;}
+    sh.age+=dt;
+    var f=Math.max(0,1-sh.age/2.6);
+    sh.mesh.material.opacity=0.30*f*(0.75+0.25*Math.sin(timeNow*9+sh.mesh.position.x));
+  });
+}
+document.getElementById('btnFireworks').addEventListener('click',function(){
+  initAudio(); launchFireworkShow(5);
+  showToast('For you, Phuong','golden chrysanthemums over the garden');
+});
+
+
+/* ============ THE HERO PEONY — luminous, translucent, blue-rooted ============ */
+var heroGroup=new THREE.Group(); heroGroup.position.set(0,0,-2.7); scene.add(heroGroup);
+var heroPivots=[],heroBloom={v:0.18},heroRootMats=[];
+(function(){
+  var stemMat=new THREE.MeshStandardMaterial({color:0x1d5c46,roughness:0.55,emissive:0x0a3d5c,emissiveIntensity:0.5});
+  var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.075,2.05,10),stemMat);
+  stem.position.y=1.02; heroGroup.add(stem);
+  /* electric-blue glowing roots spreading over the dark ground */
+  for(var ri=0;ri<9;ri++){
+    var a=ri/9*Math.PI*2+0.3;
+    var pts=[new THREE.Vector3(0,0.16,0),
+             new THREE.Vector3(Math.cos(a)*0.55,0.05,Math.sin(a)*0.55),
+             new THREE.Vector3(Math.cos(a+0.35)*1.25,0.03,Math.sin(a+0.35)*1.25),
+             new THREE.Vector3(Math.cos(a+0.15)*2.0,0.02,Math.sin(a+0.15)*2.0)];
+    var rm=new THREE.MeshStandardMaterial({color:0x1a4dff,emissive:0x2e7bff,emissiveIntensity:1.5,roughness:0.3});
+    heroRootMats.push(rm);
+    heroGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,0.016,6),rm));
+  }
+  var rootGlow=new THREE.Mesh(new THREE.CircleGeometry(2.15,40),
+    new THREE.MeshBasicMaterial({map:softTex,color:0x2456ff,transparent:true,opacity:0.30,depthWrite:false,blending:THREE.AdditiveBlending}));
+  rootGlow.rotation.x=-Math.PI/2; rootGlow.position.y=0.04; heroGroup.add(rootGlow);
+  /* layered translucent white-gold petals with light inside */
+  var head=new THREE.Group(); head.position.y=2.12; heroGroup.add(head);
+  var layers=[{n:9,scale:2.35,open:1.42,tint:0xfff3d9},{n:8,scale:1.85,open:1.08,tint:0xffe9c4},
+              {n:7,scale:1.38,open:0.74,tint:0xfff8ea},{n:6,scale:0.95,open:0.42,tint:0xffffff}];
+  layers.forEach(function(L,li){
+    var mat=new THREE.MeshStandardMaterial({color:L.tint,map:petalTexture('#f7e3c2',null,{}),
+      transparent:true,opacity:0.86,side:THREE.DoubleSide,roughness:0.32,alphaTest:0.32,
+      emissive:0xffc978,emissiveIntensity:0.34,depthWrite:false});
+    for(var i=0;i<L.n;i++){
+      var pivot=new THREE.Group();
+      var holder=new THREE.Group();
+      holder.position.y=0.34*L.scale; holder.scale.setScalar(L.scale);
+      var petal=new THREE.Mesh(petalGeo('rose'),mat);
+      holder.add(petal); pivot.add(holder);
+      pivot.rotation.y=i/L.n*Math.PI*2+li*0.45;
+      pivot.userData={open:L.open,layer:li};
+      head.add(pivot); heroPivots.push(pivot);
+    }
+  });
+  var core=new THREE.Mesh(new THREE.SphereGeometry(0.20,16,14),
+    new THREE.MeshStandardMaterial({color:0xffe9a8,emissive:0xffb84d,emissiveIntensity:1.15,roughness:0.35}));
+  core.position.y=0.16; head.add(core);
+  var heroLight=new THREE.PointLight(0xffd98a,1.25,11); heroLight.position.y=2.35; heroGroup.add(heroLight);
+  heroGroup.userData.light=heroLight; heroGroup.userData.head=head;
+  /* faint reflection on the dark surface below */
+  var refl=head.clone();
+  refl.scale.y=-0.5; refl.position.y=0.05;
+  refl.traverse(function(o){
+    if(o.material){o.material=o.material.clone();o.material.transparent=true;
+      o.material.opacity=0.13;o.material.depthTest=false;o.renderOrder=3;}
+  });
+  heroGroup.add(refl); heroGroup.userData.refl=refl;
+  /* sparkles drifting around the bloom */
+  var sn=isMobile?90:150,spos=new Float32Array(sn*3);
+  for(var si=0;si<sn;si++){
+    var sa=Math.random()*Math.PI*2,sr=0.5+Math.random()*2.1;
+    spos[si*3]=Math.cos(sa)*sr; spos[si*3+1]=0.25+Math.random()*3.1; spos[si*3+2]=Math.sin(sa)*sr;
+  }
+  var sg=new THREE.BufferGeometry();
+  sg.setAttribute('position',new THREE.BufferAttribute(spos,3));
+  var sparkles=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffe9b8,size:0.055,map:softTex,
+    transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
+  heroGroup.add(sparkles); heroGroup.userData.sparkles=sparkles;
+})();
+function applyHeroBloom(){
+  var b=heroBloom.v;
+  heroPivots.forEach(function(p){
+    var delay=p.userData.layer*0.16;
+    var lb=clamp((b-delay)/Math.max(0.01,1-delay),0,1),e=easeOut(lb);
+    p.rotation.x=-(0.06+(p.userData.open-0.06)*e);
+    var sc=0.5+0.5*e; p.scale.set(sc,sc,sc);
+  });
+  heroGroup.userData.light.intensity=0.55+1.15*b;
+  var refl=heroGroup.userData.refl;
+  if(refl)heroPivots.forEach(function(p,i){
+    var rp=refl.children[i]; if(!rp)return;
+    rp.rotation.x=p.rotation.x; rp.scale.copy(p.scale);
+  });
+}
+function heroBloomTo(v,dur){
+  gsap.to(heroBloom,{v:v,duration:dur||3.2,ease:'sine.inOut',onUpdate:applyHeroBloom});
+}
+applyHeroBloom();
+
+/* ============ HER NAME, MADE OF PETALS ============ */
+var NAME_N=isMobile?950:1500;
+var nameTargets=[],nameStarts=[],nameDelays=[];
+(function(){
+  var c=document.createElement('canvas'); c.width=1200; c.height=300;
+  var x=c.getContext('2d');
+  x.font='italic 700 168px "Snell Roundhand","Apple Chancery","Brush Script MT",Georgia,serif';
+  x.textAlign='center'; x.textBaseline='middle';
+  x.fillStyle='#fff'; x.fillText('Phuong',600,158);
+  var img=x.getImageData(0,0,1200,300).data,pts=[];
+  for(var py=0;py<300;py+=5)for(var px=0;px<1200;px+=5){
+    if(img[(py*1200+px)*4+3]>130)pts.push([px,py]);
+  }
+  for(var i=pts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=pts[i];pts[i]=pts[j];pts[j]=tmp;}
+  for(var n=0;n<NAME_N;n++){
+    var q=pts[n%pts.length];
+    nameTargets.push(new THREE.Vector3((q[0]/1200-0.5)*13.4,5.05-(q[1]/300)*3.35,-6.2+(Math.random()-0.5)*0.35));
+    var a=Math.random()*Math.PI*2,r=3+Math.random()*9;
+    nameStarts.push(new THREE.Vector3(Math.cos(a)*r,0.6+Math.random()*6.5,Math.sin(a)*r-2));
+    nameDelays.push(Math.random()*1.5);
+  }
+})();
+var namePos=new Float32Array(NAME_N*3),nameCol=new Float32Array(NAME_N*3);
+var namePalette=[new THREE.Color(0xff8ac2),new THREE.Color(0xffd98a),new THREE.Color(0xffffff),new THREE.Color(0xff5fa2)];
+for(var ni=0;ni<NAME_N;ni++){
+  namePos[ni*3+1]=-30;
+  var nc=namePalette[ni%namePalette.length];
+  nameCol[ni*3]=nc.r; nameCol[ni*3+1]=nc.g; nameCol[ni*3+2]=nc.b;
+}
+var nameGeo=new THREE.BufferGeometry();
+nameGeo.setAttribute('position',new THREE.BufferAttribute(namePos,3));
+nameGeo.setAttribute('color',new THREE.BufferAttribute(nameCol,3));
+var nameMat=new THREE.PointsMaterial({size:0.21,map:spriteTex('petal'),vertexColors:true,
+  transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+var namePoints=new THREE.Points(nameGeo,nameMat);
+namePoints.frustumCulled=false; scene.add(namePoints);
+var nameState={active:false,t:0,holdUntil:0};
+function formName(){
+  nameState.active=true; nameState.t=0; nameState.holdUntil=timeNow+17;
+  heroBloomTo(1,3.6);
+}
+function disperseName(){nameState.holdUntil=Math.min(nameState.holdUntil,timeNow+0.4);}
+function updateName(dt){
+  if(!nameState.active)return;
+  nameState.t+=dt;
+  var fading=timeNow>nameState.holdUntil;
+  var targetOpacity=fading?0:0.96;
+  nameMat.opacity=damp(nameMat.opacity,targetOpacity,fading?0.7:1.4,dt);
+  if(fading&&nameMat.opacity<0.015){nameState.active=false;return;}
+  for(var i=0;i<NAME_N;i++){
+    var lt=clamp((nameState.t-nameDelays[i])/3.4,0,1);
+    var e=1-Math.pow(1-lt,3);
+    var st=nameStarts[i],tg=nameTargets[i];
+    var swirl=(1-e)*Math.sin(timeNow*1.4+i*0.37)*0.55;
+    namePos[i*3]=st.x+(tg.x-st.x)*e+swirl;
+    namePos[i*3+1]=st.y+(tg.y-st.y)*e+Math.sin(timeNow*1.1+i*0.61)*0.045*e+(1-e)*Math.cos(timeNow+i)*0.4;
+    namePos[i*3+2]=st.z+(tg.z-st.z)*e;
+  }
+  nameGeo.attributes.position.needsUpdate=true;
 }
 
 /* ============ CAMERA FLIGHTS + CINEMATIC ============ */
@@ -1100,7 +2000,10 @@ function flyTo(px,py,pz,tx,ty,tz,dur,ease){
 }
 function startCinematic(){
   mode='cine';
-  document.getElementById('btnCine').classList.add('active');
+  document.body.classList.add('cine');
+  var cineBtn=document.getElementById('btnCine');
+  cineBtn.classList.add('active'); cineBtn.setAttribute('aria-pressed','true');
+  setChapter(1,'First, they grow'); heroBloom.v=0.18; applyHeroBloom(); disperseName();
   gsap.to('#reveal',{opacity:0,duration:0.8});
   if(cineTl)cineTl.kill();
   stopSeasonPlay(); seasonMode='idle'; seasonDrive=false;
@@ -1120,35 +2023,39 @@ function startCinematic(){
   cineTl.add(flyTo(0,3.0,9.5,0,1.6,0,5));
   cineTl.add(flyTo(f0.topWorld.x+1.5,0.4,f0.topWorld.z+1.8,f0.topWorld.x,0.5,f0.topWorld.z,3.2));
   cineTl.add(flyTo(f0.topWorld.x+0.85,f0.topWorld.y+0.35,f0.topWorld.z+0.95,f0.topWorld.x,f0.topWorld.y,f0.topWorld.z,4));
-  cineTl.add(function(){setBloom(f0,1,0.34,0);showToast('Phuong','inside the petals — watch them open');},'<');
+  cineTl.add(function(){setBloom(f0,1,0.34,0);setChapter(2,'Written in the petals');showToast('Phuong','inside the petals — watch them open');},'<');
   cineTl.add(flyTo(f0.topWorld.x+0.45,f0.topWorld.y+0.15,f0.topWorld.z+0.55,f0.topWorld.x,f0.topWorld.y,f0.topWorld.z,5.5),'<');
   cineTl.add(flyTo(f1.topWorld.x+1.3,f1.topWorld.y+0.4,f1.topWorld.z+0.5,f1.topWorld.x,f1.topWorld.y,f1.topWorld.z,3));
   cineTl.add(function(){setBloom(f1,1,0.4,0);},'>');
   cineTl.add(flyTo(f1.topWorld.x-0.5,f1.topWorld.y+0.2,f1.topWorld.z-1.25,f1.topWorld.x,f1.topWorld.y,f1.topWorld.z,5),'<');
   cineTl.add(flyTo(f2.topWorld.x-1.1,f2.topWorld.y+0.3,f2.topWorld.z-1.1,f2.topWorld.x,f2.topWorld.y,f2.topWorld.z,3.6));
-  cineTl.add(function(){setBloom(f2,1,0.55,0);showToast('I adore you','on the outside of the petals');},'<');
+  cineTl.add(function(){setBloom(f2,1,0.55,0);setChapter(3,'The other side of the petal');showToast('I adore you','on the outside of the petals');},'<');
   var b0=breathSpots[breathSpots.length-2];
   cineTl.add(flyTo(b0.x+1.7,1.1,b0.z+1.9,b0.x,0.95,b0.z,3.4));
-  cineTl.add(function(){showToast("Baby's breath — her favourite",'');
+  cineTl.add(function(){setChapter(4,"Baby's breath — her favourite");showToast("Baby's breath — her favourite",'');
     moonlitFlowers.forEach(function(F,i){if(F.bloom<0.9)setBloom(F,1,0.6,i*0.3);});},'<');
   cineTl.add(flyTo(b0.x-1.3,0.9,b0.z-0.7,0,1.2,0,4.2));
   cineTl.add(flyTo(0,1.45,5.8,0,1.1,2.55,4.2));
-  cineTl.add(function(){showToast('My lady, my baby','in every season, it is you');},'<1');
+  cineTl.add(function(){setChapter(5,'My lady, my baby');showToast('My lady, my baby','in every season, it is you');celebrateCouple();heroBloomTo(0.82,4.2);},'<1');
   cineTl.add(flyTo(1.8,1.2,4.7,0,1.05,2.6,3.8));
   cineTl.add(function(){bloomWholeGarden();},'>');
   cineTl.add(flyTo(0,7.5,16.5,0,1.5,0,6.5));
   cineTl.add(function(){
+    setChapter(6,'Through every season');
     showToast('And the seasons turn…','watch the garden — the moonlit flowers stay open');
     seasonDrive=true; seasonMode='play'; seasonRate=4/26;   /* one full year across the shot */
   },'-=2');
   cineTl.add(flyTo(0,6.8,15,0,1.5,0,26),'<');
   cineTl.add(function(){
-    stopSeasonPlay(); seasonMode='idle'; seasonRate=1/9;
+    stopSeasonPlay(); seasonMode='idle'; seasonRate=1/10;
     bloomWholeGarden(); showReveal();
   },'-=3');
 }
 function showReveal(){
-  swell();
+  swell(); setChapter(7,'I adore you.');
+  spawnBurst(new THREE.Vector3(0,2.6,0),90,1.25); spawnRipple(0,0);
+  launchFireworkShow(6); formName();
+  gsap.delayedCall(2.6,function(){if(mode==='cine')document.body.classList.remove('cine');});
   gsap.to('#reveal',{opacity:1,duration:2.2,ease:'sine.inOut'});
   gsap.fromTo('#reveal .name',{scale:0.92},{scale:1,duration:2.6,ease:'sine.out'});
 }
@@ -1156,18 +2063,23 @@ function showReveal(){
 /* ============ MANUAL CONTROL — damped, inertial ============ */
 var dragging=false,lastX=0,lastY=0,moved=0,el=renderer.domElement;
 var pointers={},pinchD=0;
+var velTheta=0,velPhi=0,lastMoveAt=0,lastTapAt=0,lastTapX=0,lastTapY=0;
+var focusedFlower=null,focusOrbitUntil=0,petalShowerHinted=false;
 function setManual(){
   gsap.to('#reveal',{opacity:0,duration:0.9});
   if(mode==='manual')return;
   mode='manual';
   if(cineTl)cineTl.pause();
   if(flyTween)flyTween.kill();
-  document.getElementById('btnCine').classList.remove('active');
+  document.body.classList.remove('cine');
+  var cineBtn=document.getElementById('btnCine');
+  cineBtn.classList.remove('active'); cineBtn.setAttribute('aria-pressed','false');
 }
 el.addEventListener('pointerdown',function(e){
   initAudio();
   pointers[e.pointerId]={x:e.clientX,y:e.clientY};
   dragging=true;moved=0;lastX=e.clientX;lastY=e.clientY;
+  velTheta=0;velPhi=0;lastMoveAt=performance.now();focusOrbitUntil=0;
   try{el.setPointerCapture(e.pointerId);}catch(err){}
 });
 el.addEventListener('pointermove',function(e){
@@ -1186,8 +2098,12 @@ el.addEventListener('pointermove',function(e){
   moved+=Math.abs(dx)+Math.abs(dy);
   if(moved>6)setManual();
   if(mode!=='manual')return;
-  camGoal.theta-=dx*0.005;
-  camGoal.phi=clamp(camGoal.phi-dy*0.004,0.22,1.52);
+  var dTheta=-dx*0.005,dPhi=-dy*0.004;
+  camGoal.theta+=dTheta;
+  camGoal.phi=clamp(camGoal.phi+dPhi,0.22,1.52);
+  var nowMs=performance.now(),dtMs=Math.max(8,nowMs-lastMoveAt); lastMoveAt=nowMs;
+  velTheta=clamp(velTheta*0.6+(dTheta/dtMs*1000)*0.4,-2.4,2.4);
+  velPhi=clamp(velPhi*0.6+(dPhi/dtMs*1000)*0.4,-1.4,1.4);
 });
 function endPointer(e){
   delete pointers[e.pointerId];
@@ -1200,7 +2116,7 @@ function endPointer(e){
 el.addEventListener('pointerup',endPointer);
 el.addEventListener('pointercancel',function(e){delete pointers[e.pointerId];dragging=false;pinchD=0;});
 el.addEventListener('wheel',function(e){
-  e.preventDefault(); initAudio(); setManual();
+  e.preventDefault(); initAudio(); setManual(); focusOrbitUntil=0;
   camGoal.radius=clamp(camGoal.radius+e.deltaY*0.015,1.1,26);
 },{passive:false});
 
@@ -1208,16 +2124,28 @@ el.addEventListener('wheel',function(e){
 var ray=new THREE.Raycaster(),mouseV=new THREE.Vector2();
 function handleTap(e){
   initAudio();
+  var nowMs=performance.now();
+  var isDouble=nowMs-lastTapAt<380&&Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY)<52;
+  lastTapAt=nowMs; lastTapX=e.clientX; lastTapY=e.clientY;
   mouseV.x=(e.clientX/innerWidth)*2-1; mouseV.y=-(e.clientY/innerHeight)*2+1;
   ray.setFromCamera(mouseV,camera);
   var hits=ray.intersectObjects(pickMeshes,false);
   if(hits.length){
     var u=hits[0].object.userData;
     if(u.msg){
-      showToast(u.msg,u.kind==='inside'?'inside the petal':u.kind==='outside'?'outside the petal':'written on a leaf');
-      bell(880,0.06);
+      var where=u.kind==='inside'?'inside the petal':u.kind==='outside'?'outside the petal':'written on a leaf';
+      showToast(u.msg,where+' · moonlit messages '+foundCount+' of 6');
+      bell(880,0.05);
     }
-    if(u.flower)focusFlower(u.flower);
+    if(u.flower){markMessageFound(u.flower);focusFlower(u.flower);}
+    if(isDouble){spawnBurst(hits[0].point,48,1);chime();}
+    return;
+  }
+  /* tap the two of us */
+  var coupleDist=ray.ray.distanceToPoint(new THREE.Vector3(0,1.05,2.7));
+  if(coupleDist<0.74){
+    setManual(); celebrateCouple();
+    flyTo(1.75,1.4,6.4,0,1.05,2.7,2.2);
     return;
   }
   var best=null,bd=1e9;
@@ -1225,12 +2153,38 @@ function handleTap(e){
     var d=ray.ray.distanceToPoint(F.topWorld);
     if(d<bd){bd=d;best=F;}
   });
-  if(best&&bd<1.1)focusFlower(best);
+  if(best&&bd<1.1){
+    focusFlower(best);
+    if(isDouble){spawnBurst(best.topWorld,48,1);chime();}
+    return;
+  }
+  if(isDouble&&e.clientY<innerHeight*0.48){
+    var skyPoint=ray.ray.at(38,new THREE.Vector3());
+    skyPoint.x=clamp(skyPoint.x,-18,18); skyPoint.y=clamp(skyPoint.y,11,20); skyPoint.z=clamp(skyPoint.z,-30,-13);
+    launchRocket(skyPoint,true);
+    return;
+  }
+  if(isDouble){
+    var groundPoint=new THREE.Vector3();
+    if(ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),groundPoint)&&groundPoint.length()<17){
+      groundPoint.y=0.35;
+      spawnBurst(groundPoint,58,1.05); spawnRipple(groundPoint.x,groundPoint.z); chime();
+      if(!petalShowerHinted){petalShowerHinted=true;showToast('A shower of petals','double-tap anywhere in the garden');}
+    }
+  }
 }
 function focusFlower(F){
   setManual(); seasonDrive=false;
-  if(F.bloom<0.95){setBloom(F,1,0.7,0);showToast('Watch it open…',F.moonlit?'the moonlit ones carry the words':'petal by petal');}
-  else showToast(F.moonlit?'Already in full bloom':'In full bloom','tap a petal to read it');
+  focusedFlower=F; focusOrbitUntil=timeNow+7;
+  if(F.bloom<0.95){
+    setBloom(F,1,0.7,0);
+    showToast('Watch it open…',F.moonlit?'the moonlit ones carry the words':'petal by petal');
+    if(F.moonlit)setTimeout(function(){markMessageFound(F);},2000);
+  }
+  else{
+    if(F.moonlit)markMessageFound(F);
+    showToast(F.moonlit?'Already in full bloom':'In full bloom','tap a petal to read it · it will slowly turn for you');
+  }
   var dir=camera.position.clone().sub(F.topWorld).normalize().multiplyScalar(1.45);
   var dest=F.topWorld.clone().add(dir); dest.y=F.topWorld.y+0.3;
   flyTo(dest.x,dest.y,dest.z,F.topWorld.x,F.topWorld.y,F.topWorld.z,2.1);
@@ -1248,24 +2202,62 @@ soundBtn.addEventListener('click',function(){
   if(master)gsap.to(master.gain,{value:soundOn?0.85:0,duration:0.6});
   soundBtn.textContent=soundOn?'Sound on':'Sound off';
   soundBtn.classList.toggle('active',!soundOn);
+  soundBtn.setAttribute('aria-pressed',soundOn?'true':'false');
+  if(soundOn&&AC&&AC.state==='suspended')AC.resume();
 });
-document.getElementById('enterBtn').addEventListener('click',function(){
-  initAudio(); document.body.classList.add('entered');
+var entered=false;
+function enterGarden(withSound){
+  if(entered)return; entered=true;
+  if(withSound)initAudio();
+  document.body.classList.add('entered');
   var intro=document.getElementById('intro');
   gsap.to(intro,{opacity:0,duration:1.2,onComplete:function(){intro.style.display='none';}});
   flashSeason(SEASONS[0]);
   startCinematic();
+}
+document.getElementById('enterBtn').addEventListener('click',function(){enterGarden(true);});
+setTimeout(function(){enterGarden(false);},3200);   /* autoplay: she need not touch a thing */
+document.addEventListener('pointerdown',function(){if(entered)initAudio();},{once:true});
+
+
+/* keyboard: B bloom · F film · S seasons · L letter · M sound · R start · 1-4 seasons · arrows look */
+addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var tag=(e.target&&e.target.tagName)||'';
+  if(e.key==='Escape'){closeLetter();return;}
+  if(tag==='INPUT'||tag==='TEXTAREA')return;
+  if(letterEl.classList.contains('open'))return;
+  if(!document.body.classList.contains('entered'))return;
+  var k=e.key.toLowerCase();
+  if(k==='b')document.getElementById('btnBloom').click();
+  else if(k==='f')document.getElementById('btnCine').click();
+  else if(k==='s')document.getElementById('btnSeasons').click();
+  else if(k==='l')document.getElementById('btnLetter').click();
+  else if(k==='m')document.getElementById('btnSound').click();
+  else if(k==='r')document.getElementById('btnHome').click();
+  else if(k==='g')document.getElementById('btnFireworks').click();
+  else if(k>='1'&&k<='4')pills[parseInt(k,10)-1].click();
+  else if(k.indexOf('arrow')===0){
+    e.preventDefault(); initAudio(); setManual(); focusOrbitUntil=0;
+    if(k==='arrowleft')camGoal.theta+=0.28;
+    if(k==='arrowright')camGoal.theta-=0.28;
+    if(k==='arrowup')camGoal.phi=clamp(camGoal.phi-0.14,0.22,1.52);
+    if(k==='arrowdown')camGoal.phi=clamp(camGoal.phi+0.14,0.22,1.52);
+  }
+  else if(k==='+'||k==='='){setManual();camGoal.radius=clamp(camGoal.radius-1.2,1.1,26);}
+  else if(k==='-'||k==='_'){setManual();camGoal.radius=clamp(camGoal.radius+1.2,1.1,26);}
 });
 
 /* ============ MAIN LOOP — frame-rate independent, adaptive quality ============ */
 var clock=new THREE.Clock();
+var frameN=0,nextAmbientRipple=9,filmProgressEl=document.getElementById('filmProgress');
 var fpsFrames=0,fpsTime=0,qualityCheckedAt=0;
 function adaptQuality(dt){
   fpsFrames++; fpsTime+=dt;
   if(timeNow-qualityCheckedAt<2.5||fpsTime<2)return;
   var fps=fpsFrames/fpsTime;
   fpsFrames=0;fpsTime=0;qualityCheckedAt=timeNow;
-  if(fps<42){
+  if(fps<50){
     dprGoodStreak=0;
     if(dprStep<DPR_STEPS.length-1){
       dprStep++;
@@ -1273,7 +2265,7 @@ function adaptQuality(dt){
       if(dprStep===2)moonLight.castShadow=false;        /* shadows are the priciest pass */
       if(dprStep===3){grassMesh.visible=false;cloudGroup.visible=false;}
     }
-  }else if(fps>57&&dprStep>0){
+  }else if(fps>58&&dprStep>0){
     dprGoodStreak++;                                     /* raise quality only on a sustained run of fast frames */
     if(dprGoodStreak>=2){
       dprGoodStreak=0; dprStep--;
@@ -1319,8 +2311,8 @@ function animate(){
   }
   refreshBloomMeter(false);
 
-  /* moonlit petals breathe with light */
-  var pulse=0.16+0.06*Math.sin(t*1.4);
+  /* moonlit petals breathe with light — and pulse on the beat of the score */
+  var pulse=0.15+0.05*Math.sin(t*1.4)+0.07*beatPulse();
   for(var m=0;m<moonlitMats.length;m++)moonlitMats[m].emissiveIntensity=pulse;
 
   breathGroup.rotation.z=Math.sin(t*0.7)*0.006;
@@ -1331,7 +2323,7 @@ function animate(){
   her.position.y=Math.sin(t*0.85+0.4)*0.006;
 
   for(var p=0;p<particleUniformsList.length;p++)particleUniformsList[p].uTime.value=t;
-  beamCone.material.opacity=0.085+0.025*Math.sin(t*0.5);
+  beamCone.material.opacity=0.078+0.02*Math.sin(t*0.5)+0.026*beatPulse();
   beamDust.rotation.y=t*0.03;
   beamDust.position.y=Math.sin(t*0.35)*0.15;
   for(var ci=0;ci<cloudGroup.children.length;ci++){
@@ -1346,12 +2338,34 @@ function animate(){
     ms.position.z=Math.sin(ms.userData.a)*ms.userData.r;
     ms.material.opacity=mistBase;
   }
-  halo.material.opacity=haloBase+0.06*Math.sin(t*0.6);
-  pinkGlow.intensity=0.72+0.22*Math.sin(t*1.1);
-  if(windGain&&AC)windGain.gain.value=0.012+(0.5+0.5*Math.sin(t*0.4))*0.008;
+  halo.material.opacity=haloBase+0.05*Math.sin(t*0.6)+0.04*beatPulse();
+  pinkGlow.intensity=0.68+0.18*Math.sin(t*1.1)+0.22*beatPulse();
+  if(hushGain)hushGain.gain.value=damp(hushGain.gain.value,hushTargetGain(),2.2,dt);
+  grassTime.value=t;
+  if(entered&&timeNow>nextAmbientRipple){
+    nextAmbientRipple=timeNow+4.5+Math.random()*3;
+    var ra=Math.random()*Math.PI*2,rr2=Math.random()*2.6;
+    spawnRipple(Math.cos(ra)*rr2,Math.sin(ra)*rr2);
+  }
+  updateBursts(dt);
+  updateFireworks(dt);
+  updateName(dt);
+  heroGroup.userData.sparkles.rotation.y=t*0.14;
+  heroGroup.userData.head.rotation.y=Math.sin(t*0.22)*0.10;
+  for(var hri=0;hri<heroRootMats.length;hri++)heroRootMats[hri].emissiveIntensity=1.25+0.65*beatPulse()+0.25*Math.sin(t*1.3+hri);
+  updateShootingStar(dt);
+  if(mode==='cine'&&cineTl){
+    filmProgressEl.style.transform='scaleX('+cineTl.progress()+')';
+  }
 
-  /* manual camera glides toward its goal */
+  /* manual camera glides toward its goal, with throw inertia + a slow orbit on a focused flower */
   if(mode==='manual'){
+    if(!dragging){
+      camGoal.theta+=velTheta*dt;
+      camGoal.phi=clamp(camGoal.phi+velPhi*dt,0.22,1.52);
+      var decay=Math.exp(-2.7*dt); velTheta*=decay; velPhi*=decay;
+      if(focusedFlower&&timeNow<focusOrbitUntil&&Math.abs(velTheta)<0.06)camGoal.theta+=dt*0.13;
+    }
     var k=1-Math.exp(-7*dt);
     camCur.theta+=(camGoal.theta-camCur.theta)*k;
     camCur.phi+=(camGoal.phi-camCur.phi)*k;
@@ -1361,9 +2375,12 @@ function animate(){
     camCur.tz+=(camGoal.tz-camCur.tz)*k;
     syncCamFromState(camCur);
   }
+  frameN++;
+  if(!isSoftwareGL)renderer.shadowMap.needsUpdate=(frameN%2===0);
   renderer.render(scene,camera);
 }
 refreshBloomMeter(true);
+updateMessageMeter();
 animate();
 
 var resizeTimer=null;
